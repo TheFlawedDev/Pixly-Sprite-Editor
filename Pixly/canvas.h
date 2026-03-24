@@ -9,10 +9,16 @@
 #define CANVAS_H
 
 #include <QImage>
+//#include "PNGWriter"
 
 class Canvas
 {
 public:
+    /*
+     * @brief Construc a new Canvas object.
+     * @param width The canvas width.
+     * @param height The canvas height.
+     */
     Canvas(int width = 32, int height = 32);
 
     QColor getPixel(int x, int y) const;
@@ -21,10 +27,14 @@ public:
 
     const QImage& getCanvasData() const;
 
-    // String toJson(); TODO
+    /*
+     * @brief Converts the canvas object into a JSON string.
+     */
+    QString toJson();
 
 private:
-    QImage canvasData;
+    QImage canvasData; // QImage object to retrieve canvas information such as pixel location, pixel color, canvas widht & height .
+   // PNGWriter pngWriter;
 };
 
 #endif // CANVAS_H
