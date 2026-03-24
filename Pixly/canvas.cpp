@@ -4,7 +4,6 @@
  */
 
 #include "canvas.h"
-//#include "PNGWriter"
 #include <QJsonObject>
 #include <QString>
 #include <QDebug>
@@ -22,7 +21,7 @@ QRgb Canvas::getPixel(int x, int y)
 
 void Canvas::setPixel(int x, int y, const QRgb rgba)
 {
-    canvasData.setPixelColor(x, y, rgba);
+    canvasData.setPixel(x, y, rgba);
 }
 const QImage& Canvas::getCanvasData() const
 {

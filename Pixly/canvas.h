@@ -9,7 +9,6 @@
 #define CANVAS_H
 
 #include <QImage>
-//#include "PNGWriter"
 
 class Canvas
 {
