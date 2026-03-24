@@ -8,7 +8,7 @@
 #ifndef MODEL_H
 #define MODEL_H
 
-#include "canvasSnapshot.h"
+#include "Canvas.h"
 #include <QObject>
 
 class Model : public QObject
@@ -19,7 +19,7 @@ public:
     explicit Model(QObject* parent = nullptr);
 
 private:
-    canvasSnapshot canvas;
+    Canvas canvas;
     int canvasScale;
 };
 
