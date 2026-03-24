@@ -46,7 +46,7 @@ QString Canvas::toJson() {
             QString colorKey = QString::number(color.red()) + "," + QString::number(color.green()) + "," + QString::number(color.blue()) + "," + QString::number(color.alpha());
             //TODO: create a list of arrays (size 2) that will hold the values for each key. Repeated keys can then store different coordinates for the same color.
 
-            qDebug() << "RBGA value of current pixel: "<< colorKey;
+            qDebug() << "RBGA value of current pixel: "<< colorKey; // prints the color at coordinate (w,h)
         }
     }
     return "";
