@@ -17,11 +17,11 @@ public:
 
     canvasSnapshot(canvasSnapshot& toCopy);
 
-    QColor getPixel(int x, int y) const;
+    QRgb getPixel(int x, int y) const;
 
     std::vector<unsigned char> getPixels(std::vector <int[2]>);
 
-    void setPixel(int x, int y, const QColor& rgba);
+    void setPixel(int x, int y, QRgb rgba);
 
     void setPixels(std::vector <int[2]> selection,std::vector<unsigned char>);
 
