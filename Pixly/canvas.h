@@ -21,9 +21,9 @@ public:
      */
     Canvas(int width = 32, int height = 32);
 
-    QColor getPixel(int x, int y) const;
+    QRgb getPixel(int x, int y);
 
-    void setPixel(int x, int y, const QColor& rgba);
+    void setPixel(int x, int y, QRgb rgba);
 
     const QImage& getCanvasData() const;
 
