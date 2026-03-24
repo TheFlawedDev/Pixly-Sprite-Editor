@@ -4,7 +4,7 @@
 class tool
 {
 public:
-    tool();
+    tool(std::function<void(canvasSnapshot&, int x, int y)>);
 
     std::function<void(canvasSnapshot&, int x, int y)> affectOnpix;
 };

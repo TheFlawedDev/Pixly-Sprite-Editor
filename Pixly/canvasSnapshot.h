@@ -19,7 +19,11 @@ public:
 
     QColor getPixel(int x, int y) const;
 
+    std::vector<unsigned char> getPixels(std::vector <int[2]>);
+
     void setPixel(int x, int y, const QColor& rgba);
+
+    void setPixels(std::vector <int[2]> selection,std::vector<unsigned char>);
 
     const QImage& getCanvasSnapshotData() const;
 
@@ -27,6 +31,7 @@ public:
 
     void jsonLoad(QString fileName);
 
+    //wth is the stupid file library again. ugh.
 
 
 private:
