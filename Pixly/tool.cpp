@@ -1,7 +1,7 @@
 #include "tool.h"
 
-std::function<void(canvasSnapshot&, int x, int y)> affectOnPix;
+std::function<void(Canvas&, int x, int y)> affectOnPix;
 
-tool::tool(std::function<void(canvasSnapshot&, int x, int y)> newAffect) {
+tool::tool(std::function<void(Canvas&, int x, int y)> newAffect) {
     affectOnPix = newAffect;
 }

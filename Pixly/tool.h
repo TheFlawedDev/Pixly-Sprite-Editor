@@ -1,12 +1,12 @@
 #ifndef TOOL_H
 #define TOOL_H
-#include "canvasSnapshot.h"
+#include "Canvas.h"
 class tool
 {
 public:
-    tool(std::function<void(canvasSnapshot&, int x, int y)>);
+    tool(std::function<void(Canvas&, int x, int y)>);
 
-    std::function<void(canvasSnapshot&, int x, int y)> affectOnpix;
+    std::function<void(Canvas&, int x, int y)> affectOnpix;
 };
 
 #endif // TOOL_H

@@ -1,15 +1,16 @@
 #include "action.h"
-#include "canvasSnapshot.h"
+#include "Canvas.h"
 
-canvasSnapshot oldPixels;
-canvasSnapshot newPixels;
+Canvas oldPixels;
+Canvas newPixels;
 
-action::action(canvasSnapshot newCanvas, canvasSnapshot oldCanvas) {
-
+action::action(Canvas newCanvas, Canvas oldCanvas) {
+    oldPixels = oldCanvas;
+    newPixels = newCanvas;
 }
-canvasSnapshot redoAction() {
-
+Canvas redoAction() {
+    return newPixels;
 }
-canvasSnapshot undoAction() {
-
+Canvas undoAction() {
+    return oldPixels;
 }

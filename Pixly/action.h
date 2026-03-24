@@ -1,14 +1,14 @@
 #ifndef ACTION_H
 #define ACTION_H
-#include "canvasSnapshot.h"
+#include "Canvas.h"
 class action {
 public:
-    action(canvasSnapshot newCanvas, canvasSnapshot oldCanvas);
-    canvasSnapshot redoAction();
-    canvasSnapshot undoAction();
+    action(Canvas newCanvas, Canvas oldCanvas);
+    Canvas redoAction();
+    Canvas undoAction();
 private:
-    canvasSnapshot oldPixels;
-    canvasSnapshot newPixels;
+    Canvas oldPixels;
+    Canvas newPixels;
 };
 
 #endif // ACTION_H
