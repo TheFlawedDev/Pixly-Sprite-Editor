@@ -9,6 +9,7 @@
 #define MODEL_H
 
 #include "Canvas.h"
+#include <string>
 #include <QObject>
 
 class Model : public QObject
@@ -18,9 +19,15 @@ class Model : public QObject
 public:
     explicit Model(QObject* parent = nullptr);
 
+    bool saveSspFile(std::string fileName) const;
+
+    bool loadSspFile(std::string fileName);
+
 private:
-    Canvas canvas;
+    int canvasWidth;
+    int canvasHeight;
     int canvasScale;
+    Canvas canvas;
 };
 
 #endif // MODEL_H
