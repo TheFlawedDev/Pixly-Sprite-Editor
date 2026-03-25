@@ -1,16 +1,16 @@
 #include "action.h"
-#include "Canvas.h"
+#include "canvas.h"
 
-Canvas oldPixels;
-Canvas newPixels;
+QImage oldPixels;
+QImage newPixels;
 
-action::action(Canvas newCanvas, Canvas oldCanvas) {
-    oldPixels = oldCanvas;
-    newPixels = newCanvas;
+action::action(QImage newCanvas, QImage oldCanvas) {
+   oldPixels = oldCanvas;
+   newPixels = newCanvas;
 }
-Canvas redoAction() {
+QImage redoAction() {
     return newPixels;
 }
-Canvas undoAction() {
+QImage undoAction() {
     return oldPixels;
 }

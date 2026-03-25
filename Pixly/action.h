@@ -1,14 +1,14 @@
 #ifndef ACTION_H
 #define ACTION_H
-#include "Canvas.h"
+#include "canvas.h"
 class action {
 public:
-    action(Canvas newCanvas, Canvas oldCanvas);
-    Canvas redoAction();
-    Canvas undoAction();
+    action(QImage newCanvas, QImage oldCanvas);
+    QImage redoAction();
+    QImage undoAction();
 private:
-    Canvas oldPixels;
-    Canvas newPixels;
+    QImage oldPixels;
+    QImage newPixels;
 };
 
 #endif // ACTION_H

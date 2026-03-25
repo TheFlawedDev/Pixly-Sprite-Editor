@@ -5,34 +5,118 @@
 
 #include "canvas.h"
 #include <QJsonArray>
+#include <QMouseEvent>
+#include <QPainter>
+#include <iostream>
 
-Canvas::Canvas(int width, int height)
-    : canvasData(width, height, QImage::Format_ARGB32)
+canvas::canvas(QWidget *parent, int width, int height)
+    : QWidget(parent), canvasData(width, height, QImage::Format_ARGB32)
 {
     canvasData.fill(Qt::transparent);
+
+    modified = false;
+    painting = false;
+    paintWidth = 1;
+    paintColor = Qt::black;
+
+    spritePixelSize = 20;
+    resize(width * spritePixelSize, height * spritePixelSize);
+    setMinimumSize(width * spritePixelSize, height * spritePixelSize);
 }
 
-QRgb Canvas::getPixel(int x, int y) const
+QRgb canvas::getPixel(int x, int y) const
 {
     return canvasData.pixel(x, y);
 }
 
-void Canvas::setPixel(int x, int y, const QRgb color)
+void canvas::setPixel(int x, int y, const QRgb color)
 {
     canvasData.setPixel(x, y, color);
 }
 
-const QImage& Canvas::getCanvasData() const
+void canvas::setPaintColor(const QColor &newColor)
+{
+    paintColor = newColor;
+}
+
+void canvas::setPaintWidth(int newWidth)
+{
+    paintWidth = newWidth;
+}
+
+void canvas::mousePressEvent(QMouseEvent *event)
+{
+    if (event->button() == Qt::LeftButton){
+        int x = event->position().toPoint().x() / spritePixelSize;
+        int y = event->position().toPoint().y() / spritePixelSize;
+
+        lastPoint = QPoint(x, y);
+        painting = true;
+    }
+
+    std::cout<<"drawing"<<std::endl;
+}
+
+void canvas::mouseMoveEvent(QMouseEvent *event)
+{
+    if (((event->buttons() & Qt::LeftButton) && painting)){
+        int x = event->position().toPoint().x() / spritePixelSize;
+        int y = event->position().toPoint().y() / spritePixelSize;
+
+        paintLine(QPoint(x,y));
+    }
+}
+
+void canvas::mouseReleaseEvent(QMouseEvent *event)
+{
+    if ((event->button() == Qt::LeftButton && painting)){
+        int x = event->position().toPoint().x() / spritePixelSize;
+        int y = event->position().toPoint().y() / spritePixelSize;
+
+        paintLine(QPoint(x,y));
+        painting = false;
+    }
+
+    std::cout<<"done"<<std::endl;
+}
+
+void canvas::paintLine(const QPoint &endPoint)
+{
+    QPainter painter(&canvasData);
+    painter.setPen(QPen(paintColor, paintWidth));
+    painter.drawLine(lastPoint, endPoint);
+
+    modified = true;
+    lastPoint = endPoint;
+    update();
+}
+
+void canvas::paintEvent(QPaintEvent *event)
+{
+    QPainter painter(this);
+    painter.fillRect(rect(), Qt::white);
+
+    for(int y = 0; y < canvasData.height(); y++){
+
+        for(int x = 0; x < canvasData.width(); x++){
+
+            QColor color = QColor::fromRgba(canvasData.pixel(x, y));
+            painter.fillRect(x * spritePixelSize, y * spritePixelSize, spritePixelSize, spritePixelSize, color);
+        }
+    }
+}
+
+const QImage& canvas::getCanvasData() const
 {
     return canvasData;
 }
 
-void Canvas::setCanvasData(const QImage& otherCanvasData)
+void canvas::setCanvasData(const QImage& otherCanvasData)
 {
     canvasData = otherCanvasData;
 }
 
-QJsonObject Canvas::toJson() const
+QJsonObject canvas::toJson() const
 {
     int width = canvasData.width();
     int height = canvasData.height();
@@ -68,7 +152,7 @@ QJsonObject Canvas::toJson() const
     return canvasJson;
 }
 
-void Canvas::fromJson(const QJsonObject& canvasJson)
+void canvas::fromJson(const QJsonObject& canvasJson)
 {
     int width = canvasJson["width"].toInt();
     int height = canvasJson["height"].toInt();

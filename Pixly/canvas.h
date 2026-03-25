@@ -10,16 +10,19 @@
 
 #include <QImage>
 #include <QJsonObject>
+#include <QWidget>
 
-class Canvas
+class canvas : public QWidget
 {
+    Q_OBJECT
+
 public:
     /*
      * @brief Constructor for a new canvas object.
      * @param width The canvas width.
      * @param height The canvas height.
      */
-    Canvas(int width = 32, int height = 32);
+    canvas(QWidget *parent = nullptr, int width = 32, int height = 32);
 
     QRgb getPixel(int x, int y) const;
 
@@ -39,8 +42,72 @@ public:
      */
     void fromJson(const QJsonObject& canvasJson);
 
+    /*
+     *
+     *
+     *
+     */
+    void setPaintColor(const QColor &newColor);
+
+    /*
+     *
+     *
+     *
+     */
+    void setPaintWidth(int newWidth);
+
+protected:
+
+    /*
+     *
+     *
+     *
+     */
+    void mousePressEvent(QMouseEvent *event);
+
+    /*
+     *
+     *
+     *
+     */
+    void mouseMoveEvent(QMouseEvent *event);
+
+    /*
+     *
+     *
+     *
+     */
+    void mouseReleaseEvent(QMouseEvent *event);
+
+    /*
+     *
+     *
+     *
+     */
+    void paintEvent(QPaintEvent *event);
+
 private:
+
+    /*
+     *
+     *
+     *
+     */
+    void paintLine(const QPoint &endPoint);
+
     QImage canvasData; // QImage object to retrieve canvas information such as pixel location, pixel color, canvas width & height.
+
+    bool modified; // A boolean representing if the canvas has been modified.
+
+    bool painting; // A boolean representing if drawing is currently taking place.
+
+    int paintWidth;
+
+    QColor paintColor;
+
+    QPoint lastPoint;
+
+    int spritePixelSize;
 };
 
 #endif // CANVAS_H

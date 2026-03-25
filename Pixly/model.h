@@ -8,8 +8,9 @@
 #ifndef MODEL_H
 #define MODEL_H
 
-#include "Canvas.h"
+#include "canvas.h"
 #include <QObject>
+#include <QColor>
 
 class Model : public QObject
 {
@@ -19,8 +20,15 @@ public:
     explicit Model(QObject* parent = nullptr);
 
 private:
-    Canvas canvas;
+    canvas canvas;
     int canvasScale;
+
+public slots:
+    void colorButtonHandle();
+
+signals:
+    void colorSelectedSignal(const QColor& color);
+
 };
 
 #endif // MODEL_H

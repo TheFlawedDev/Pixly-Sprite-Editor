@@ -28,6 +28,63 @@ public:
 
 private:
     Ui::MainWindow* ui;
+    canvas* canvas;
+
+private slots:
+    void on_Load_Button_clicked();
+
+    void on_Save_Button_clicked();
+
+    void on_Undo_Button_clicked();
+
+    void on_Redo_Button_clicked();
+
+    void on_Brush_Button_clicked();
+
+    void on_Erase_Button_clicked();
+
+    void on_Eyedropper_Button_clicked();
+
+    void on_Fill_Button_clicked();
+
+    void on_Tile_Button_clicked();
+
+    void on_NewFrame_Button_clicked();
+
+    void on_DeleteFrame_Button_clicked();
+
+    void on_Size_Slider_sliderMoved(int size);
+
+    void on_Color_Button_clicked(const QColor& color);
+
+signals:
+
+    void loadSignal();
+
+    void saveSignal();
+
+    void undoSignal();
+
+    void redoSignal();
+
+    void brushSignal();
+
+    void eraseSignal();
+
+    void eyedropperSignal();
+
+    void fillSignal();
+
+    void tileSignal();
+
+    void newFrameSignal();
+
+    void deleteFrameSignal();
+
+    void sizeSignal();
+
+    void colorSignal();
+
 };
 
 #endif // MAINWINDOW_H
