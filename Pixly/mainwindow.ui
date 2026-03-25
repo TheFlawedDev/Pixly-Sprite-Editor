@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>800</width>
-    <height>600</height>
+    <width>1004</width>
+    <height>840</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -17,10 +17,10 @@
    <widget class="QFrame" name="frame">
     <property name="geometry">
      <rect>
-      <x>660</x>
+      <x>860</x>
       <y>0</y>
       <width>133</width>
-      <height>251</height>
+      <height>381</height>
      </rect>
     </property>
     <property name="frameShape">
@@ -41,6 +41,20 @@
       <widget class="QPushButton" name="Save_Button">
        <property name="text">
         <string>Save</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="0">
+      <widget class="QPushButton" name="Undo_Button">
+       <property name="text">
+        <string>Undo</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="0">
+      <widget class="QPushButton" name="Redo_Button">
+       <property name="text">
+        <string>Redo</string>
        </property>
       </widget>
      </item>
@@ -72,29 +86,29 @@
        </property>
       </widget>
      </item>
-     <item row="3" column="0">
-      <widget class="QPushButton" name="Redo_Button">
+     <item row="8" column="0">
+      <widget class="QPushButton" name="Tile_Button">
        <property name="text">
-        <string>Redo</string>
+        <string>Tiling</string>
        </property>
       </widget>
      </item>
-     <item row="2" column="0">
-      <widget class="QPushButton" name="Undo_Button">
-       <property name="text">
-        <string>Undo</string>
+     <item row="9" column="0">
+      <widget class="QSlider" name="Size_Slider">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
        </property>
       </widget>
      </item>
     </layout>
    </widget>
-   <widget class="QWidget" name="widget" native="true">
+   <widget class="QWidget" name="canvasWidget" native="true">
     <property name="geometry">
      <rect>
-      <x>209</x>
+      <x>210</x>
       <y>0</y>
-      <width>441</width>
-      <height>381</height>
+      <width>640</width>
+      <height>640</height>
      </rect>
     </property>
     <property name="styleSheet">
@@ -106,8 +120,8 @@ border-color: red;
    <widget class="QFrame" name="frame_2">
     <property name="geometry">
      <rect>
-      <x>70</x>
-      <y>390</y>
+      <x>170</x>
+      <y>640</y>
       <width>721</width>
       <height>151</height>
      </rect>
@@ -122,9 +136,9 @@ border-color: red;
    <widget class="QFrame" name="frame_3">
     <property name="geometry">
      <rect>
-      <x>10</x>
-      <y>390</y>
-      <width>61</width>
+      <x>40</x>
+      <y>640</y>
+      <width>81</width>
       <height>151</height>
      </rect>
     </property>
@@ -139,7 +153,7 @@ border-color: red;
       <rect>
        <x>0</x>
        <y>20</y>
-       <width>51</width>
+       <width>71</width>
        <height>32</height>
       </rect>
      </property>
@@ -152,7 +166,7 @@ border-color: red;
       <rect>
        <x>0</x>
        <y>90</y>
-       <width>51</width>
+       <width>71</width>
        <height>32</height>
       </rect>
      </property>
@@ -185,16 +199,34 @@ border-color: red;
        <height>171</height>
       </rect>
      </property>
+     <widget class="QPushButton" name="Color_Button">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>60</y>
+        <width>90</width>
+        <height>29</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Color</string>
+      </property>
+     </widget>
     </widget>
    </widget>
+   <zorder>frame</zorder>
+   <zorder>frame_2</zorder>
+   <zorder>frame_3</zorder>
+   <zorder>frame_4</zorder>
+   <zorder>canvasWidget</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>800</width>
-     <height>33</height>
+     <width>1004</width>
+     <height>21</height>
     </rect>
    </property>
   </widget>
