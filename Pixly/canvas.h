@@ -1,5 +1,5 @@
 /*
- * Canvas
+ * Canvas class that represents a canvas holding a sprites pixel information (RGBA values).
  *
  * 3/24/2026
  * Jorge Velazquez and Jack Wakefield
@@ -15,32 +15,42 @@ class Canvas
 {
 public:
     /*
-     * @brief Constructor for a new canvas object.
-     * @param width The canvas width.
-     * @param height The canvas height.
+     * @brief Constructor for a new canvas.
+     * @param width Width of the canvas.
+     * @param height Height of the canvas.
      */
     Canvas(int width = 32, int height = 32);
 
+    /*
+     * @brief Gets the pixel at a specified point.
+     * @param x Horizontal position in the canvas.
+     * @param y Vertical position in the canvas.
+     * @return RGBA value of the point.
+     */
     QRgb getPixel(int x, int y) const;
 
+    /*
+     * @brief Sets the pixel at a specified point.
+     * @param x Horizontal position in the canvas.
+     * @param y Vertical position in the canvas.
+     * @param color RGBA value to set the pixel.
+     */
     void setPixel(int x, int y, QRgb color);
 
-    const QImage& getCanvasData() const;
-
-    void setCanvasData(const QImage& otherCanvasData);
-
     /*
-     * @brief Serializes the canvas object into a JSON string.
+     * @brief Serializes the canvas object into a JSON object.
+     * @return JSON object representation of the canvas.
      */
     QJsonObject toJson() const;
 
     /*
      * @brief Deserializes a JSON string ints a canvas object.
+     * @param canvasJson JSON object to be deserialized.
      */
     void fromJson(const QJsonObject& canvasJson);
 
 private:
-    QImage canvasData; // QImage object to retrieve canvas information such as pixel location, pixel color, canvas width & height.
+    QImage canvasData;
 };
 
 #endif // CANVAS_H

@@ -84,7 +84,6 @@ void Canvas::fromJson(const QJsonObject& canvasJson)
         for (int x = 0; x < width; x++)
         {
             QJsonObject pixelJson = row[x].toObject();
-
             int r = pixelJson["r"].toInt();
             int g = pixelJson["g"].toInt();
             int b = pixelJson["b"].toInt();
