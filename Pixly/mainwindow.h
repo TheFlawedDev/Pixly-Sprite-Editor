@@ -28,7 +28,7 @@ public:
 
 private:
     Ui::MainWindow* ui;
-    Canvas* canvas;
+    CanvasWidget* canvas;
 
 private slots:
     void on_Load_Button_clicked();

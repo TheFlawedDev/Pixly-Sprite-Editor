@@ -12,7 +12,7 @@
 #include <QJsonObject>
 #include <QWidget>
 
-class canvas : public QWidget
+class CanvasWidget : public QWidget
 {
     Q_OBJECT
 
@@ -22,7 +22,7 @@ public:
      * @param width The canvas width.
      * @param height The canvas height.
      */
-    canvas(QWidget *parent = nullptr, int width = 32, int height = 32);
+    CanvasWidget(QWidget *parent = nullptr, int width = 32, int height = 32);
 
     QRgb getPixel(int x, int y) const;
 

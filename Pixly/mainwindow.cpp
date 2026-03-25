@@ -12,7 +12,7 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
 {
     ui->setupUi(this);
 
-    canvas = new class Canvas(ui->canvasWidget, 32, 32);
+    canvas = new CanvasWidget(ui->canvasWidget, 32, 32);
     canvas->setGeometry(0, 0, ui->canvasWidget->width(), ui->canvasWidget->height());
     canvas->show();
 

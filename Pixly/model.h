@@ -8,7 +8,8 @@
 #ifndef MODEL_H
 #define MODEL_H
 
-#include "canvas2.h"
+#include "canvas.h"
+#include "canvaswidget.h"
 #include <string>
 #include <QObject>
 
@@ -52,7 +53,7 @@ private:
     int canvasWidth;
     int canvasHeight;
     int canvasScale;
-    Canvas canvas;
+    CanvasWidget canvas;
     QList<Canvas> animationFrames; // List of all the frames(Canvas)
     int currentFrameIndex; //
 

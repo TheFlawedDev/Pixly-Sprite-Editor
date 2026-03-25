@@ -3,13 +3,13 @@
  * Jorge Velazquez and Jack Wakefield
  */
 
-#include "canvas.h"
+#include "canvaswidget.h"
 #include <QJsonArray>
 #include <QMouseEvent>
 #include <QPainter>
 #include <iostream>
 
-canvas::canvas(QWidget *parent, int width, int height)
+CanvasWidget::CanvasWidget(QWidget *parent, int width, int height)
     : QWidget(parent), canvasData(width, height, QImage::Format_ARGB32)
 {
     canvasData.fill(Qt::transparent);
@@ -24,27 +24,27 @@ canvas::canvas(QWidget *parent, int width, int height)
     setMinimumSize(width * spritePixelSize, height * spritePixelSize);
 }
 
-QRgb canvas::getPixel(int x, int y) const
+QRgb CanvasWidget::getPixel(int x, int y) const
 {
     return canvasData.pixel(x, y);
 }
 
-void canvas::setPixel(int x, int y, const QRgb color)
+void CanvasWidget::setPixel(int x, int y, const QRgb color)
 {
     canvasData.setPixel(x, y, color);
 }
 
-void canvas::setPaintColor(const QColor &newColor)
+void CanvasWidget::setPaintColor(const QColor &newColor)
 {
     paintColor = newColor;
 }
 
-void canvas::setPaintWidth(int newWidth)
+void CanvasWidget::setPaintWidth(int newWidth)
 {
     paintWidth = newWidth;
 }
 
-void canvas::mousePressEvent(QMouseEvent *event)
+void CanvasWidget::mousePressEvent(QMouseEvent *event)
 {
     if (event->button() == Qt::LeftButton){
         int x = event->position().toPoint().x() / spritePixelSize;
@@ -57,7 +57,7 @@ void canvas::mousePressEvent(QMouseEvent *event)
     std::cout<<"drawing"<<std::endl;
 }
 
-void canvas::mouseMoveEvent(QMouseEvent *event)
+void CanvasWidget::mouseMoveEvent(QMouseEvent *event)
 {
     if (((event->buttons() & Qt::LeftButton) && painting)){
         int x = event->position().toPoint().x() / spritePixelSize;
@@ -67,7 +67,7 @@ void canvas::mouseMoveEvent(QMouseEvent *event)
     }
 }
 
-void canvas::mouseReleaseEvent(QMouseEvent *event)
+void CanvasWidget::mouseReleaseEvent(QMouseEvent *event)
 {
     if ((event->button() == Qt::LeftButton && painting)){
         int x = event->position().toPoint().x() / spritePixelSize;
@@ -80,7 +80,7 @@ void canvas::mouseReleaseEvent(QMouseEvent *event)
     std::cout<<"done"<<std::endl;
 }
 
-void canvas::paintLine(const QPoint &endPoint)
+void CanvasWidget::paintLine(const QPoint &endPoint)
 {
     QPainter painter(&canvasData);
     painter.setPen(QPen(paintColor, paintWidth));
@@ -91,7 +91,7 @@ void canvas::paintLine(const QPoint &endPoint)
     update();
 }
 
-void canvas::paintEvent(QPaintEvent *event)
+void CanvasWidget::paintEvent(QPaintEvent *event)
 {
     QPainter painter(this);
     painter.fillRect(rect(), Qt::white);
@@ -106,17 +106,17 @@ void canvas::paintEvent(QPaintEvent *event)
     }
 }
 
-const QImage& canvas::getCanvasData() const
+const QImage& CanvasWidget::getCanvasData() const
 {
     return canvasData;
 }
 
-void canvas::setCanvasData(const QImage& otherCanvasData)
+void CanvasWidget::setCanvasData(const QImage& otherCanvasData)
 {
     canvasData = otherCanvasData;
 }
 
-QJsonObject canvas::toJson() const
+QJsonObject CanvasWidget::toJson() const
 {
     int width = canvasData.width();
     int height = canvasData.height();
@@ -152,7 +152,7 @@ QJsonObject canvas::toJson() const
     return canvasJson;
 }
 
-void canvas::fromJson(const QJsonObject& canvasJson)
+void CanvasWidget::fromJson(const QJsonObject& canvasJson)
 {
     int width = canvasJson["width"].toInt();
     int height = canvasJson["height"].toInt();
