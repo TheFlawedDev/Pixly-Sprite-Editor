@@ -13,43 +13,43 @@
 
 using std::vector;
 
-Animation::Animation(QString filepath, QString baseFilepath, QLabel *targetLabel, int frames, int duration, float scaleFactor, QObject *parent) {
+Animation::Animation(QString filepath, QLabel *targetLabel, int frames, int duration, float scaleFactor, QObject *parent) {
+    IsFromFile = true;
     this->filepath = filepath;
-    this->baseFilepath = baseFilepath;
     this->scaleFactor = scaleFactor;
-    // QPixmap* rawSheet = new QPixmap(filepath);
     this->frames = frames;
     this->duration = duration;
     loadSpriteSheetFromFiles();
-    // frameWidth = rawSheet->width() * scaleFactor / frames;
-    // frameHeight = rawSheet->height() * scaleFactor;
-    // spriteSheet = new QPixmap(rawSheet->scaled(rawSheet->width() * scaleFactor,
-    //                                            rawSheet->height() * scaleFactor,
-    //                                            Qt::KeepAspectRatio,
-    //                                            Qt::FastTransformation));
     this->targetLabel = targetLabel;
-    // QPixmap* rawBase = new QPixmap(baseFilepath);
-    // baseSprite = new QPixmap(rawBase->scaled(rawBase->width() * scaleFactor,
-    //                                          rawBase->height() * scaleFactor,
-    //                                          Qt::KeepAspectRatio,
-    //                                          Qt::FastTransformation));
     durations = vector<float>{};
     for (int i = 0; i < frames; i++){
         durations.push_back(duration);
     }
 }
 
+Animation::Animation(QPixmap* spritesheet, QLabel *targetLabel, int frames, int duration, float scaleFactor, QObject *parent)
+{
+    loadSpriteSheetFromPixmaps(spritesheet);
+
+    IsFromFile = false;
+    this->scaleFactor = scaleFactor;
+    this->frames = frames;
+    this->duration = duration;
+    loadSpriteSheetFromFiles();
+    this->targetLabel = targetLabel;
+    durations = vector<float>{};
+    for (int i = 0; i < frames; i++){
+        durations.push_back(duration);
+    }
+}
 Animation::Animation(Animation& oldAnimation){
+    IsFromFile = oldAnimation.IsFromFile;
     this->filepath = oldAnimation.filepath;
-    this->baseFilepath = oldAnimation.baseFilepath;
     this->scaleFactor = oldAnimation.scaleFactor;
     this->frames = oldAnimation.frames;
     this->duration = oldAnimation.duration;
-    frameWidth = oldAnimation.frameWidth;
-    frameHeight = oldAnimation.frameHeight;
-    spriteSheet = new QPixmap(oldAnimation.spriteSheet);
+    loadSpriteSheetFromFiles();
     this->targetLabel = oldAnimation.targetLabel;
-    baseSprite = new QPixmap(oldAnimation.baseSprite);
     durations = vector<float>(oldAnimation.durations);
 }
 
@@ -90,8 +90,8 @@ void Animation::animate(int currentFrame, float speedModifier) {
         timer->start();
     }
     else {
-        // Base case resets to static image
-        targetLabel->setPixmap(*baseSprite);
+        // Base case resets to first animation frame
+        targetLabel->setPixmap(spriteSheet->copy(QRect{0, 0, frameWidth, frameHeight}));
     }
 }
 
@@ -104,21 +104,37 @@ void Animation::setScaling(float newScalingFactor){
     loadSpriteSheetFromFiles();
 }
 
-void Animation::insertFrame(int insertAt, float duration = -1f){
-    if (duration = -1f) {
-        durations.insert(insertAt, this->duration);
+void Animation::insertFrame(int insertAt, QPixmap* newSpriteSheet = nullptr){
+    durations.insert(durations.begin() + insertAt, this->duration);
+    frames++;
+    if (IsFromFile){
+        loadSpriteSheetFromFiles();
     }
     else {
-        durations.insert(insertAt, duration);
+        loadSpriteSheetFromPixmaps(newSpriteSheet);
     }
-    frames++;
-    loadSpriteSheetFromFiles();
+
 }
 
-void Animation::deleteFrame(int deleteAt){
-    durations.erase(deleteAt);
+void Animation::deleteFrame(int deleteAt, QPixmap* newSpriteSheet = nullptr){
+    durations.erase(durations.begin() + deleteAt);
     frames--;
-    loadSpriteSheetFromFiles();
+    if (IsFromFile){
+        loadSpriteSheetFromFiles();
+    }
+    else {
+        loadSpriteSheetFromPixmaps(newSpriteSheet);
+    }
+}
+
+void Animation::loadSpriteSheetFromPixmaps(QPixmap* spritesheet){
+    frameWidth = spritesheet->width() * scaleFactor / frames;
+    frameHeight = spritesheet->height() * scaleFactor;
+
+    this->spriteSheet = new QPixmap(spritesheet->scaled(spritesheet->width() * scaleFactor,
+                                                  spritesheet->height() * scaleFactor,
+                                                  Qt::KeepAspectRatio,
+                                                  Qt::FastTransformation));
 }
 
 void Animation::loadSpriteSheetFromFiles(){
@@ -129,11 +145,5 @@ void Animation::loadSpriteSheetFromFiles(){
     rawSheet->height() * scaleFactor,
     Qt::KeepAspectRatio,
     Qt::FastTransformation));
-
-    QPixmap* rawBase = new QPixmap(baseFilepath);
-    baseSprite = new QPixmap(rawBase->scaled(rawBase->width() * scaleFactor,
-                                             rawBase->height() * scaleFactor,
-                                             Qt::KeepAspectRatio,
-                                             Qt::FastTransformation));
 }
 
