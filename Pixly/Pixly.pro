@@ -11,6 +11,7 @@ CONFIG += c++17
 SOURCES += \
     action.cpp \
     canvas.cpp \
+    canvaswidget.cpp \
     main.cpp \
     mainwindow.cpp \
     model.cpp \
@@ -19,6 +20,7 @@ SOURCES += \
 HEADERS += \
     action.h \
     canvas.h \
+    canvaswidget.h \
     mainwindow.h \
     model.h \
     tool.h
