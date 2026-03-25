@@ -22,6 +22,10 @@ void Canvas::setPixel(int x, int y, const QRgb color)
     canvasData.setPixel(x, y, color);
 }
 
+QImage Canvas::getImage() const {
+    return canvasData;
+}
+
 QJsonObject Canvas::toJson() const
 {
     int width = canvasData.width();

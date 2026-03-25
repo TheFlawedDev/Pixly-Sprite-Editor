@@ -1,8 +1,8 @@
 /*
  * Model
  *
- * 3/23/2026
- * Team
+ * 3/24/2026
+ * Jorge Velazquez and Jack Wakefield
  */
 
 #ifndef MODEL_H
@@ -16,6 +16,21 @@ class Model : public QObject
 {
     Q_OBJECT
 
+public slots:
+    /*
+     * @brief Creates a new working Canvas.
+     */
+    void addFrame();
+
+signals:
+    /*
+     * @brief Signals to View a sprite sheet update, allowing
+     * animation to be updated with the current canvas.
+     *
+     * @param QPixmap The update sprite sheet.
+     */
+    void spriteSheetUpdated(QPixmap spriteSheet);
+
 public:
     explicit Model(QObject* parent = nullptr);
 
@@ -28,6 +43,11 @@ private:
     int canvasHeight;
     int canvasScale;
     Canvas canvas;
+    QList<Canvas> animationFrames; // List of all the frames(Canvas)
+    int currentFrameIndex; //
+
+    // Helper method to stitch Canvas together for animation
+    void stitchSpriteSheet();
 };
 
 #endif // MODEL_H

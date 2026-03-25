@@ -50,6 +50,12 @@ public:
      */
     static Canvas fromJson(const QJsonObject& canvasJson);
 
+    /*
+     * @brief Getter method
+     * @return QImage The full canvas.
+     */
+    QImage getImage() const;
+
 private:
     QImage canvasData;
 };
