@@ -23,7 +23,7 @@ Model::Model(QObject* parent)
 //========================================
 // New Frame Created
 //========================================
-void Model::addFrame(){
+    void Model::addFrame(){
     // new blank canvas
     Canvas newFrame(canvasWidth, canvasHeight);
     // add new canvas to list of canvases
@@ -36,7 +36,7 @@ void Model::addFrame(){
     stitchSpriteSheet();
 }
 
-void Model::stitchSpriteSheet(){
+    void Model::stitchSpriteSheet(){
     // Get the size of the new spritesheet
     int spriteSheetSize = canvasWidth * (animationFrames.size());
     // Create a new QPixmap with update dimensions

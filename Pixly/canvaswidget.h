@@ -5,8 +5,8 @@
  * Jorge Velazquez and Jack Wakefield
  */
 
-#ifndef CANVAS_H
-#define CANVAS_H
+#ifndef CANVASWIDGET_H
+#define CANVASWIDGET_H
 
 #include <QImage>
 #include <QJsonObject>
@@ -110,4 +110,4 @@ private:
     int spritePixelSize;
 };
 
-#endif // CANVAS_H
+#endif // CANVASWIDGET_H

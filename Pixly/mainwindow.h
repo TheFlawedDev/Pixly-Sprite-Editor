@@ -9,6 +9,7 @@
 #define MAINWINDOW_H
 
 #include "model.h"
+#include "canvaswidget.h"
 #include <QMainWindow>
 
 QT_BEGIN_NAMESPACE

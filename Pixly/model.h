@@ -9,9 +9,9 @@
 #define MODEL_H
 
 #include "canvas.h"
-#include "canvaswidget.h"
 #include <string>
 #include <QObject>
+#include <QPixmap>
 
 class Model : public QObject
 {
@@ -53,7 +53,7 @@ private:
     int canvasWidth;
     int canvasHeight;
     int canvasScale;
-    CanvasWidget canvas;
+    Canvas canvas;
     QList<Canvas> animationFrames; // List of all the frames(Canvas)
     int currentFrameIndex; //
 
