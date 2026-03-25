@@ -7,6 +7,7 @@
 #include <QFile>
 #include <QPixmap>
 #include <QPainter>
+#include <QColorDialog>
 
 Model::Model(QObject* parent)
     : QObject{parent}
@@ -92,4 +93,15 @@ bool Model::loadSspFile(std::string fileName)
     QJsonDocument loadDoc(QJsonDocument::fromJson(saveData));
 
     return true;
+}
+
+//========================================
+// Button Dialog
+//========================================
+
+void Model::colorButtonHandle()
+{
+    QColor color = QColorDialog::getColor();
+    emit colorSelectedSignal(color);
+
 }
