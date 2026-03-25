@@ -8,7 +8,7 @@
 #ifndef MODEL_H
 #define MODEL_H
 
-#include "Canvas.h"
+#include "canvas2.h"
 #include <string>
 #include <QObject>
 
@@ -22,6 +22,11 @@ public slots:
      */
     void addFrame();
 
+    /*
+     *
+     */
+    void colorButtonHandle();
+
 signals:
     /*
      * @brief Signals to View a sprite sheet update, allowing
@@ -30,6 +35,11 @@ signals:
      * @param QPixmap The update sprite sheet.
      */
     void spriteSheetUpdated(QPixmap spriteSheet);
+
+    /*
+     *
+     */
+    void colorSelectedSignal(const QColor& color);
 
 public:
     explicit Model(QObject* parent = nullptr);
