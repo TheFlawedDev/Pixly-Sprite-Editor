@@ -19,11 +19,13 @@ private:
 public:
     Fill(int height, int width, QRgb color);
     void setFillColor(QRgb color);
-    void fill(int x, int y, Canvas& snapshot, vector<int[2]>& searchedPoints, QRgb centerColor);
+    void fill(int x, int y, Canvas& snapshot);
     void setUseDiagonals(bool);
 
 private:
     vector<int[2]> getPixelNeighbors(int x, int y);
+
+    void fillHelper(int x, int y, Canvas& snapshot, vector<int[2]>& searchedPoints, QRgb centerColor);
 
     bool checkInBounds(int x, int y);
 };
