@@ -44,10 +44,11 @@ public:
     QJsonObject toJson() const;
 
     /*
-     * @brief Deserializes a JSON string ints a canvas object.
+     * @brief Deserializes a JSON string into a canvas object.
      * @param canvasJson JSON object to be deserialized.
+     * @return Canvas from the JSON object.
      */
-    void fromJson(const QJsonObject& canvasJson);
+    static Canvas fromJson(const QJsonObject& canvasJson);
 
 private:
     QImage canvasData;

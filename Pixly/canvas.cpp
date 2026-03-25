@@ -58,8 +58,10 @@ QJsonObject Canvas::toJson() const
     return canvasJson;
 }
 
-void Canvas::fromJson(const QJsonObject& canvasJson)
+Canvas Canvas::fromJson(const QJsonObject& canvasJson)
 {
+    Canvas canvas;
+
     int width = canvasJson["width"].toInt();
     int height = canvasJson["height"].toInt();
 
@@ -83,5 +85,6 @@ void Canvas::fromJson(const QJsonObject& canvasJson)
         }
     }
 
-    canvasData = canvasDataFromJson;
+    canvas.canvasData = canvasDataFromJson;
+    return canvas;
 }
