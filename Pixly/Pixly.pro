@@ -14,14 +14,16 @@ SOURCES += \
     main.cpp \
     mainwindow.cpp \
     model.cpp \
-    tool.cpp
+    tool.cpp \
+    animation.cpp
 
 HEADERS += \
     action.h \
     canvas.h \
     mainwindow.h \
     model.h \
-    tool.h
+    tool.h \
+    animation.h
 
 FORMS += \
     mainwindow.ui
