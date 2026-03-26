@@ -63,8 +63,6 @@ private slots:
 
     void on_BurnDodge_Slider_sliderMoved(int size);
 
-    void on_Color_Button_clicked(const QColor& color);
-
 signals:
 
     void burnDodgeSliderSignal(int size);

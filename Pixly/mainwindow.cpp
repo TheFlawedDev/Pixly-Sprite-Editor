@@ -19,6 +19,7 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     // View -> Model
     connect(workspace, &Workspace::canvasInput, model, &Model::handleInput);
     connect(ui->Color_Button,&QPushButton::clicked, model, &Model::colorButtonHandle);
+    connect(ui->Eyedropper_Button,&QPushButton::clicked, model, &Model::eyedropperButtonHandle);
     connect(ui->NewFrame_Button, &QPushButton::clicked, model, &Model::addFrame); // new frame button click
     connect(this, &MainWindow::frameSelectedByUser, model, &Model::updateCanvas);
     connect(ui->Burn_Button, &QPushButton::clicked, model, &Model::burnButtonHandle);
@@ -27,7 +28,7 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
 
     // Model -> View
     connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
-    connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
+    //connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
     connect(model, &Model::frameAdded, this, &MainWindow::on_NewFrame_Added_By_Model);
 }
 
