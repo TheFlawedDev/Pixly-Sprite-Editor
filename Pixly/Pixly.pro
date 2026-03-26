@@ -12,6 +12,7 @@ SOURCES += \
     action.cpp \
     canvas.cpp \
     canvaswidget.cpp \
+    fill.cpp \
     main.cpp \
     mainwindow.cpp \
     model.cpp \

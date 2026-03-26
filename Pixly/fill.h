@@ -1,15 +1,15 @@
 #ifndef FILL_H
 #define FILL_H
 
-#include <vector>
-#include <algorithm>
 #include <QRgb>
 #include "canvas.h"
+#include <algorithm>
+#include <vector>
 
 using std::vector, std::find;
 
-class Fill{
-
+class Fill
+{
 private:
     int Height;
     int Width;
@@ -19,13 +19,13 @@ private:
 public:
     Fill(int height, int width, QRgb color);
     void setFillColor(QRgb color);
-    void fill(int x, int y, Canvas& snapshot);
+    void fill(int x, int y, Canvas &snapshot);
     void setUseDiagonals(bool);
 
 private:
     vector<int[2]> getPixelNeighbors(int x, int y);
 
-    void fillHelper(int x, int y, Canvas& snapshot, vector<int[2]>& searchedPoints, QRgb centerColor);
+    void fillHelper(int x, int y, Canvas &snapshot, vector<int[2]> &searchedPoints, QRgb centerColor);
 
     bool checkInBounds(int x, int y);
 };
