@@ -21,6 +21,7 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     connect(ui->Color_Button,&QPushButton::clicked, model, &Model::colorButtonHandle);
     connect(ui->NewFrame_Button, &QPushButton::clicked, model, &Model::addFrame); // new frame button click
     connect(this, &MainWindow::frameSelectedByUser, model, &Model::updateCanvas);
+    connect()
 
     // Model -> View
     connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
@@ -32,6 +33,8 @@ MainWindow::~MainWindow()
 {
     delete ui;
 }
+
+void
 
 void MainWindow::on_Load_Button_clicked()
 {

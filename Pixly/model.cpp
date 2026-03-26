@@ -9,9 +9,36 @@
 #include <QPainter>
 #include <QColorDialog>
 
+Model::Brush curBrush;
+
 void Model::handleInput(QPoint point)
 {
-    canvas.setPixel(point.x(), point.y(), color);
+    //TODO Do brush handling heeerrrreeee
+    switch (curBrush){
+    //paint
+    case 0:
+        canvas.setPixel(point.x(), point.y(), color);
+        break;
+    //fill
+    case 1:
+        break;
+    //burn
+    case 2:
+    {
+        QRgb colorToBurn = canvas.getPixel(point.x(), point.y());
+        canvas.setPixel(point.x(), point.y(), qRgb(qRed(colorToBurn-10), qGreen(colorToBurn-10), qBlue(colorToBurn-10)));
+        break;
+    }
+    //dodge
+    case 3:
+    {
+        QRgb colorToDodge = canvas.getPixel(point.x(), point.y());
+        canvas.setPixel(point.x(), point.y(), qRgb(qRed(colorToDodge+10), qGreen(colorToDodge+10), qBlue(colorToDodge+10)));
+        break;
+    }
+
+
+    }
     emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
 }
 
@@ -30,8 +57,9 @@ Model::Model(QObject* parent)
     // uncomment below after setting models initial state.
      animationFrames.append(canvas);
      currentFrameIndex = 0;
-}
+     Brush curBrush = PAINT;
 
+}
 //========================================
 // New Frame Created
 //========================================
@@ -130,5 +158,9 @@ void Model::colorButtonHandle()
 {
     QColor color = QColorDialog::getColor();
     emit colorSelectedSignal(color);
+}
 
+void Model::burnButtonHandle()
+{
+    curBrush =  BURN;
 }

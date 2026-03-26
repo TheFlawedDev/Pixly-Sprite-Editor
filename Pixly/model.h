@@ -25,13 +25,18 @@ public slots:
     void addFrame();
 
     /*
-     *
+     * @brief Handles the changing of colors via the color button.
      */
     void colorButtonHandle();
     /*
      * @brief Updates canvas interacted by model.
      */
     void updateCanvas(int index);
+    /*
+     * @brief Updates tool to the burn tool
+     */
+    void burnButtonHandle();
+
 
 signals:
     void updateCanvasWidget(QImage image);
@@ -57,6 +62,9 @@ signals:
     void colorSelectedSignal(const QColor& color);
 
 public:
+
+    enum Brush {PAINT, FILL, BURN, DODGE, EYEDROPPER};
+
     explicit Model(QObject* parent = nullptr);
 
     bool saveSspFile(std::string fileName) const;
@@ -71,6 +79,7 @@ private:
     Canvas canvas;
     QList<Canvas> animationFrames; // List of all the frames(Canvas)
     int currentFrameIndex;
+
 
     // Helper method to stitch Canvas together for animation
     void stitchSpriteSheet();
