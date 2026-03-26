@@ -8,10 +8,16 @@
 #include <QPixmap>
 #include <QPainter>
 #include <QColorDialog>
+#include "fill.h"
 
 void Model::handleInput(QPoint point)
 {
-    canvas.setPixel(point.x(), point.y(), color);
+    if (!fill){
+        canvas.setPixel(point.x(), point.y(), color);
+    }
+    else{
+        Fill(canvas.getWidth(), canvas.getHeight(), color).fill(point.x(), point.y(), canvas);
+    }
     emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
 }
 
@@ -19,6 +25,7 @@ Model::Model(QObject* parent)
     : QObject(parent)
 {
     color = qRgba(0, 0, 0, 255);
+    fill = false;
     canvasWidth = 32;
     canvasHeight = 32;
     canvasScale = 20;
@@ -131,4 +138,12 @@ void Model::colorButtonHandle()
     QColor color = QColorDialog::getColor();
     emit colorSelectedSignal(color);
 
+}
+
+void Model::onBrushToggle(){
+    fill = false;
+}
+
+void Model::onFillToggle(){
+    fill = true;
 }

@@ -33,6 +33,9 @@ public slots:
      */
     void updateCanvas(int index);
 
+    void onFillToggle();
+    void onBrushToggle();
+
 signals:
     void updateCanvasWidget(QImage image);
 
@@ -54,7 +57,7 @@ signals:
     /*
      *
      */
-    void colorSelectedSignal(const QColor& color);
+    void colorSelectedSignal(QColor& color);
 
 public:
     explicit Model(QObject* parent = nullptr);
@@ -71,6 +74,7 @@ private:
     Canvas canvas;
     QList<Canvas> animationFrames; // List of all the frames(Canvas)
     int currentFrameIndex;
+    bool fill;
 
     // Helper method to stitch Canvas together for animation
     void stitchSpriteSheet();

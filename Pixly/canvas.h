@@ -56,6 +56,9 @@ public:
      */
     const QImage& getImage() const;
 
+    int getHeight();
+    int getWidth();
+
 private:
     QImage canvasData;
 };

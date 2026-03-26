@@ -24,9 +24,9 @@ public:
     void setUseDiagonals(bool);
 
 private:
-    vector<int *> getPixelNeighbors(int x, int y);
+    vector<vector<int>> getPixelNeighbors(int x, int y, vector<vector<int>> neighbors);
 
-    void fillHelper(int x, int y, Canvas &snapshot, vector<int *> &searchedPoints, QRgb centerColor);
+    void fillHelper(int x, int y, Canvas &snapshot, vector<vector<int>> &searchedPoints, QRgb centerColor);
 
     bool checkInBounds(int x, int y);
 };

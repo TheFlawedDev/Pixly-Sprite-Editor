@@ -59,7 +59,7 @@ private slots:
 
     void on_Size_Slider_sliderMoved(int size);
 
-    void on_Color_Button_clicked(const QColor& color);
+    void on_Color_Button_clicked(QColor& color);
 
 signals:
 
