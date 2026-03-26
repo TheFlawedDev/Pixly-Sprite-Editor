@@ -11,19 +11,19 @@ CONFIG += c++17
 SOURCES += \
     action.cpp \
     canvas.cpp \
-    canvaswidget.cpp \
     main.cpp \
     mainwindow.cpp \
     model.cpp \
-    tool.cpp
+    tool.cpp \
+    workspace.cpp
 
 HEADERS += \
     action.h \
     canvas.h \
-    canvaswidget.h \
     mainwindow.h \
     model.h \
-    tool.h
+    tool.h \
+    workspace.h
 
 FORMS += \
     mainwindow.ui

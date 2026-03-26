@@ -54,7 +54,7 @@ public:
      * @brief Getter method
      * @return QImage The full canvas.
      */
-    QImage getImage() const;
+    const QImage& getImage() const;
 
 private:
     QImage canvasData;

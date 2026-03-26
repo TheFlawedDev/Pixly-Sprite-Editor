@@ -9,9 +9,18 @@
 #include <QPainter>
 #include <QColorDialog>
 
-Model::Model(QObject* parent)
-    : QObject{parent}
+void Model::handleInput(QPoint point)
 {
+    canvas.setPixel(point.x(), point.y(), color);
+    emit updateCanvasWidget(canvas.getImage());
+}
+
+Model::Model(QObject* parent)
+    : QObject(parent)
+{
+    color = qRgba(0, 0, 0, 255);
+    canvas = Canvas();
+    emit updateCanvasWidget(canvas.getImage());
     //TODO: when model is initialize with the user defined canvas W x H,
     // we need to append this first canvas (frame ZERO) to 'animationFrames' to prevent
     // the spritesheet from missing the first Canvas.

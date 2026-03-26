@@ -1,0 +1,78 @@
+/*
+ * 3/26/2026
+ * Keaton Voordeckers and Jack Wakefield
+ */
+
+#include "workspace.h"
+#include <QMouseEvent>
+#include <QPainter>
+#include <math.h>
+
+void Workspace::updateDisplay(QImage canvas)
+{
+    display = canvas.scaled(640, 640); // TODO: tied to widget size
+
+    update();
+}
+
+Workspace::Workspace(QWidget *parent)
+    : QWidget(parent)
+{}
+
+void Workspace::setPaintColor(const QColor &newColor)
+{
+    paintColor = newColor;
+}
+
+// void Workspace::setPaintWidth(int newWidth)
+// {
+//     paintWidth = newWidth;
+// }
+
+void Workspace::mousePressEvent(QMouseEvent* event)
+{
+    if (event->button() == Qt::LeftButton)
+    {
+        QPoint point = event->position().toPoint();
+
+        int x = point.x() / 20; // TODO: hard coded
+        int y = point.y() / 20; // TODO: hard coded
+
+        emit canvasInput(QPoint(x, y));
+
+        leftButtonActive = true;
+    }
+}
+
+void Workspace::mouseMoveEvent(QMouseEvent* event)
+{
+    if (((event->buttons() & Qt::LeftButton) && leftButtonActive))
+    {
+        QPoint point = event->position().toPoint();
+
+        int x = point.x() / 20; // TODO: hard coded
+        int y = point.y() / 20; // TODO: hard coded
+
+        emit canvasInput(QPoint(x, y));
+    }
+}
+
+void Workspace::mouseReleaseEvent(QMouseEvent* event)
+{
+    if ((event->button() == Qt::LeftButton && leftButtonActive))
+    {
+        leftButtonActive = false;
+    }
+}
+
+void Workspace::paintEvent(QPaintEvent* event)
+{
+    QPainter painter(this);
+
+    painter.drawImage(QPoint(0, 0), display);
+}
+
+void Workspace::resizeEvent(QResizeEvent* event)
+{
+    // TODO: canvas scale??
+}
