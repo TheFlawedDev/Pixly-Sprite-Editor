@@ -50,6 +50,10 @@ private slots:
 
     void on_Tile_Button_clicked();
 
+    void on_Burn_Button_clicked();
+
+    void on_Dodge_Button_clicked();
+
     /*
      * @brief Creates a new frame button in Frame container.
      */
@@ -60,8 +64,14 @@ private slots:
     void on_Size_Slider_sliderMoved(int size);
 
     void on_Color_Button_clicked(QColor& color);
+    void on_BurnDodge_Slider_sliderMoved(int size);
 
 signals:
+
+    void burnDodgeSliderSignal(int size);
+    void burnSignal();
+
+    void dodgeSignal();
 
     void loadSignal();
 

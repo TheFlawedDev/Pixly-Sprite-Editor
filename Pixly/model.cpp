@@ -10,13 +10,71 @@
 #include <QColorDialog>
 #include "fill.h"
 
+int burnDodgeAmount = 3;
+Model::Brush curBrush;
 void Model::handleInput(QPoint point)
 {
-    if (!fill){
+    //TODO Do brush handling heeerrrreeee
+    switch (curBrush){
+    //paint
+    case 0:
         canvas.setPixel(point.x(), point.y(), color);
+        break;
+    //fill
+    case 1:
+        break;
+    //burn
+    case 2:
+    {
+        QRgb colorToBurn = canvas.getPixel(point.x(), point.y());
+        int red;
+        int green;
+        int blue;
+        if(qRed(colorToBurn)-burnDodgeAmount > 0)
+            red = qRed(colorToBurn) - burnDodgeAmount;
+        else {
+            red = 0;
+        }
+        if(qBlue(colorToBurn)-burnDodgeAmount > 0)
+            blue = qBlue(colorToBurn) - burnDodgeAmount;
+        else {
+            blue = 0;
+        }
+        if(qGreen(colorToBurn)-burnDodgeAmount > 0)
+            green = qGreen(colorToBurn) - burnDodgeAmount;
+        else {
+            green = 0;
+        }
+        canvas.setPixel(point.x(), point.y(), qRgb(red, green, blue));
+        break;
     }
-    else{
-        Fill(canvas.getWidth(), canvas.getHeight(), color).fill(point.x(), point.y(), canvas);
+    //dodge
+    case 3:
+    {
+        QRgb colorToDodge = canvas.getPixel(point.x(), point.y());
+        int red;
+        int green;
+        int blue;
+        if(qRed(colorToDodge)+burnDodgeAmount <= 255)
+            red = qRed(colorToDodge) + burnDodgeAmount;
+        else {
+            red = 255;
+        }
+        if(qBlue(colorToDodge)+burnDodgeAmount <= 255)
+            blue = qBlue(colorToDodge) + burnDodgeAmount;
+        else {
+            blue = 255;
+        }
+        if(qGreen(colorToDodge)+burnDodgeAmount <= 255)
+            green = qGreen(colorToDodge) + burnDodgeAmount;
+        else {
+            green = 255;
+        }
+        canvas.setPixel(point.x(), point.y(), qRgb(red, green, blue));
+        break;
+    }
+
+
     }
     emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
 }
@@ -30,6 +88,7 @@ Model::Model(QObject* parent)
     canvasHeight = 32;
     canvasScale = 20;
     canvas = Canvas();
+
     emit updateCanvasWidget(canvas.getImage());
     //TODO: when model is initialize with the user defined canvas W x H,
     // we need to append this first canvas (frame ZERO) to 'animationFrames' to prevent
@@ -37,8 +96,9 @@ Model::Model(QObject* parent)
     // uncomment below after setting models initial state.
      animationFrames.append(canvas);
      currentFrameIndex = 0;
-}
+     Brush curBrush = PAINT;
 
+}
 //========================================
 // New Frame Created
 //========================================
@@ -135,9 +195,28 @@ bool Model::loadSspFile(std::string fileName)
 
 void Model::colorButtonHandle()
 {
+    color = colorPicker.getColor().rgba();
+}
+
+void Model::eyedropperButtonHandle()
+{
     QColor color = QColorDialog::getColor();
     emit colorSelectedSignal(color);
+}
 
+void Model::burnButtonHandle()
+{
+    curBrush =  BURN;
+}
+
+void Model::dodgeButtonHandle()
+{
+    curBrush = DODGE;
+}
+
+void Model::dodgeBurnSliderHandle(int size)
+{
+    burnDodgeAmount = size;
 }
 
 void Model::onBrushToggle(){
