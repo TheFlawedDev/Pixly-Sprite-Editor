@@ -50,7 +50,10 @@ private slots:
 
     void on_Tile_Button_clicked();
 
-    void on_NewFrame_Button_clicked();
+    /*
+     * @brief Creates a new frame button in Frame container.
+     */
+    void on_NewFrame_Added_By_Model(int index);
 
     void on_DeleteFrame_Button_clicked();
 
@@ -78,7 +81,10 @@ signals:
 
     void tileSignal();
 
-    void newFrameSignal();
+    /*
+     * @brief Sends the number in the frame buttons title to the Model.
+     */
+    void frameSelectedByUser(int index);
 
     void deleteFrameSignal();
 

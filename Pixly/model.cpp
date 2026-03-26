@@ -28,14 +28,19 @@ Model::Model(QObject* parent)
     // we need to append this first canvas (frame ZERO) to 'animationFrames' to prevent
     // the spritesheet from missing the first Canvas.
     // uncomment below after setting models initial state.
-    // animationFrames.append(canvas);
-    // currentFrameIndex = 0;
+     animationFrames.append(canvas);
+     currentFrameIndex = 0;
 }
 
 //========================================
 // New Frame Created
 //========================================
     void Model::addFrame(){
+        // TODO: what should be the limit of allowable frames the user can make?
+        if(animationFrames.size() > 8){
+            qDebug() << "TOO MANY FRAMES.";
+            return;
+        }
     // new blank canvas
     Canvas newFrame(canvasWidth, canvasHeight);
     // add new canvas to list of canvases
@@ -46,6 +51,8 @@ Model::Model(QObject* parent)
     canvas = animationFrames[currentFrameIndex];
     //update spritesheet with the new canvas
     stitchSpriteSheet();
+    // signal model to add frame button
+    emit frameAdded(currentFrameIndex);
 }
 
     void Model::stitchSpriteSheet(){
@@ -57,12 +64,12 @@ Model::Model(QObject* parent)
     fullImage.fill(Qt::transparent);
 
     QPainter painter(&fullImage);
-    int xDifference = 0;
+    int xOffset = 0;
 
     for (const auto& canvas : animationFrames){
         // copies image from QImage onto QPixmap
-       painter.drawImage(xDifference, 0, canvas.getImage());
-       xDifference += canvasWidth;
+       painter.drawImage(xOffset, 0, canvas.getImage());
+       xOffset += canvasWidth;
     }
     painter.end();
     // Signal to update animation
@@ -70,8 +77,16 @@ Model::Model(QObject* parent)
 }
 
 //========================================
-//
+// Frame button clicked updates working canvas
 //========================================
+    void Model::updateCanvas(int index){
+        qDebug() << "Canvas index: " << index;
+        canvas = animationFrames[index];
+        //TODO: We want to pass the QImage(from canvas) to CanvasWidget so the UI uses the image the frame relates too.
+        //IF the View holds the instance of CanvasWidget then this slot needs to emit a signal that passes canvas.getImage to the view.
+        // So that Canvas can change its drawing to the models current image.
+        //IF Model holds the instance we pass the QImage directly but need to figure out how to update the Views version. BIG BRAIN.
+    }
 
 
 bool Model::saveSspFile(std::string fileName) const
