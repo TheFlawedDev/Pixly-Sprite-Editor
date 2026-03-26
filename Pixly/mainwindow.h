@@ -9,7 +9,7 @@
 #define MAINWINDOW_H
 
 #include "model.h"
-#include "canvaswidget.h"
+#include "workspace.h"
 #include <QMainWindow>
 
 QT_BEGIN_NAMESPACE
@@ -29,7 +29,7 @@ public:
 
 private:
     Ui::MainWindow* ui;
-    CanvasWidget* canvas;
+    Workspace* workspace;
 
 private slots:
     void on_Load_Button_clicked();
