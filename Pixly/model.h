@@ -54,6 +54,9 @@ public slots:
      */
     void dodgeBurnSliderHandle(int size);
 
+    void onFillToggle();
+    void onBrushToggle();
+
 signals:
     void updateCanvasWidget(QImage image);
 
@@ -72,6 +75,10 @@ signals:
      */
     void frameAdded(int index);
 
+    /*
+     *
+     */
+    void colorSelectedSignal(QColor& color);
 
 public:
 
@@ -92,6 +99,7 @@ private:
     Canvas canvas;
     QList<Canvas> animationFrames; // List of all the frames(Canvas)
     int currentFrameIndex;
+    bool fill;
 
 
     // Helper method to stitch Canvas together for animation

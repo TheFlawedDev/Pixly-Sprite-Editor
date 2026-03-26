@@ -8,6 +8,7 @@
 #include <QPixmap>
 #include <QPainter>
 #include <QColorDialog>
+#include "fill.h"
 
 int burnDodgeAmount = 3;
 Model::Brush curBrush;
@@ -82,6 +83,7 @@ Model::Model(QObject* parent)
     : QObject(parent)
 {
     color = qRgba(0, 0, 0, 255);
+    fill = false;
     canvasWidth = 32;
     canvasHeight = 32;
     canvasScale = 20;
@@ -215,4 +217,12 @@ void Model::dodgeButtonHandle()
 void Model::dodgeBurnSliderHandle(int size)
 {
     burnDodgeAmount = size;
+}
+
+void Model::onBrushToggle(){
+    fill = false;
+}
+
+void Model::onFillToggle(){
+    fill = true;
 }
