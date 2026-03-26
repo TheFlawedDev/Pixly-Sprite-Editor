@@ -12,6 +12,7 @@
 #include <string>
 #include <QObject>
 #include <QPixmap>
+#include <QColorDialog>
 
 class Model : public QObject
 {
@@ -28,6 +29,12 @@ public slots:
      *
      */
     void colorButtonHandle();
+
+    /*
+     *
+     */
+    void eyedropperButtonHandle();
+
     /*
      * @brief Updates canvas interacted by model.
      */
@@ -51,10 +58,6 @@ signals:
      */
     void frameAdded(int index);
 
-    /*
-     *
-     */
-    void colorSelectedSignal(const QColor& color);
 
 public:
     explicit Model(QObject* parent = nullptr);
@@ -68,6 +71,7 @@ private:
     int canvasWidth;
     int canvasHeight;
     int canvasScale;
+    QColorDialog colorPicker;
     Canvas canvas;
     QList<Canvas> animationFrames; // List of all the frames(Canvas)
     int currentFrameIndex;

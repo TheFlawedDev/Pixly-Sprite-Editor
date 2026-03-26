@@ -23,6 +23,7 @@ Model::Model(QObject* parent)
     canvasHeight = 32;
     canvasScale = 20;
     canvas = Canvas();
+
     emit updateCanvasWidget(canvas.getImage());
     //TODO: when model is initialize with the user defined canvas W x H,
     // we need to append this first canvas (frame ZERO) to 'animationFrames' to prevent
@@ -128,7 +129,10 @@ bool Model::loadSspFile(std::string fileName)
 
 void Model::colorButtonHandle()
 {
-    QColor color = QColorDialog::getColor();
-    emit colorSelectedSignal(color);
+    color = colorPicker.getColor().rgba();
+}
+
+void Model::eyedropperButtonHandle()
+{
 
 }
