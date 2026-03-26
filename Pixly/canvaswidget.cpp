@@ -55,6 +55,8 @@ void CanvasWidget::mousePressEvent(QMouseEvent *event)
     }
 
     std::cout<<"drawing"<<std::endl;
+
+    emit updatedCanvas(canvasData);
 }
 
 void CanvasWidget::mouseMoveEvent(QMouseEvent *event)
@@ -78,6 +80,8 @@ void CanvasWidget::mouseReleaseEvent(QMouseEvent *event)
     }
 
     std::cout<<"done"<<std::endl;
+
+    // emit updatedCanvas(canvasData);
 }
 
 void CanvasWidget::paintLine(const QPoint &endPoint)
@@ -113,7 +117,9 @@ const QImage& CanvasWidget::getCanvasData() const
 
 void CanvasWidget::setCanvasData(const QImage& otherCanvasData)
 {
+    std::cout<<"canvas undon"<<std::endl;
     canvasData = otherCanvasData;
+    update();
 }
 
 QJsonObject CanvasWidget::toJson() const

@@ -8,6 +8,7 @@
 #include <QPixmap>
 #include <QPainter>
 #include <QColorDialog>
+#include <iostream>
 
 Model::Model(QObject* parent)
     : QObject{parent}
@@ -108,4 +109,25 @@ void Model::colorButtonHandle()
     QColor color = QColorDialog::getColor();
     emit colorSelectedSignal(color);
 
+}
+
+
+
+// potential handling for canvaswidget
+
+void Model::handleCanvasUpdated(QImage newCanvasData) {
+    undoStack.push(newCanvasData);
+
+    std::cout<<"added to undoStack"<<std::endl;
+}
+
+void Model::handleUndoPressed() {
+    //temp, ideally disable undo when stack empty
+    if(undoStack.empty())
+        return;
+
+    emit updateCanvas(undoStack.top());
+    undoStack.pop();
+
+    std::cout<<"removed from undoStack"<<std::endl;
 }

@@ -30,6 +30,10 @@ public slots:
      */
     void colorButtonHandle();
 
+    void handleCanvasUpdated(QImage newCanvasData);
+
+    void handleUndoPressed();
+
 signals:
     /*
      * @brief Signals to View a sprite sheet update, allowing
@@ -43,6 +47,8 @@ signals:
      *
      */
     void colorSelectedSignal(const QColor& color);
+
+    void updateCanvas(QImage newCanvasData);
 
 public:
     explicit Model(QObject* parent = nullptr);
@@ -64,7 +70,7 @@ private:
     void stitchSpriteSheet();
 
     std::stack<QImage> undoStack;
-    std::stack <QImage> redoStack;
+    std::stack<QImage> redoStack;
 };
 
 #endif // MODEL_H

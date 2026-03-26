@@ -19,8 +19,15 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     // View -> Model
     connect(ui->Color_Button,&QPushButton::clicked, model, &Model::colorButtonHandle);
 
+    connect(canvas, &CanvasWidget::updatedCanvas, model, &Model::handleCanvasUpdated);
+
+    connect(ui->Undo_Button, &QPushButton::clicked, model, &Model::handleUndoPressed);
+
+
     // Model -> View
     connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
+
+    connect(model, &Model::updateCanvas, canvas, &CanvasWidget::setCanvasData);
 
 }
 

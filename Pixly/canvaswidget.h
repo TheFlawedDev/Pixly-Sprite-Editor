@@ -30,7 +30,7 @@ public:
 
     const QImage& getCanvasData() const;
 
-    void setCanvasData(const QImage& otherCanvasData);
+    // void setCanvasData(const QImage& otherCanvasData); made slot?
 
     /*
      * @brief Serializes the canvas object into a JSON string.
@@ -108,6 +108,13 @@ private:
     QPoint lastPoint;
 
     int spritePixelSize;
+
+signals:
+    void updatedCanvas(QImage newCanvasData);
+
+public slots:
+    void setCanvasData(const QImage& otherCanvasData);
+
 };
 
 #endif // CANVASWIDGET_H
