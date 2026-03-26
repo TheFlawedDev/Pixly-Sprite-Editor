@@ -19,13 +19,20 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     // View -> Model
     connect(workspace, &Workspace::canvasInput, model, &Model::handleInput);
     connect(ui->Color_Button,&QPushButton::clicked, model, &Model::colorButtonHandle);
+    connect(ui->Eyedropper_Button,&QPushButton::clicked, model, &Model::eyedropperButtonHandle);
     connect(ui->NewFrame_Button, &QPushButton::clicked, model, &Model::addFrame); // new frame button click
+    connect(ui->Fill_Button, &QPushButton::clicked, model, &Model::onFillToggle);
+    connect(ui->Brush_Button, &QPushButton::clicked, model, &Model::onBrushToggle);
     connect(this, &MainWindow::frameSelectedByUser, model, &Model::updateCanvas);
+    connect(ui->Burn_Button, &QPushButton::clicked, model, &Model::burnButtonHandle);
+    connect(ui->Dodge_Button, &QPushButton::clicked, model, &Model::dodgeButtonHandle);
+    connect(ui->Burn_Dodge_Slider, &QSlider::sliderMoved, model, &Model::dodgeBurnSliderHandle);
 
     // Model -> View
     connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
-    connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
+    //connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
     connect(model, &Model::frameAdded, this, &MainWindow::on_NewFrame_Added_By_Model);
+
 }
 
 MainWindow::~MainWindow()
@@ -77,7 +84,7 @@ void MainWindow::on_Eyedropper_Button_clicked()
 
 void MainWindow::on_Fill_Button_clicked()
 {
-
+    emit fillSignal();
 }
 
 
@@ -97,7 +104,7 @@ void MainWindow::on_NewFrame_Added_By_Model(int index)
 
     // When THIS specific button is clicked, emit the View's signal with THIS specific index.
     connect(frameButton, &QPushButton::clicked, this, [this, index]() { emit frameSelectedByUser(index);});
-   }
+}
 
 
 void MainWindow::on_DeleteFrame_Button_clicked()
@@ -106,14 +113,17 @@ void MainWindow::on_DeleteFrame_Button_clicked()
 }
 
 
-void MainWindow::on_Size_Slider_sliderMoved(int size)
+void MainWindow::on_BurnDodge_Slider_sliderMoved(int size)
 {
-
+    emit burnDodgeSliderSignal(size);
 }
 
-
-void MainWindow::on_Color_Button_clicked(const QColor& color)
+void MainWindow::on_Burn_Button_clicked()
 {
-    workspace->setPaintColor(color);
+    emit burnSignal();
 }
 
+void MainWindow::on_Dodge_Button_clicked()
+{
+    emit dodgeSignal();
+}
