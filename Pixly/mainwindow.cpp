@@ -18,9 +18,11 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
 
     // View -> Model
     connect(ui->Color_Button,&QPushButton::clicked, model, &Model::colorButtonHandle);
+    connect(ui->NewFrame_Button, &QPushButton::clicked, model, &Model::addFrame); // new frame button click
 
     // Model -> View
     connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
+    connect(model, &Model::frameAdded, this, &MainWindow::on_NewFrame_Added_By_Model); //
 
 }
 
@@ -83,8 +85,14 @@ void MainWindow::on_Tile_Button_clicked()
 }
 
 
-void MainWindow::on_NewFrame_Button_clicked()
+void MainWindow::on_NewFrame_Added_By_Model()
 {
+    QPushButton* frameButton = new QPushButton(this);
+
+    frameButton->setFixedSize(30,30);
+    frameButton->setText("ogaBooga");
+
+    ui->Frame_Container->layout()->addWidget(frameButton);
 
 }
 

@@ -16,14 +16,19 @@ Model::Model(QObject* parent)
     // we need to append this first canvas (frame ZERO) to 'animationFrames' to prevent
     // the spritesheet from missing the first Canvas.
     // uncomment below after setting models initial state.
-    // animationFrames.append(canvas);
-    // currentFrameIndex = 0;
+     animationFrames.append(canvas);
+     currentFrameIndex = 0;
 }
 
 //========================================
 // New Frame Created
 //========================================
     void Model::addFrame(){
+        // TODO: what should be the limit of allowable frames the user can make?
+        if(animationFrames.size() > 2){
+            qDebug() << "TOO MANY FRAMES.";
+            return;
+        }
     // new blank canvas
     Canvas newFrame(canvasWidth, canvasHeight);
     // add new canvas to list of canvases
@@ -34,6 +39,8 @@ Model::Model(QObject* parent)
     canvas = animationFrames[currentFrameIndex];
     //update spritesheet with the new canvas
     stitchSpriteSheet();
+    // signal model to add frame button
+    emit frameAdded();
 }
 
     void Model::stitchSpriteSheet(){

@@ -38,6 +38,11 @@ signals:
     void spriteSheetUpdated(QPixmap spriteSheet);
 
     /*
+     * @brief Signals the View that a new frame was added successfully.
+     */
+    void frameAdded();
+
+    /*
      *
      */
     void colorSelectedSignal(const QColor& color);

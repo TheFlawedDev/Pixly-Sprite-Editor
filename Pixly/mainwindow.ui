@@ -117,14 +117,26 @@ border-color: red;
 }</string>
     </property>
    </widget>
-   <widget class="QFrame" name="frame_2">
+   <widget class="QFrame" name="Frame_Container">
     <property name="geometry">
      <rect>
       <x>170</x>
       <y>640</y>
-      <width>721</width>
-      <height>151</height>
+      <width>720</width>
+      <height>140</height>
      </rect>
+    </property>
+    <property name="sizePolicy">
+     <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+      <horstretch>0</horstretch>
+      <verstretch>0</verstretch>
+     </sizepolicy>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>720</width>
+      <height>140</height>
+     </size>
     </property>
     <property name="frameShape">
      <enum>QFrame::Shape::StyledPanel</enum>
@@ -132,14 +144,15 @@ border-color: red;
     <property name="frameShadow">
      <enum>QFrame::Shadow::Raised</enum>
     </property>
+    <layout class="QHBoxLayout" name="horizontalLayout"/>
    </widget>
-   <widget class="QFrame" name="frame_3">
+   <widget class="QFrame" name="Frame_Toolbar">
     <property name="geometry">
      <rect>
       <x>40</x>
       <y>640</y>
-      <width>81</width>
-      <height>151</height>
+      <width>80</width>
+      <height>140</height>
      </rect>
     </property>
     <property name="frameShape">
@@ -215,8 +228,8 @@ border-color: red;
     </widget>
    </widget>
    <zorder>frame</zorder>
-   <zorder>frame_2</zorder>
-   <zorder>frame_3</zorder>
+   <zorder>Frame_Container</zorder>
+   <zorder>Frame_Toolbar</zorder>
    <zorder>frame_4</zorder>
    <zorder>canvasWidget</zorder>
   </widget>
@@ -226,7 +239,7 @@ border-color: red;
      <x>0</x>
      <y>0</y>
      <width>1004</width>
-     <height>21</height>
+     <height>30</height>
     </rect>
    </property>
   </widget>

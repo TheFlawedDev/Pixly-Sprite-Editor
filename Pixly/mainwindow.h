@@ -50,7 +50,10 @@ private slots:
 
     void on_Tile_Button_clicked();
 
-    void on_NewFrame_Button_clicked();
+    /*
+     * @brief Creates a new frame button in Frame container.
+     */
+    void on_NewFrame_Added_By_Model();
 
     void on_DeleteFrame_Button_clicked();
 
