@@ -109,13 +109,6 @@ QFrame{
        </property>
       </widget>
      </item>
-     <item row="12" column="0">
-      <widget class="QSlider" name="Size_Slider">
-       <property name="orientation">
-        <enum>Qt::Orientation::Horizontal</enum>
-       </property>
-      </widget>
-     </item>
      <item row="10" column="0">
       <widget class="QPushButton" name="Burn_Button">
        <property name="text">
@@ -127,6 +120,13 @@ QFrame{
       <widget class="QPushButton" name="Dodge_Button">
        <property name="text">
         <string>Dodge</string>
+       </property>
+      </widget>
+     </item>
+     <item row="12" column="0">
+      <widget class="QSlider" name="Burn_Dodge_Slider">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
        </property>
       </widget>
      </item>

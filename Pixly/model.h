@@ -42,6 +42,11 @@ public slots:
      */
     void dodgeButtonHandle();
 
+    /*
+     * @brief Updates slider slide.
+     */
+    void dodgeBurnSliderHandle(int size);
+
 signals:
     void updateCanvasWidget(QImage image);
 
