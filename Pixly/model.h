@@ -8,8 +8,8 @@
 #ifndef MODEL_H
 #define MODEL_H
 
-// #include "canvas.h"
-#include "canvaswidget.h"
+#include "canvas.h"
+// #include "canvaswidget.h"
 #include <string>
 #include <QObject>
 #include <QPixmap>
@@ -36,7 +36,7 @@ public slots:
 
     void handleRedoPressed();
 
-    void handleUpdateRedoStack(QImage newCanvasData);
+    // void handleUpdateRedoStack(QImage newCanvasData);
 
 signals:
     /*
@@ -52,9 +52,11 @@ signals:
      */
     void colorSelectedSignal(const QColor& color);
 
-    void undoCanvas(QImage newCanvasData);
+    void updateCanvas(QImage newCanvasData);
 
-    void redoCanvas(QImage newCanvasData);
+    // void undoCanvas(QImage newCanvasData);
+
+    // void redoCanvas(QImage newCanvasData);
 
 public:
     explicit Model(QObject* parent = nullptr);
@@ -67,9 +69,9 @@ private:
     int canvasWidth;
     int canvasHeight;
     int canvasScale;
-    // Canvas canvas;
-    QList<QImage> animationFrames;
-    // QList<Canvas> animationFrames; // List of all the frames(Canvas)
+    Canvas canvas;
+    // QList<QImage> animationFrames;
+    QList<Canvas> animationFrames; // List of all the frames(Canvas)
     int currentFrameIndex; //
 
     // Helper method to stitch Canvas together for animation

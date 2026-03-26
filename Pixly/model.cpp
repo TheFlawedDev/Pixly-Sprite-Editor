@@ -27,15 +27,13 @@ Model::Model(QObject* parent)
 //========================================
 void Model::addFrame(){
     // new blank canvas
-    // Canvas newFrame(canvasWidth, canvasHeight);
-    QImage newFrame(canvasWidth, canvasHeight, QImage::Format_ARGB32);
-    newFrame.fill(Qt::transparent);
+    Canvas newFrame(canvasWidth, canvasHeight);
     // add new canvas to list of canvases
     animationFrames.append(newFrame);
     // update frame count index to last position
     currentFrameIndex = animationFrames.size()-1;
     // update current working canvas
-    // canvas = animationFrames[currentFrameIndex]; Dont need? just use index
+    canvas = animationFrames[currentFrameIndex];
     //update spritesheet with the new canvas
     stitchSpriteSheet();
 }
@@ -51,11 +49,10 @@ void Model::stitchSpriteSheet(){
     QPainter painter(&fullImage);
     int xDifference = 0;
 
-    // might've messed up
-    for (int i = 0; i < animationFrames.size(); i++){
+    for (const auto& canvas : animationFrames){
         // copies image from QImage onto QPixmap
-       painter.drawImage(xDifference, 0, animationFrames[currentFrameIndex]);
-       xDifference += canvasWidth;
+        painter.drawImage(xDifference, 0, canvas.getImage());
+        xDifference += canvasWidth;
     }
     painter.end();
     // Signal to update animation
@@ -77,8 +74,8 @@ bool Model::saveSspFile(std::string fileName) const
         return false;
     }
 
-    // QJsonObject gameObject = animationFrames[currentFrameIndex].toJson();// TODO: how to get JSON from QImage w/o canvas
-    // saveFile.write(QJsonDocument(gameObject).toJson());
+    QJsonObject gameObject = canvas.toJson();
+    saveFile.write(QJsonDocument(gameObject).toJson());
 
     return true;
 }
@@ -117,7 +114,7 @@ void Model::colorButtonHandle()
 
 void Model::handleCanvasUpdated(QImage newCanvasData) {
     undoStack.push(newCanvasData);
-    redoStack.emplace(); //clears redos?
+    redoStack.empty(); //clears redos?
 
     std::cout<<"added to undoStack"<<std::endl;
 }
@@ -131,7 +128,10 @@ void Model::handleUndoPressed() {
     std::cout<<"reached inside undo handle"<<std::endl;
 
     QImage lastCanvas = undoStack.top();
-    emit undoCanvas(lastCanvas);
+    emit updateCanvas(lastCanvas);
+
+    // QImage lastCanvas = undoStack.top();
+    // emit undoCanvas(lastCanvas);
 
     //todo update redo stack
     redoStack.push(lastCanvas);
@@ -141,11 +141,11 @@ void Model::handleUndoPressed() {
 
 }
 
-void Model::handleUpdateRedoStack(QImage oldCanvasData) {
-    redoStack.push(oldCanvasData);
+// void Model::handleUpdateRedoStack(QImage oldCanvasData) {
+//     redoStack.push(oldCanvasData);
 
-    std::cout<<"added to redoStack"<<std::endl;
-}
+//     std::cout<<"added to redoStack"<<std::endl;
+// }
 
 
 void Model::handleRedoPressed() {
@@ -158,7 +158,4 @@ void Model::handleRedoPressed() {
 
     //todo
     QImage lastCanvas = redoStack.top();
-    emit redoCanvas(lastCanvas);
-    undoStack.push(lastCanvas);
-    redoStack.pop();
 }

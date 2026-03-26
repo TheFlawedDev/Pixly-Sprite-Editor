@@ -121,18 +121,18 @@ void CanvasWidget::setCanvasData(const QImage& otherCanvasData)
     update();
 }
 
-void CanvasWidget::undoCanvas(const QImage& otherCanvasData) {
-    std::cout<<"canvas undon"<<std::endl;
-    //send current canvas for redo stack
-    emit updateRedoStack(otherCanvasData);
+// void CanvasWidget::undoCanvas(const QImage& otherCanvasData) {
+//     std::cout<<"canvas undon"<<std::endl;
+//     //send current canvas for redo stack
+//     emit updateRedoStack(otherCanvasData);
 
-    setCanvasData(otherCanvasData);
-}
+//     setCanvasData(otherCanvasData);
+// }
 
-void CanvasWidget::redoCanvas(const QImage& otherCanvasData) {
-    std::cout<<"canvas redon"<<std::endl;
-    setCanvasData(otherCanvasData);
-}
+// void CanvasWidget::redoCanvas(const QImage& otherCanvasData) {
+//     std::cout<<"canvas redon"<<std::endl;
+//     setCanvasData(otherCanvasData);
+// }
 
 
 QJsonObject CanvasWidget::toJson() const

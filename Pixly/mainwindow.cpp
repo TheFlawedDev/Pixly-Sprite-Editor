@@ -23,17 +23,19 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
 
     connect(ui->Undo_Button, &QPushButton::clicked, model, &Model::handleUndoPressed);
 
-    connect(ui->Redo_Button, &QPushButton::clicked, model, &Model::handleRedoPressed);
+    // connect(ui->Redo_Button, &QPushButton::clicked, model, &Model::handleRedoPressed);
 
-    connect(canvas, &CanvasWidget::updateRedoStack, model, &Model::handleUpdateRedoStack);
+    // connect(canvas, &CanvasWidget::updateRedoStack, model, &Model::handleUpdateRedoStack);
 
 
     // Model -> View
     connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
 
-    connect(model, &Model::undoCanvas, canvas, &CanvasWidget::undoCanvas);
+    connect(model, &Model::updateCanvas, canvas, &CanvasWidget::setCanvasData);
 
-    connect(model, &Model::redoCanvas, canvas, &CanvasWidget::redoCanvas);
+    // connect(model, &Model::undoCanvas, canvas, &CanvasWidget::undoCanvas);
+
+    // connect(model, &Model::redoCanvas, canvas, &CanvasWidget::redoCanvas);
 
 }
 
