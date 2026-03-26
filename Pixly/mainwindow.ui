@@ -13,12 +13,28 @@
   <property name="windowTitle">
    <string>MainWindow</string>
   </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow{
+	background-color: rgb(125, 146, 158);
+	border-style: outset;
+	border-width: 3px;
+	border-color: black;
+}
+QFrame{
+	background-color: rgb(198, 198, 198);
+	border-style: outset;
+	border-width: 2px;
+	border-radius: 4px;
+	border-color: black;
+}
+</string>
+  </property>
   <widget class="QWidget" name="centralwidget">
    <widget class="QFrame" name="frame">
     <property name="geometry">
      <rect>
       <x>860</x>
-      <y>0</y>
+      <y>10</y>
       <width>133</width>
       <height>381</height>
      </rect>
@@ -106,7 +122,7 @@
     <property name="geometry">
      <rect>
       <x>210</x>
-      <y>0</y>
+      <y>20</y>
       <width>640</width>
       <height>640</height>
      </rect>
@@ -121,9 +137,9 @@ border-color: red;
     <property name="geometry">
      <rect>
       <x>170</x>
-      <y>640</y>
+      <y>720</y>
       <width>720</width>
-      <height>140</height>
+      <height>50</height>
      </rect>
     </property>
     <property name="sizePolicy">
@@ -135,7 +151,7 @@ border-color: red;
     <property name="minimumSize">
      <size>
       <width>720</width>
-      <height>140</height>
+      <height>50</height>
      </size>
     </property>
     <property name="frameShape">
@@ -149,10 +165,10 @@ border-color: red;
    <widget class="QFrame" name="Frame_Toolbar">
     <property name="geometry">
      <rect>
-      <x>40</x>
-      <y>640</y>
-      <width>80</width>
-      <height>140</height>
+      <x>170</x>
+      <y>670</y>
+      <width>241</width>
+      <height>46</height>
      </rect>
     </property>
     <property name="frameShape">
@@ -161,38 +177,31 @@ border-color: red;
     <property name="frameShadow">
      <enum>QFrame::Shadow::Raised</enum>
     </property>
-    <widget class="QPushButton" name="NewFrame_Button">
-     <property name="geometry">
-      <rect>
-       <x>0</x>
-       <y>20</y>
-       <width>71</width>
-       <height>32</height>
-      </rect>
-     </property>
-     <property name="text">
-      <string>NewFrame</string>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="DeleteFrame_Button">
-     <property name="geometry">
-      <rect>
-       <x>0</x>
-       <y>90</y>
-       <width>71</width>
-       <height>32</height>
-      </rect>
-     </property>
-     <property name="text">
-      <string>DeleteFrame</string>
-     </property>
-    </widget>
+    <layout class="QHBoxLayout" name="horizontalLayout_2">
+     <item>
+      <widget class="QPushButton" name="DeleteFrame_Button">
+       <property name="text">
+        <string>DeleteFrame</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="NewFrame_Button">
+       <property name="enabled">
+        <bool>true</bool>
+       </property>
+       <property name="text">
+        <string>NewFrame</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
    </widget>
    <widget class="QFrame" name="frame_4">
     <property name="geometry">
      <rect>
       <x>10</x>
-      <y>0</y>
+      <y>4</y>
       <width>191</width>
       <height>391</height>
      </rect>
@@ -217,7 +226,7 @@ border-color: red;
        <rect>
         <x>40</x>
         <y>60</y>
-        <width>90</width>
+        <width>186</width>
         <height>29</height>
        </rect>
       </property>
