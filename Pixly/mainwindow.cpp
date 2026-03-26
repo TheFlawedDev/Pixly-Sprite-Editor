@@ -21,7 +21,9 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     connect(ui->Color_Button,&QPushButton::clicked, model, &Model::colorButtonHandle);
     connect(ui->NewFrame_Button, &QPushButton::clicked, model, &Model::addFrame); // new frame button click
     connect(this, &MainWindow::frameSelectedByUser, model, &Model::updateCanvas);
-    connect()
+    connect(ui->Burn_Button, &QPushButton::clicked, model, &Model::burnButtonHandle);
+    connect(ui->Dodge_Button, &QPushButton::clicked, model, &Model::dodgeButtonHandle);
+
 
     // Model -> View
     connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
@@ -33,8 +35,6 @@ MainWindow::~MainWindow()
 {
     delete ui;
 }
-
-void
 
 void MainWindow::on_Load_Button_clicked()
 {
@@ -120,3 +120,12 @@ void MainWindow::on_Color_Button_clicked(const QColor& color)
     workspace->setPaintColor(color);
 }
 
+void MainWindow::on_Burn_Button_clicked()
+{
+    emit burnSignal();
+}
+
+void MainWindow::on_Dodge_Button_clicked()
+{
+    emit dodgeSignal();
+}

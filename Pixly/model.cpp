@@ -13,6 +13,7 @@ Model::Brush curBrush;
 
 void Model::handleInput(QPoint point)
 {
+    int burnDodgeValue = 3;
     //TODO Do brush handling heeerrrreeee
     switch (curBrush){
     //paint
@@ -26,14 +27,50 @@ void Model::handleInput(QPoint point)
     case 2:
     {
         QRgb colorToBurn = canvas.getPixel(point.x(), point.y());
-        canvas.setPixel(point.x(), point.y(), qRgb(qRed(colorToBurn-10), qGreen(colorToBurn-10), qBlue(colorToBurn-10)));
+        int red;
+        int green;
+        int blue;
+        if(qRed(colorToBurn)-burnDodgeValue > 0)
+            red = qRed(colorToBurn) - burnDodgeValue;
+        else {
+            red = 0;
+        }
+        if(qBlue(colorToBurn)-burnDodgeValue > 0)
+            blue = qBlue(colorToBurn) - burnDodgeValue;
+        else {
+            blue = 0;
+        }
+        if(qGreen(colorToBurn)-burnDodgeValue > 0)
+            green = qGreen(colorToBurn) - burnDodgeValue;
+        else {
+            green = 0;
+        }
+        canvas.setPixel(point.x(), point.y(), qRgb(red, green, blue));
         break;
     }
     //dodge
     case 3:
     {
         QRgb colorToDodge = canvas.getPixel(point.x(), point.y());
-        canvas.setPixel(point.x(), point.y(), qRgb(qRed(colorToDodge+10), qGreen(colorToDodge+10), qBlue(colorToDodge+10)));
+        int red;
+        int green;
+        int blue;
+        if(qRed(colorToDodge)+burnDodgeValue <= 255)
+            red = qRed(colorToDodge) + burnDodgeValue;
+        else {
+            red = 255;
+        }
+        if(qBlue(colorToDodge)+burnDodgeValue <= 255)
+            blue = qBlue(colorToDodge) + burnDodgeValue;
+        else {
+            blue = 255;
+        }
+        if(qGreen(colorToDodge)+burnDodgeValue <= 255)
+            green = qGreen(colorToDodge) + burnDodgeValue;
+        else {
+            green = 255;
+        }
+        canvas.setPixel(point.x(), point.y(), qRgb(red, green, blue));
         break;
     }
 
@@ -163,4 +200,9 @@ void Model::colorButtonHandle()
 void Model::burnButtonHandle()
 {
     curBrush =  BURN;
+}
+
+void Model::dodgeButtonHandle()
+{
+    curBrush = DODGE;
 }

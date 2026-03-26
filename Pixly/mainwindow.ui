@@ -46,73 +46,87 @@ QFrame{
      <enum>QFrame::Shadow::Raised</enum>
     </property>
     <layout class="QFormLayout" name="formLayout">
-     <item row="0" column="0">
+     <item row="1" column="0">
       <widget class="QPushButton" name="Load_Button">
        <property name="text">
         <string>Load</string>
        </property>
       </widget>
      </item>
-     <item row="1" column="0">
+     <item row="2" column="0">
       <widget class="QPushButton" name="Save_Button">
        <property name="text">
         <string>Save</string>
        </property>
       </widget>
      </item>
-     <item row="2" column="0">
+     <item row="3" column="0">
       <widget class="QPushButton" name="Undo_Button">
        <property name="text">
         <string>Undo</string>
        </property>
       </widget>
      </item>
-     <item row="3" column="0">
+     <item row="4" column="0">
       <widget class="QPushButton" name="Redo_Button">
        <property name="text">
         <string>Redo</string>
        </property>
       </widget>
      </item>
-     <item row="4" column="0">
+     <item row="5" column="0">
       <widget class="QPushButton" name="Brush_Button">
        <property name="text">
         <string>Brush</string>
        </property>
       </widget>
      </item>
-     <item row="5" column="0">
+     <item row="6" column="0">
       <widget class="QPushButton" name="Erase_Button">
        <property name="text">
         <string>Erase</string>
        </property>
       </widget>
      </item>
-     <item row="6" column="0">
+     <item row="7" column="0">
       <widget class="QPushButton" name="Eyedropper_Button">
        <property name="text">
         <string>Eyedropper</string>
        </property>
       </widget>
      </item>
-     <item row="7" column="0">
+     <item row="8" column="0">
       <widget class="QPushButton" name="Fill_Button">
        <property name="text">
         <string>Fill</string>
        </property>
       </widget>
      </item>
-     <item row="8" column="0">
+     <item row="9" column="0">
       <widget class="QPushButton" name="Tile_Button">
        <property name="text">
         <string>Tiling</string>
        </property>
       </widget>
      </item>
-     <item row="9" column="0">
+     <item row="12" column="0">
       <widget class="QSlider" name="Size_Slider">
        <property name="orientation">
         <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+     <item row="10" column="0">
+      <widget class="QPushButton" name="Burn_Button">
+       <property name="text">
+        <string>Burn</string>
+       </property>
+      </widget>
+     </item>
+     <item row="11" column="0">
+      <widget class="QPushButton" name="Dodge_Button">
+       <property name="text">
+        <string>Dodge</string>
        </property>
       </widget>
      </item>
@@ -249,7 +263,7 @@ border: 1px solid gray;
      <x>0</x>
      <y>0</y>
      <width>1004</width>
-     <height>30</height>
+     <height>26</height>
     </rect>
    </property>
   </widget>

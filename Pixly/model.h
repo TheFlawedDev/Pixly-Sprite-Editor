@@ -33,10 +33,14 @@ public slots:
      */
     void updateCanvas(int index);
     /*
-     * @brief Updates tool to the burn tool
+     * @brief Updates tool to the burn tool.
      */
     void burnButtonHandle();
 
+    /*
+     * @brief Updates tool to the dodge tool.
+     */
+    void dodgeButtonHandle();
 
 signals:
     void updateCanvasWidget(QImage image);

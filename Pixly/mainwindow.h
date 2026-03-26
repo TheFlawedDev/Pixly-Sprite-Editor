@@ -53,6 +53,7 @@ private slots:
     void on_Burn_Button_clicked();
 
     void on_Dodge_Button_clicked();
+
     /*
      * @brief Creates a new frame button in Frame container.
      */
