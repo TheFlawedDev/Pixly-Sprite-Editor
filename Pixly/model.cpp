@@ -18,25 +18,28 @@ Model::Model(QObject* parent)
     // uncomment below after setting models initial state.
     // animationFrames.append(canvas);
     // currentFrameIndex = 0;
+
 }
 
 //========================================
 // New Frame Created
 //========================================
-    void Model::addFrame(){
+void Model::addFrame(){
     // new blank canvas
-    Canvas newFrame(canvasWidth, canvasHeight);
+    // Canvas newFrame(canvasWidth, canvasHeight);
+    QImage newFrame(canvasWidth, canvasHeight, QImage::Format_ARGB32);
+    newFrame.fill(Qt::transparent);
     // add new canvas to list of canvases
     animationFrames.append(newFrame);
     // update frame count index to last position
     currentFrameIndex = animationFrames.size()-1;
     // update current working canvas
-    canvas = animationFrames[currentFrameIndex];
+    // canvas = animationFrames[currentFrameIndex]; Dont need? just use index
     //update spritesheet with the new canvas
     stitchSpriteSheet();
 }
 
-    void Model::stitchSpriteSheet(){
+void Model::stitchSpriteSheet(){
     // Get the size of the new spritesheet
     int spriteSheetSize = canvasWidth * (animationFrames.size());
     // Create a new QPixmap with update dimensions
@@ -47,9 +50,10 @@ Model::Model(QObject* parent)
     QPainter painter(&fullImage);
     int xDifference = 0;
 
-    for (const auto& canvas : animationFrames){
+    // might've messed up
+    for (int i = 0; i < animationFrames.size(); i++){
         // copies image from QImage onto QPixmap
-       painter.drawImage(xDifference, 0, canvas.getImage());
+       painter.drawImage(xDifference, 0, animationFrames[currentFrameIndex]);
        xDifference += canvasWidth;
     }
     painter.end();
@@ -72,8 +76,8 @@ bool Model::saveSspFile(std::string fileName) const
         return false;
     }
 
-    QJsonObject gameObject = canvas.toJson();
-    saveFile.write(QJsonDocument(gameObject).toJson());
+    // QJsonObject gameObject = animationFrames[currentFrameIndex].toJson();// TODO: how to get JSON from QImage w/o canvas
+    // saveFile.write(QJsonDocument(gameObject).toJson());
 
     return true;
 }

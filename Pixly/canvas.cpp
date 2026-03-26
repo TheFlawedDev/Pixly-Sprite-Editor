@@ -62,7 +62,7 @@ QJsonObject Canvas::toJson() const
     return canvasJson;
 }
 
-Canvas Canvas::fromJson(const QJsonObject& canvasJson)
+Canvas Canvas::fromJson(const QJsonObject& canvasJson) // can possibly go into model instead if use QImage in model > canvas
 {
     Canvas canvas;
 

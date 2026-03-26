@@ -8,10 +8,12 @@
 #ifndef MODEL_H
 #define MODEL_H
 
-#include "canvas.h"
+// #include "canvas.h"
+#include "canvaswidget.h"
 #include <string>
 #include <QObject>
 #include <QPixmap>
+#include <stack>
 
 class Model : public QObject
 {
@@ -53,12 +55,16 @@ private:
     int canvasWidth;
     int canvasHeight;
     int canvasScale;
-    Canvas canvas;
-    QList<Canvas> animationFrames; // List of all the frames(Canvas)
+    // Canvas canvas;
+    QList<QImage> animationFrames;
+    // QList<Canvas> animationFrames; // List of all the frames(Canvas)
     int currentFrameIndex; //
 
     // Helper method to stitch Canvas together for animation
     void stitchSpriteSheet();
+
+    std::stack<QImage> undoStack;
+    std::stack <QImage> redoStack;
 };
 
 #endif // MODEL_H
