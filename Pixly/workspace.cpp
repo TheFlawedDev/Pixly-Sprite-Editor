@@ -10,7 +10,7 @@
 
 void Workspace::updateDisplay(QImage canvas)
 {
-    display = canvas.scaled(640, 640); // TODO: tied to widget size
+    display = canvas; // TODO: tied to widget size
 
     update();
 }
@@ -69,7 +69,8 @@ void Workspace::paintEvent(QPaintEvent* event)
 {
     QPainter painter(this);
 
-    painter.drawImage(QPoint(0, 0), display);
+    painter.drawRect(QRect(width() - display.width(), height() - display.height(), display.width(), display.height()));
+    painter.drawImage(QPoint((width() - display.width()) / 2, (height() - display.height())) / 2, display);
 }
 
 void Workspace::resizeEvent(QResizeEvent* event)

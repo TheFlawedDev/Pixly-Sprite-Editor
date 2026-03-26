@@ -12,13 +12,16 @@
 void Model::handleInput(QPoint point)
 {
     canvas.setPixel(point.x(), point.y(), color);
-    emit updateCanvasWidget(canvas.getImage());
+    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
 }
 
 Model::Model(QObject* parent)
     : QObject(parent)
 {
     color = qRgba(0, 0, 0, 255);
+    canvasWidth = 32;
+    canvasHeight = 32;
+    canvasScale = 20;
     canvas = Canvas();
     emit updateCanvasWidget(canvas.getImage());
     //TODO: when model is initialize with the user defined canvas W x H,
