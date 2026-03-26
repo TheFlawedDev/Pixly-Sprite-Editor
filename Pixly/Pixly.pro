@@ -23,7 +23,8 @@ HEADERS += \
     canvaswidget.h \
     mainwindow.h \
     model.h \
-    tool.h
+    tool.h \
+    fill.h
 
 FORMS += \
     mainwindow.ui
