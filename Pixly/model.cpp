@@ -85,6 +85,7 @@ Model::Model(QObject* parent)
 //========================================
     void Model::updateCanvas(int index){
         qDebug() << "Canvas index: " << index;
+        currentFrameIndex = index;
         canvas = animationFrames[index];
         emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     }
