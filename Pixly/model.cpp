@@ -52,12 +52,12 @@ Model::Model(QObject* parent)
     fullImage.fill(Qt::transparent);
 
     QPainter painter(&fullImage);
-    int xDifference = 0;
+    int xOffset = 0;
 
     for (const auto& canvas : animationFrames){
         // copies image from QImage onto QPixmap
-       painter.drawImage(xDifference, 0, canvas.getImage());
-       xDifference += canvasWidth;
+       painter.drawImage(xOffset, 0, canvas.getImage());
+       xOffset += canvasWidth;
     }
     painter.end();
     // Signal to update animation
