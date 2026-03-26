@@ -17,14 +17,15 @@ void Model::handleInput(QPoint point)
     //TODO Do brush handling heeerrrreeee
     switch (curBrush){
     //paint
-    case 0:
+    case PAINT:
         canvas.setPixel(point.x(), point.y(), color);
         break;
     //fill
-    case 1:
+    case FILL:
+        Fill(canvas.getWidth(), canvas.getHeight(), color).fill(point.x(), point.y(), canvas);
         break;
     //burn
-    case 2:
+    case BURN:
     {
         QRgb colorToBurn = canvas.getPixel(point.x(), point.y());
         int red;
@@ -49,7 +50,7 @@ void Model::handleInput(QPoint point)
         break;
     }
     //dodge
-    case 3:
+    case DODGE:
     {
         QRgb colorToDodge = canvas.getPixel(point.x(), point.y());
         int red;
@@ -220,9 +221,9 @@ void Model::dodgeBurnSliderHandle(int size)
 }
 
 void Model::onBrushToggle(){
-    fill = false;
+    curBrush = PAINT;
 }
 
 void Model::onFillToggle(){
-    fill = true;
+    curBrush = FILL;
 }

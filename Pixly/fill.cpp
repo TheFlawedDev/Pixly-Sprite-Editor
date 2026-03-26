@@ -58,7 +58,6 @@ vector<vector<int>> Fill::getPixelNeighbors(int x, int y, vector<vector<int>> ne
     }
 
     return neighbors;
-    // return vector<vector<int>>{{1+x, 0+y}};
 }
 
 bool Fill::checkInBounds(int x, int y){
