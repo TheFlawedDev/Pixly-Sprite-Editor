@@ -117,17 +117,48 @@ void Model::colorButtonHandle()
 
 void Model::handleCanvasUpdated(QImage newCanvasData) {
     undoStack.push(newCanvasData);
+    redoStack.emplace(); //clears redos?
 
     std::cout<<"added to undoStack"<<std::endl;
 }
 
 void Model::handleUndoPressed() {
+    std::cout<<"reached undo handle"<<std::endl;
     //temp, ideally disable undo when stack empty
     if(undoStack.empty())
         return;
 
-    emit updateCanvas(undoStack.top());
+    std::cout<<"reached inside undo handle"<<std::endl;
+
+    QImage lastCanvas = undoStack.top();
+    emit undoCanvas(lastCanvas);
+
+    //todo update redo stack
+    redoStack.push(lastCanvas);
+
+
     undoStack.pop();
 
-    std::cout<<"removed from undoStack"<<std::endl;
+}
+
+void Model::handleUpdateRedoStack(QImage oldCanvasData) {
+    redoStack.push(oldCanvasData);
+
+    std::cout<<"added to redoStack"<<std::endl;
+}
+
+
+void Model::handleRedoPressed() {
+    std::cout<<"reached redo handle"<<std::endl;
+    //temp, ideally disable redo when stack empty
+    if(redoStack.empty())
+        return;
+
+    std::cout<<"reached inside redo handle"<<std::endl;
+
+    //todo
+    QImage lastCanvas = redoStack.top();
+    emit redoCanvas(lastCanvas);
+    undoStack.push(lastCanvas);
+    redoStack.pop();
 }

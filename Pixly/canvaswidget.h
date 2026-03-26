@@ -109,11 +109,17 @@ private:
 
     int spritePixelSize;
 
+    void setCanvasData(const QImage& otherCanvasData);
+
 signals:
-    void updatedCanvas(QImage newCanvasData);
+    void updatedCanvas(const QImage& otherCanvasData);
+
+    void updateRedoStack(const QImage& otherCanvasData);
 
 public slots:
-    void setCanvasData(const QImage& otherCanvasData);
+    void undoCanvas(const QImage& otherCanvasData);
+
+    void redoCanvas(const QImage& otherCanvasData);
 
 };
 

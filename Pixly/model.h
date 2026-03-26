@@ -34,6 +34,10 @@ public slots:
 
     void handleUndoPressed();
 
+    void handleRedoPressed();
+
+    void handleUpdateRedoStack(QImage newCanvasData);
+
 signals:
     /*
      * @brief Signals to View a sprite sheet update, allowing
@@ -48,7 +52,9 @@ signals:
      */
     void colorSelectedSignal(const QColor& color);
 
-    void updateCanvas(QImage newCanvasData);
+    void undoCanvas(QImage newCanvasData);
+
+    void redoCanvas(QImage newCanvasData);
 
 public:
     explicit Model(QObject* parent = nullptr);
