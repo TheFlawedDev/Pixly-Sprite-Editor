@@ -99,19 +99,7 @@ Model::Model(QObject* parent)
             qDebug() << "Custom signal emitted after delay!";
         });
     emit updateCanvasWidget(canvas.getImage());
-}
-
-
-
-    emit updateCanvasWidget(canvas.getImage());
-    //TODO: when model is initialize with the user defined canvas W x H,
-    // we need to append this first canvas (frame ZERO) to 'animationFrames' to prevent
-    // the spritesheet from missing the first Canvas.
-    // uncomment below after setting models initial state.
-     animationFrames.append(canvas);
-     currentFrameIndex = 0;
      Brush curBrush = PAINT;
-
 }
 //========================================
 // New Frame Created
