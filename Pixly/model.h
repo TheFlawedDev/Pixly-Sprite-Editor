@@ -12,6 +12,7 @@
 #include <string>
 #include <QObject>
 #include <QPixmap>
+#include <QStack>
 
 class Model : public QObject
 {
@@ -32,6 +33,12 @@ public slots:
      * @brief Updates canvas interacted by model.
      */
     void updateCanvas(int index);
+
+    void handleAction(QImage oldCanvasData);
+
+    void handleUndoPressed();
+
+    void handleRedoPressed();
 
 signals:
     void updateCanvasWidget(QImage image);
@@ -71,6 +78,8 @@ private:
     Canvas canvas;
     QList<Canvas> animationFrames; // List of all the frames(Canvas)
     int currentFrameIndex;
+    QStack<QImage> undoStack;
+    QStack<QImage> redoStack;
 
     // Helper method to stitch Canvas together for animation
     void stitchSpriteSheet();

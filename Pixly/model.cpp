@@ -4,10 +4,12 @@
  */
 
 #include "model.h"
+#include "action.h"
 #include <QFile>
 #include <QPixmap>
 #include <QPainter>
 #include <QColorDialog>
+#include <iostream>
 
 void Model::handleInput(QPoint point)
 {
@@ -132,3 +134,28 @@ void Model::colorButtonHandle()
     emit colorSelectedSignal(color);
 
 }
+
+void Model::handleAction(QImage oldCanvasData) {
+    undoStack.push(oldCanvasData);
+    redoStack.clear();
+    std::cout<<"action handled (added to undo stack)"<<std::endl;
+}
+
+void Model::handleUndoPressed() {
+    std::cout<<"undo pressed"<<std::endl;
+
+    //temp, ideally disable undo when stack empty
+    if(undoStack.isEmpty())
+        return;
+
+    QImage lastCanvas = undoStack.pop();
+
+    //todo change canvas and display
+    // emit updateCanvasWidget(lastCanvas);
+}
+
+void Model::handleRedoPressed() {
+    std::cout<<"redo pressed"<<std::endl;
+}
+
+

@@ -1,6 +1,6 @@
 #ifndef ACTION_H
 #define ACTION_H
-#include "Canvas.h"
+#include "canvas.h"
 class action {
 public:
     action(Canvas newCanvas, Canvas oldCanvas);

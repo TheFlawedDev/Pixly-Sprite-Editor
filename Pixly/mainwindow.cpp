@@ -18,9 +18,12 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
 
     // View -> Model
     connect(workspace, &Workspace::canvasInput, model, &Model::handleInput);
-    connect(ui->Color_Button,&QPushButton::clicked, model, &Model::colorButtonHandle);
+    connect(ui->Color_Button, &QPushButton::clicked, model, &Model::colorButtonHandle);
     connect(ui->NewFrame_Button, &QPushButton::clicked, model, &Model::addFrame); // new frame button click
     connect(this, &MainWindow::frameSelectedByUser, model, &Model::updateCanvas);
+    connect(workspace, &Workspace::actionPerformed, model, &Model::handleAction);
+    connect(ui->Undo_Button, &QPushButton::clicked, model, &Model::handleUndoPressed);
+    connect(ui->Redo_Button, &QPushButton::clicked, model, &Model::handleRedoPressed);
 
     // Model -> View
     connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
