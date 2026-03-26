@@ -27,20 +27,26 @@ public slots:
      *
      */
     void colorButtonHandle();
+    /*
+     * @brief Updates canvas interacted by model.
+     */
+    void updateCanvas(int index);
 
 signals:
     /*
      * @brief Signals to View a sprite sheet update, allowing
      * animation to be updated with the current canvas.
      *
-     * @param QPixmap The update sprite sheet.
+     * @param QPixmap The updated sprite sheet.
      */
     void spriteSheetUpdated(QPixmap spriteSheet);
 
     /*
      * @brief Signals the View that a new frame was added successfully.
+     *
+     * @param index The index of the frame in model.
      */
-    void frameAdded();
+    void frameAdded(int index);
 
     /*
      *
@@ -60,7 +66,7 @@ private:
     int canvasScale;
     Canvas canvas;
     QList<Canvas> animationFrames; // List of all the frames(Canvas)
-    int currentFrameIndex; //
+    int currentFrameIndex;
 
     // Helper method to stitch Canvas together for animation
     void stitchSpriteSheet();

@@ -52,7 +52,7 @@ public:
 
     /*
      * @brief Getter method
-     * @return QImage The full canvas.
+     * @return QImage The full drawing.
      */
     QImage getImage() const;
 

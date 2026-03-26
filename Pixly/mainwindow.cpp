@@ -19,11 +19,11 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     // View -> Model
     connect(ui->Color_Button,&QPushButton::clicked, model, &Model::colorButtonHandle);
     connect(ui->NewFrame_Button, &QPushButton::clicked, model, &Model::addFrame); // new frame button click
+    connect(this, &MainWindow::frameSelectedByUser, model, &Model::updateCanvas);
 
     // Model -> View
     connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
-    connect(model, &Model::frameAdded, this, &MainWindow::on_NewFrame_Added_By_Model); //
-
+    connect(model, &Model::frameAdded, this, &MainWindow::on_NewFrame_Added_By_Model);
 }
 
 MainWindow::~MainWindow()
@@ -85,16 +85,17 @@ void MainWindow::on_Tile_Button_clicked()
 }
 
 
-void MainWindow::on_NewFrame_Added_By_Model()
+void MainWindow::on_NewFrame_Added_By_Model(int index)
 {
-    QPushButton* frameButton = new QPushButton(this);
+    // create the button with 'index' as the text
+    QPushButton* frameButton = new QPushButton("Frame "+ QString::number(index),this);
 
-    frameButton->setFixedSize(30,30);
-    frameButton->setText("ogaBooga");
-
+    frameButton->setFixedSize(60,35);
     ui->Frame_Container->layout()->addWidget(frameButton);
 
-}
+    // When THIS specific button is clicked, emit the View's signal with THIS specific index.
+    connect(frameButton, &QPushButton::clicked, this, [this, index]() { emit frameSelectedByUser(index);});
+   }
 
 
 void MainWindow::on_DeleteFrame_Button_clicked()
