@@ -118,12 +118,6 @@ void MainWindow::on_BurnDodge_Slider_sliderMoved(int size)
     emit burnDodgeSliderSignal(size);
 }
 
-
-void MainWindow::on_Color_Button_clicked(QColor& color)
-{
-    workspace->setPaintColor(color);
-}
-
 void MainWindow::on_Burn_Button_clicked()
 {
     emit burnSignal();

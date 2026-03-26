@@ -8,12 +8,16 @@
 #include <QPixmap>
 #include <QPainter>
 #include <QColorDialog>
+#include <QTimer>
 #include "fill.h"
 
 int burnDodgeAmount = 3;
 Model::Brush curBrush;
 void Model::handleInput(QPoint point)
 {
+    canvas.setPixel(point.x(), point.y(), color);
+    qDebug() << "a pixel on the UI was clicked.";
+    animationFrames[currentFrameIndex] = canvas;
     //TODO Do brush handling heeerrrreeee
     switch (curBrush){
     //paint
@@ -89,16 +93,14 @@ Model::Model(QObject* parent)
     canvasHeight = 32;
     canvasScale = 20;
     canvas = Canvas();
-
+    animationFrames.append(canvas);
+    currentFrameIndex = 0;
+    QTimer::singleShot(10, this, [this]() {
+            emit frameAdded(currentFrameIndex);
+            qDebug() << "Custom signal emitted after delay!";
+        });
     emit updateCanvasWidget(canvas.getImage());
-    //TODO: when model is initialize with the user defined canvas W x H,
-    // we need to append this first canvas (frame ZERO) to 'animationFrames' to prevent
-    // the spritesheet from missing the first Canvas.
-    // uncomment below after setting models initial state.
-     animationFrames.append(canvas);
-     currentFrameIndex = 0;
      Brush curBrush = PAINT;
-
 }
 //========================================
 // New Frame Created
@@ -119,6 +121,7 @@ Model::Model(QObject* parent)
     canvas = animationFrames[currentFrameIndex];
     //update spritesheet with the new canvas
     stitchSpriteSheet();
+    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     // signal model to add frame button
     emit frameAdded(currentFrameIndex);
 }
@@ -149,11 +152,9 @@ Model::Model(QObject* parent)
 //========================================
     void Model::updateCanvas(int index){
         qDebug() << "Canvas index: " << index;
+        currentFrameIndex = index;
         canvas = animationFrames[index];
-        //TODO: We want to pass the QImage(from canvas) to CanvasWidget so the UI uses the image the frame relates too.
-        //IF the View holds the instance of CanvasWidget then this slot needs to emit a signal that passes canvas.getImage to the view.
-        // So that Canvas can change its drawing to the models current image.
-        //IF Model holds the instance we pass the QImage directly but need to figure out how to update the Views version. BIG BRAIN.
+        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     }
 
 
@@ -202,7 +203,6 @@ void Model::colorButtonHandle()
 void Model::eyedropperButtonHandle()
 {
     QColor color = QColorDialog::getColor();
-    emit colorSelectedSignal(color);
 }
 
 void Model::burnButtonHandle()
