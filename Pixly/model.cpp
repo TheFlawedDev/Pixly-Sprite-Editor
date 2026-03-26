@@ -201,7 +201,6 @@ void Model::colorButtonHandle()
 void Model::eyedropperButtonHandle()
 {
     QColor color = QColorDialog::getColor();
-    emit colorSelectedSignal(color);
 }
 
 void Model::burnButtonHandle()
