@@ -9,11 +9,10 @@
 #include <QPainter>
 #include <QColorDialog>
 
+int burnDodgeAmount = 3;
 Model::Brush curBrush;
-
 void Model::handleInput(QPoint point)
 {
-    int burnDodgeValue = 3;
     //TODO Do brush handling heeerrrreeee
     switch (curBrush){
     //paint
@@ -30,18 +29,18 @@ void Model::handleInput(QPoint point)
         int red;
         int green;
         int blue;
-        if(qRed(colorToBurn)-burnDodgeValue > 0)
-            red = qRed(colorToBurn) - burnDodgeValue;
+        if(qRed(colorToBurn)-burnDodgeAmount > 0)
+            red = qRed(colorToBurn) - burnDodgeAmount;
         else {
             red = 0;
         }
-        if(qBlue(colorToBurn)-burnDodgeValue > 0)
-            blue = qBlue(colorToBurn) - burnDodgeValue;
+        if(qBlue(colorToBurn)-burnDodgeAmount > 0)
+            blue = qBlue(colorToBurn) - burnDodgeAmount;
         else {
             blue = 0;
         }
-        if(qGreen(colorToBurn)-burnDodgeValue > 0)
-            green = qGreen(colorToBurn) - burnDodgeValue;
+        if(qGreen(colorToBurn)-burnDodgeAmount > 0)
+            green = qGreen(colorToBurn) - burnDodgeAmount;
         else {
             green = 0;
         }
@@ -55,18 +54,18 @@ void Model::handleInput(QPoint point)
         int red;
         int green;
         int blue;
-        if(qRed(colorToDodge)+burnDodgeValue <= 255)
-            red = qRed(colorToDodge) + burnDodgeValue;
+        if(qRed(colorToDodge)+burnDodgeAmount <= 255)
+            red = qRed(colorToDodge) + burnDodgeAmount;
         else {
             red = 255;
         }
-        if(qBlue(colorToDodge)+burnDodgeValue <= 255)
-            blue = qBlue(colorToDodge) + burnDodgeValue;
+        if(qBlue(colorToDodge)+burnDodgeAmount <= 255)
+            blue = qBlue(colorToDodge) + burnDodgeAmount;
         else {
             blue = 255;
         }
-        if(qGreen(colorToDodge)+burnDodgeValue <= 255)
-            green = qGreen(colorToDodge) + burnDodgeValue;
+        if(qGreen(colorToDodge)+burnDodgeAmount <= 255)
+            green = qGreen(colorToDodge) + burnDodgeAmount;
         else {
             green = 255;
         }
@@ -205,4 +204,9 @@ void Model::burnButtonHandle()
 void Model::dodgeButtonHandle()
 {
     curBrush = DODGE;
+}
+
+void Model::dodgeBurnSliderHandle(int size)
+{
+    burnDodgeAmount = size;
 }

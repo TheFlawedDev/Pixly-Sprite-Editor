@@ -61,12 +61,13 @@ private slots:
 
     void on_DeleteFrame_Button_clicked();
 
-    void on_Size_Slider_sliderMoved(int size);
+    void on_BurnDodge_Slider_sliderMoved(int size);
 
     void on_Color_Button_clicked(const QColor& color);
 
 signals:
 
+    void burnDodgeSliderSignal(int size);
     void burnSignal();
 
     void dodgeSignal();
