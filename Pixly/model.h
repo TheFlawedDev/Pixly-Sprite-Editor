@@ -18,6 +18,7 @@ class Model : public QObject
     Q_OBJECT
 
 public slots:
+    void handleInput(QPoint point);
     /*
      * @brief Creates a new working Canvas.
      */
@@ -33,6 +34,8 @@ public slots:
     void updateCanvas(int index);
 
 signals:
+    void updateCanvasWidget(QImage image);
+
     /*
      * @brief Signals to View a sprite sheet update, allowing
      * animation to be updated with the current canvas.
@@ -61,6 +64,7 @@ public:
     bool loadSspFile(std::string fileName);
 
 private:
+    QRgb color;
     int canvasWidth;
     int canvasHeight;
     int canvasScale;

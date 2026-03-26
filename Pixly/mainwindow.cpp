@@ -12,16 +12,18 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
 {
     ui->setupUi(this);
 
-    canvas = new CanvasWidget(ui->canvasWidget, 32, 32);
-    canvas->setGeometry(0, 0, ui->canvasWidget->width(), ui->canvasWidget->height());
-    canvas->show();
+    workspace = new Workspace(ui->workspace);
+    workspace->setGeometry(0, 0, ui->workspace->width(), ui->workspace->height());
+    workspace->show();
 
     // View -> Model
+    connect(workspace, &Workspace::canvasInput, model, &Model::handleInput);
     connect(ui->Color_Button,&QPushButton::clicked, model, &Model::colorButtonHandle);
     connect(ui->NewFrame_Button, &QPushButton::clicked, model, &Model::addFrame); // new frame button click
     connect(this, &MainWindow::frameSelectedByUser, model, &Model::updateCanvas);
 
     // Model -> View
+    connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
     connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
     connect(model, &Model::frameAdded, this, &MainWindow::on_NewFrame_Added_By_Model);
 }
@@ -112,6 +114,6 @@ void MainWindow::on_Size_Slider_sliderMoved(int size)
 
 void MainWindow::on_Color_Button_clicked(const QColor& color)
 {
-    canvas->setPaintColor(color);
+    workspace->setPaintColor(color);
 }
 

@@ -118,7 +118,7 @@ QFrame{
      </item>
     </layout>
    </widget>
-   <widget class="QWidget" name="canvasWidget" native="true">
+   <widget class="QWidget" name="workspace" native="true">
     <property name="geometry">
      <rect>
       <x>210</x>
@@ -129,7 +129,8 @@ QFrame{
     </property>
     <property name="styleSheet">
      <string notr="true">QWidget{
-border-color: red;
+background-color: #2f2f2f;
+border: 1px solid gray;
 }</string>
     </property>
    </widget>
@@ -240,7 +241,7 @@ border-color: red;
    <zorder>Frame_Container</zorder>
    <zorder>Frame_Toolbar</zorder>
    <zorder>frame_4</zorder>
-   <zorder>canvasWidget</zorder>
+   <zorder>workspace</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
