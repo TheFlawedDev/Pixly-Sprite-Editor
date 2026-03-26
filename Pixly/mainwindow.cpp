@@ -22,6 +22,9 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     connect(ui->Eyedropper_Button,&QPushButton::clicked, model, &Model::eyedropperButtonHandle);
     connect(ui->NewFrame_Button, &QPushButton::clicked, model, &Model::addFrame); // new frame button click
     connect(this, &MainWindow::frameSelectedByUser, model, &Model::updateCanvas);
+    connect(ui->Burn_Button, &QPushButton::clicked, model, &Model::burnButtonHandle);
+    connect(ui->Dodge_Button, &QPushButton::clicked, model, &Model::dodgeButtonHandle);
+    connect(ui->Burn_Dodge_Slider, &QSlider::sliderMoved, model, &Model::dodgeBurnSliderHandle);
 
     // Model -> View
     connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
@@ -107,8 +110,23 @@ void MainWindow::on_DeleteFrame_Button_clicked()
 }
 
 
-void MainWindow::on_Size_Slider_sliderMoved(int size)
+void MainWindow::on_BurnDodge_Slider_sliderMoved(int size)
 {
-
+    emit burnDodgeSliderSignal(size);
 }
 
+
+void MainWindow::on_Color_Button_clicked(const QColor& color)
+{
+    workspace->setPaintColor(color);
+}
+
+void MainWindow::on_Burn_Button_clicked()
+{
+    emit burnSignal();
+}
+
+void MainWindow::on_Dodge_Button_clicked()
+{
+    emit dodgeSignal();
+}
