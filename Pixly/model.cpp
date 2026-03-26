@@ -8,6 +8,7 @@
 #include <QPixmap>
 #include <QPainter>
 #include <QColorDialog>
+#include <QTimer>
 
 void Model::handleInput(QPoint point)
 {
@@ -27,12 +28,11 @@ Model::Model(QObject* parent)
     canvas = Canvas();
     animationFrames.append(canvas);
     currentFrameIndex = 0;
+    QTimer::singleShot(10, this, [this]() {
+            emit frameAdded(currentFrameIndex);
+            qDebug() << "Custom signal emitted after delay!";
+        });
     emit updateCanvasWidget(canvas.getImage());
-    //TODO: when model is initialize with the user defined canvas W x H,
-    // we need to append this first canvas (frame ZERO) to 'animationFrames' to prevent
-    // the spritesheet from missing the first Canvas.
-    // uncomment below after setting models initial state.
-
 }
 
 
@@ -55,6 +55,7 @@ Model::Model(QObject* parent)
     canvas = animationFrames[currentFrameIndex];
     //update spritesheet with the new canvas
     stitchSpriteSheet();
+    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     // signal model to add frame button
     emit frameAdded(currentFrameIndex);
 }
