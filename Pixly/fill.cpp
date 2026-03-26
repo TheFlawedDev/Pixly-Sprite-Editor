@@ -56,7 +56,7 @@ using std::vector, std::find;
         }
 
         if (UseDiagonals){
-            for (auto [i, j] : vector<int[2]>{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}){
+            for (auto [i, j] : vector<int[2]>{{1, 1}, {-1, 1}, {1, -1}, {-1, -1}}){
                 neighbors.push_back({x+i, y+j});
             }
         }
