@@ -15,8 +15,6 @@ int burnDodgeAmount = 3;
 Model::Brush curBrush;
 void Model::handleInput(QPoint point)
 {
-    canvas.setPixel(point.x(), point.y(), color);
-    qDebug() << "a pixel on the UI was clicked.";
     animationFrames[currentFrameIndex] = canvas;
     //TODO Do brush handling heeerrrreeee
     switch (curBrush){
