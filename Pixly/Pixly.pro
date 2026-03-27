@@ -17,6 +17,7 @@ SOURCES += \
     model.cpp \
     tool.cpp \
     workspace.cpp
+    animation.cpp
 
 HEADERS += \
     action.h \
@@ -26,6 +27,7 @@ HEADERS += \
     model.h \
     tool.h \
     workspace.h
+    animation.h
 
 FORMS += \
     mainwindow.ui
