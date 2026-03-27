@@ -21,6 +21,9 @@ class Model : public QObject
 
 public slots:
     void handleInput(QPoint point);
+
+    void handleScrollInput(int scrollAmount);
+
     /*
      * @brief Creates a new working Canvas.
      */
@@ -92,10 +95,11 @@ signals:
     void colorSelectedSignal(QColor& color);
 
 public:
-
     enum Brush {PAINT, FILL, BURN, DODGE, EYEDROPPER};
 
     explicit Model(QObject* parent = nullptr);
+
+    void start();
 
     bool saveSspFile(std::string fileName) const;
 
@@ -105,7 +109,7 @@ private:
     QRgb color;
     int canvasWidth;
     int canvasHeight;
-    int canvasScale;
+    double canvasScale;
     QColorDialog colorPicker;
     Canvas canvas;
     QList<Canvas> animationFrames; // List of all the frames(Canvas)

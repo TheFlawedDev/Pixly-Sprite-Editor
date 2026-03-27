@@ -56,7 +56,7 @@ void Model::handleInput(QPoint point)
     //dodge
     case DODGE:
     {
-        QRgb colorToDodge = canvas.getPixel(point.x(), point.y());
+        QRgb colorToDodge = canvas.getPixel(x, y);
         int red;
         int green;
         int blue;
@@ -75,7 +75,7 @@ void Model::handleInput(QPoint point)
         else {
             green = 255;
         }
-        canvas.setPixel(point.x(), point.y(), qRgb(red, green, blue));
+        canvas.setPixel(x, y, qRgb(red, green, blue));
         break;
     }
 
@@ -84,6 +84,7 @@ void Model::handleInput(QPoint point)
     }
     animationFrames[currentFrameIndex] = canvas;
     stitchSpriteSheet();// after canvas pixels have been update the spritesheet must be update also. DONT REMOVE!
+
     emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
 }
 
@@ -123,7 +124,7 @@ Model::Model(QObject* parent)
     fill = false;
     canvasWidth = 32;
     canvasHeight = 32;
-    canvasScale = 20;
+    canvasScale = 15;
     canvas = Canvas();
     animationFrames.append(canvas);
     currentFrameIndex = 0;

@@ -38,6 +38,7 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     //connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
     connect(model, &Model::frameListUpdated, this, &MainWindow::on_Sync_Frame_Buttons);
 
+    model->start();
 }
 
 MainWindow::~MainWindow()

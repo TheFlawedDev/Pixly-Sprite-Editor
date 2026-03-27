@@ -24,11 +24,6 @@ void Workspace::setPaintColor(const QColor &newColor)
     paintColor = newColor;
 }
 
-// void Workspace::setPaintWidth(int newWidth)
-// {
-//     paintWidth = newWidth;
-// }
-
 void Workspace::mousePressEvent(QMouseEvent* event)
 {
     if (event->button() == Qt::LeftButton)
@@ -37,8 +32,8 @@ void Workspace::mousePressEvent(QMouseEvent* event)
 
         QPoint point = event->position().toPoint();
 
-        int x = point.x() / 20; // TODO: hard coded
-        int y = point.y() / 20; // TODO: hard coded
+        int x = (point.x() - (width() - display.width()) / 2);
+        int y = (point.y() - (height() - display.height()) / 2);
 
         emit canvasInput(QPoint(x, y));
 
@@ -52,8 +47,8 @@ void Workspace::mouseMoveEvent(QMouseEvent* event)
     {
         QPoint point = event->position().toPoint();
 
-        int x = point.x() / 20; // TODO: hard coded
-        int y = point.y() / 20; // TODO: hard coded
+        int x = (point.x() - (width() - display.width()) / 2);
+        int y = (point.y() - (height() - display.height()) / 2);
 
         emit canvasInput(QPoint(x, y));
     }
@@ -65,6 +60,11 @@ void Workspace::mouseReleaseEvent(QMouseEvent* event)
     {
         leftButtonActive = false;
     }
+}
+
+void Workspace::wheelEvent(QWheelEvent* event)
+{
+    emit scrollInput(event->angleDelta().y());
 }
 
 void Workspace::paintEvent(QPaintEvent* event)
@@ -85,8 +85,8 @@ void Workspace::paintEvent(QPaintEvent* event)
     //     }
     // }
 
-    painter.setBrush(QBrush(Qt::NoBrush));
-    painter.drawRect(QRect((width() - display.width()) / 2, (height() - display.height()) / 2, display.width(), display.height()));
+    // painter.setBrush(QBrush(Qt::NoBrush));
+    // painter.drawRect(QRect((width() - display.width()) / 2, (height() - display.height()) / 2, display.width(), display.height()));
 
     painter.drawImage(QPoint((width() - display.width()) / 2, (height() - display.height()) / 2), display);
 }
