@@ -338,16 +338,6 @@ QFrame#Frame_Container QPushButton:pressed{
     <property name="frameShadow">
      <enum>QFrame::Shadow::Raised</enum>
     </property>
-    <widget class="QWidget" name="widget_2" native="true">
-     <property name="geometry">
-      <rect>
-       <x>10</x>
-       <y>210</y>
-       <width>171</width>
-       <height>171</height>
-      </rect>
-     </property>
-    </widget>
     <widget class="QPushButton" name="Color_Button">
      <property name="enabled">
       <bool>true</bool>
@@ -371,6 +361,19 @@ QFrame#Frame_Container QPushButton:pressed{
       <string/>
      </property>
     </widget>
+    <widget class="QLabel" name="Animation_Label">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>230</y>
+       <width>171</width>
+       <height>151</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
    </widget>
    <zorder>frame</zorder>
    <zorder>Frame_Container</zorder>
@@ -384,7 +387,7 @@ QFrame#Frame_Container QPushButton:pressed{
      <x>0</x>
      <y>0</y>
      <width>1004</width>
-     <height>30</height>
+     <height>26</height>
     </rect>
    </property>
   </widget>
