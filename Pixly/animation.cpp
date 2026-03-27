@@ -13,7 +13,7 @@
 
 using std::vector;
 
-Animation::Animation(QString filepath, QLabel *targetLabel, int frames, int duration, float scaleFactor, QObject *parent) {
+Animation::Animation(QString filepath, QLabel *targetLabel, int frames, float duration, float scaleFactor, QObject *parent) {
     IsFromFile = true;
     this->filepath = filepath;
     this->scaleFactor = scaleFactor;
@@ -27,7 +27,7 @@ Animation::Animation(QString filepath, QLabel *targetLabel, int frames, int dura
     }
 }
 
-Animation::Animation(QPixmap* spritesheet, QLabel *targetLabel, int frames, int duration, float scaleFactor, QObject *parent)
+Animation::Animation(QPixmap* spritesheet, QLabel *targetLabel, int frames, float duration, float scaleFactor, QObject *parent)
 {
     loadSpriteSheetFromPixmaps(spritesheet);
 

@@ -29,9 +29,9 @@ public:
      * @param duration The duration in milliseconds of each frame.
      * @param parent The QT parent.
      */
-    explicit Animation(QString filepath, QLabel *targetLabel, int frames, int duration, float scaleFactor, QObject *parent = nullptr);
+    explicit Animation(QString filepath, QLabel *targetLabel, int frames, float duration, float scaleFactor, QObject *parent = nullptr);
 
-    Animation(QPixmap* spritesheet, QLabel *targetLabel, int frames, int duration, float scaleFactor, QObject *parent);
+    Animation(QPixmap* spritesheet, QLabel *targetLabel, int frames, float duration, float scaleFactor, QObject *parent);
 
 
     Animation(Animation& oldAnimation);
