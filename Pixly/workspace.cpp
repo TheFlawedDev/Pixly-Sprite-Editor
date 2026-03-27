@@ -20,8 +20,7 @@ void Workspace::handleUpdateCanvasScale(int scale)
 {
     canvasScale = scale;
 
-    // update();
-    updateDisplay(display);
+    update();
 }
 
 Workspace::Workspace(QWidget *parent)
@@ -87,16 +86,16 @@ void Workspace::paintEvent(QPaintEvent* event)
 
     int tileSize = 8 * canvasScale;
 
-    for (int y = 0; y < display.height(); y += tileSize)
-    {
-        for (int x = 0; x < display.width(); x += tileSize)
-        {
-            if (((x / tileSize) + (y / tileSize)) % 2)
-            {
-                painter.fillRect((width() - display.width()) / 2 + x, (height() - display.height()) / 2 + y, tileSize, tileSize, Qt::lightGray);
-            }
-        }
-    }
+    // for (int y = 0; y < display.height(); y += tileSize)
+    // {
+    //     for (int x = 0; x < display.width(); x += tileSize)
+    //     {
+    //         if (((x / tileSize) + (y / tileSize)) % 2)
+    //         {
+    //             painter.fillRect((width() - display.width()) / 2 + x, (height() - display.height()) / 2 + y, tileSize, tileSize, Qt::lightGray);
+    //         }
+    //     }
+    // }
 
     painter.setBrush(QBrush(Qt::NoBrush));
     painter.drawRect(QRect((width() - display.width()) / 2, (height() - display.height()) / 2, display.width(), display.height()));

@@ -22,11 +22,11 @@ void Model::handleScrollInput(int scrollAmount)
 
     if (scrollAmount > 0)
     {
-        scale = canvasScale * 1.01;
+        scale = canvasScale * 1.02;
     }
     else
     {
-        scale = canvasScale * 0.99;
+        scale = canvasScale * 0.98;
     }
 
     if (scale < 1)
@@ -42,7 +42,8 @@ void Model::handleScrollInput(int scrollAmount)
         canvasScale = scale;
     }
 
-    emit updateCanvasScale(canvasScale);
+    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    emit updateCanvasScale((int)(canvasScale));
 }
 
 Model::Model(QObject* parent)
