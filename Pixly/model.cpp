@@ -4,15 +4,86 @@
  */
 
 #include "model.h"
+#include "action.h"
 #include <QFile>
 #include <QPixmap>
 #include <QPainter>
 #include <QColorDialog>
+#include <QTimer>
+#include "fill.h"
 
+int burnDodgeAmount = 3;
+Model::Brush curBrush;
 void Model::handleInput(QPoint point)
 {
     canvas.setPixel(point.x() / canvasScale, point.y() / canvasScale, color); // TODO: here
 
+
+    //TODO Do brush handling heeerrrreeee
+    switch (curBrush){
+    //paint
+    case PAINT:
+        canvas.setPixel(point.x(), point.y(), color);
+        break;
+    //fill
+    case FILL:
+        Fill(canvas.getWidth(), canvas.getHeight(), color).fill(point.x(), point.y(), canvas);
+        break;
+    //burn
+    case BURN:
+    {
+        QRgb colorToBurn = canvas.getPixel(point.x(), point.y());
+        int red;
+        int green;
+        int blue;
+        if(qRed(colorToBurn)-burnDodgeAmount > 0)
+            red = qRed(colorToBurn) - burnDodgeAmount;
+        else {
+            red = 0;
+        }
+        if(qBlue(colorToBurn)-burnDodgeAmount > 0)
+            blue = qBlue(colorToBurn) - burnDodgeAmount;
+        else {
+            blue = 0;
+        }
+        if(qGreen(colorToBurn)-burnDodgeAmount > 0)
+            green = qGreen(colorToBurn) - burnDodgeAmount;
+        else {
+            green = 0;
+        }
+        canvas.setPixel(point.x(), point.y(), qRgb(red, green, blue));
+        break;
+    }
+    //dodge
+    case DODGE:
+    {
+        QRgb colorToDodge = canvas.getPixel(point.x(), point.y());
+        int red;
+        int green;
+        int blue;
+        if(qRed(colorToDodge)+burnDodgeAmount <= 255)
+            red = qRed(colorToDodge) + burnDodgeAmount;
+        else {
+            red = 255;
+        }
+        if(qBlue(colorToDodge)+burnDodgeAmount <= 255)
+            blue = qBlue(colorToDodge) + burnDodgeAmount;
+        else {
+            blue = 255;
+        }
+        if(qGreen(colorToDodge)+burnDodgeAmount <= 255)
+            green = qGreen(colorToDodge) + burnDodgeAmount;
+        else {
+            green = 255;
+        }
+        canvas.setPixel(point.x(), point.y(), qRgb(red, green, blue));
+        break;
+    }
+
+
+    }
+    animationFrames[currentFrameIndex] = canvas;
+    stitchSpriteSheet();// after canvas pixels have been update the spritesheet must be update also. DONT REMOVE!
     emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
 }
 
@@ -50,17 +121,19 @@ Model::Model(QObject* parent)
     : QObject(parent)
 {
     color = qRgba(0, 0, 0, 255);
+    fill = false;
     canvasWidth = 32;
     canvasHeight = 32;
     canvasScale = 15;
     canvas = Canvas();
-
-    //TODO: when model is initialize with the user defined canvas W x H,
-    // we need to append this first canvas (frame ZERO) to 'animationFrames' to prevent
-    // the spritesheet from missing the first Canvas.
-    // uncomment below after setting models initial state.
-    // animationFrames.append(canvas);
-    // currentFrameIndex = 0;
+    animationFrames.append(canvas);
+    currentFrameIndex = 0;
+    QTimer::singleShot(10, this, [this]() {
+            emit frameListUpdated(animationFrames.size(), currentFrameIndex);
+            qDebug() << "Custom signal emitted after delay!";
+        });
+    emit updateCanvasWidget(canvas.getImage());
+     Brush curBrush = PAINT;
 }
 
 void Model::start()
@@ -68,11 +141,15 @@ void Model::start()
     emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     emit updateCanvasScale(canvasScale);
 }
-
 //========================================
 // New Frame Created
 //========================================
     void Model::addFrame(){
+        // TODO: what should be the limit of allowable frames the user can make?
+        if(animationFrames.size() > 8){
+            qDebug() << "TOO MANY FRAMES.";
+            return;
+        }
     // new blank canvas
     Canvas newFrame(canvasWidth, canvasHeight);
     // add new canvas to list of canvases
@@ -83,6 +160,9 @@ void Model::start()
     canvas = animationFrames[currentFrameIndex];
     //update spritesheet with the new canvas
     stitchSpriteSheet();
+    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    // signal model to add frame button
+    emit frameListUpdated(animationFrames.size(), currentFrameIndex);
 }
 
     void Model::stitchSpriteSheet(){
@@ -94,12 +174,12 @@ void Model::start()
     fullImage.fill(Qt::transparent);
 
     QPainter painter(&fullImage);
-    int xDifference = 0;
+    int xOffset = 0;
 
     for (const auto& canvas : animationFrames){
         // copies image from QImage onto QPixmap
-       painter.drawImage(xDifference, 0, canvas.getImage());
-       xDifference += canvasWidth;
+       painter.drawImage(xOffset, 0, canvas.getImage());
+       xOffset += canvasWidth;
     }
     painter.end();
     // Signal to update animation
@@ -107,8 +187,42 @@ void Model::start()
 }
 
 //========================================
-//
+// Frame button clicked updates working canvas
 //========================================
+    void Model::updateCanvas(int index){
+        qDebug() << "Canvas index: " << index;
+        currentFrameIndex = index;
+        canvas = animationFrames[index];
+        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+
+        emit frameListUpdated(animationFrames.size(), currentFrameIndex);
+    }
+
+    void Model::deleteCurrentFrame()
+    {
+        // Prevent deleting the very last frame
+        if (animationFrames.size() <= 1) {
+            return;
+        }
+
+        // Remove the active frame
+        animationFrames.removeAt(currentFrameIndex);
+
+        // Adjust the index (if we deleted the last frame in the list, step back by 1)
+        if (currentFrameIndex >= animationFrames.size()) {
+            currentFrameIndex = animationFrames.size() - 1;
+        }
+
+        // Update the active working canvas pointer
+        canvas = animationFrames[currentFrameIndex];
+
+        // Rebuild the sprite sheet for the animation preview
+        stitchSpriteSheet();
+
+        // Tell the View to update the large central drawing area
+        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+        emit frameListUpdated(animationFrames.size(), currentFrameIndex);
+    }
 
 
 bool Model::saveSspFile(std::string fileName) const
@@ -150,7 +264,64 @@ bool Model::loadSspFile(std::string fileName)
 
 void Model::colorButtonHandle()
 {
-    QColor color = QColorDialog::getColor();
-    emit colorSelectedSignal(color);
-
+    color = colorPicker.getColor().rgba();
 }
+
+void Model::eyedropperButtonHandle()
+{
+    QColor color = QColorDialog::getColor();
+}
+
+void Model::burnButtonHandle()
+{
+    curBrush =  BURN;
+}
+
+void Model::dodgeButtonHandle()
+{
+    curBrush = DODGE;
+}
+
+void Model::dodgeBurnSliderHandle(int size)
+{
+    burnDodgeAmount = size;
+}
+
+void Model::onBrushToggle(){
+    curBrush = PAINT;
+}
+
+void Model::onFillToggle(){
+    curBrush = FILL;
+}
+
+void Model::handleAction() {
+    undoStack.push(canvas.getImage());
+    redoStack.clear();
+}
+
+void Model::handleUndoPressed() {
+    //temp, ideally disable undo when stack empty
+    if(undoStack.isEmpty())
+        return;
+
+    redoStack.push(canvas.getImage());
+
+    QImage lastCanvas = undoStack.pop();
+    canvas.setImage(lastCanvas);
+    emit updateCanvasWidget(lastCanvas.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+}
+
+void Model::handleRedoPressed() {
+    //temp, ideally disable redo when stack empty
+    if(redoStack.isEmpty())
+        return;
+
+    undoStack.push(canvas.getImage());
+
+    QImage lastCanvas = redoStack.pop();
+    canvas.setImage(lastCanvas);
+    emit updateCanvasWidget(lastCanvas.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+}
+
+

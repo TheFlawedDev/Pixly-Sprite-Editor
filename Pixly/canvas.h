@@ -52,9 +52,15 @@ public:
 
     /*
      * @brief Getter method
-     * @return QImage The full canvas.
+     * @return QImage The full drawing.
      */
     const QImage& getImage() const;
+
+    void setImage(const QImage& newCanvas);
+
+    int getHeight();
+    
+    int getWidth();
 
 private:
     QImage canvasData;

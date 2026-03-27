@@ -50,15 +50,25 @@ private slots:
 
     void on_Tile_Button_clicked();
 
-    void on_NewFrame_Button_clicked();
+    void on_Burn_Button_clicked();
+
+    void on_Dodge_Button_clicked();
+
+    /*
+     * @brief Creates a new frame button in Frame container.
+     */
+    void on_Sync_Frame_Buttons(int totalFrames, int activeIndex);
 
     void on_DeleteFrame_Button_clicked();
 
-    void on_Size_Slider_sliderMoved(int size);
-
-    void on_Color_Button_clicked(const QColor& color);
+    void on_BurnDodge_Slider_sliderMoved(int size);
 
 signals:
+
+    void burnDodgeSliderSignal(int size);
+    void burnSignal();
+
+    void dodgeSignal();
 
     void loadSignal();
 
@@ -78,9 +88,12 @@ signals:
 
     void tileSignal();
 
-    void newFrameSignal();
+    /*
+     * @brief Sends the number in the frame buttons title to the Model.
+     */
+    void frameSelectedByUser(int index);
 
-    void deleteFrameSignal();
+    void deleteFrameSignal(int index);
 
     void sizeSignal();
 

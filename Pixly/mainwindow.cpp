@@ -19,12 +19,25 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     // View -> Model
     connect(workspace, &Workspace::canvasInput, model, &Model::handleInput);
     connect(workspace, &Workspace::scrollInput, model, &Model::handleScrollInput);
-    connect(ui->Color_Button,&QPushButton::clicked, model, &Model::colorButtonHandle);
 
     // Model -> View
     connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
     connect(model, &Model::updateCanvasScale, workspace, &Workspace::handleUpdateCanvasScale);
     connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
+    connect(ui->Color_Button, &QPushButton::clicked, model, &Model::colorButtonHandle);
+    connect(ui->NewFrame_Button, &QPushButton::clicked, model, &Model::addFrame);
+    connect(this, &MainWindow::frameSelectedByUser, model, &Model::updateCanvas);
+    connect(workspace, &Workspace::actionStarted, model, &Model::handleAction);
+    connect(ui->Undo_Button, &QPushButton::clicked, model, &Model::handleUndoPressed);
+    connect(ui->Redo_Button, &QPushButton::clicked, model, &Model::handleRedoPressed);
+    connect(ui->Eyedropper_Button, &QPushButton::clicked, model, &Model::eyedropperButtonHandle);
+    connect(ui->Fill_Button, &QPushButton::clicked, model, &Model::onFillToggle);
+    connect(ui->Brush_Button, &QPushButton::clicked, model, &Model::onBrushToggle);
+    connect(ui->DeleteFrame_Button, &QPushButton::clicked, model, &Model::deleteCurrentFrame);
+    connect(ui->Burn_Button, &QPushButton::clicked, model, &Model::burnButtonHandle);
+    connect(ui->Dodge_Button, &QPushButton::clicked, model, &Model::dodgeButtonHandle);
+    connect(ui->Burn_Dodge_Slider, &QSlider::sliderMoved, model, &Model::dodgeBurnSliderHandle);
+    connect(model, &Model::frameListUpdated, this, &MainWindow::on_Sync_Frame_Buttons);;
 
     model->start();
 }
@@ -78,7 +91,7 @@ void MainWindow::on_Eyedropper_Button_clicked()
 
 void MainWindow::on_Fill_Button_clicked()
 {
-
+    emit fillSignal();
 }
 
 
@@ -88,9 +101,36 @@ void MainWindow::on_Tile_Button_clicked()
 }
 
 
-void MainWindow::on_NewFrame_Button_clicked()
+void MainWindow::on_Sync_Frame_Buttons(int totalFrames, int activeIndex)
 {
+    qDebug()<< "Rebuilding Frame_Container";
+    // Clear the frame container
+    QLayoutItem *item;
+    while ((item = ui->Frame_Container->layout()->takeAt(0)) != nullptr) {
+        if (item->widget()) {
+            delete item->widget();
+        }
+        delete item;
+    }
 
+    // Loop based on the integer provided by the signal
+    for (int i = 0; i < totalFrames; ++i) {
+
+        QPushButton* frameButton = new QPushButton("Frame " + QString::number(i), this);
+        frameButton->setFixedSize(60, 35);
+
+        // Highlight the active button
+        if (i == activeIndex) {
+            frameButton->setStyleSheet("background-color: rgb(125,146,158); border-width: 1px; border-radius: 1px; border-color: black;");
+        }
+
+        ui->Frame_Container->layout()->addWidget(frameButton);
+
+        // When THIS specific button is clicked, emit the View's signal with THIS specific index.
+        connect(frameButton, &QPushButton::clicked, this, [this, i]() {
+            emit frameSelectedByUser(i);
+        });
+    }
 }
 
 
@@ -100,14 +140,17 @@ void MainWindow::on_DeleteFrame_Button_clicked()
 }
 
 
-void MainWindow::on_Size_Slider_sliderMoved(int size)
+void MainWindow::on_BurnDodge_Slider_sliderMoved(int size)
 {
-
+    emit burnDodgeSliderSignal(size);
 }
 
-
-void MainWindow::on_Color_Button_clicked(const QColor& color)
+void MainWindow::on_Burn_Button_clicked()
 {
-    workspace->setPaintColor(color);
+    emit burnSignal();
 }
 
+void MainWindow::on_Dodge_Button_clicked()
+{
+    emit dodgeSignal();
+}

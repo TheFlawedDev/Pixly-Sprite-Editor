@@ -19,6 +19,8 @@ signals:
     void canvasInput(QPoint point);
 
     void scrollInput(int scrollAmount);
+    
+    void actionStarted();
 
 public slots:
     void updateDisplay(QImage canvas);
