@@ -18,6 +18,8 @@ class Workspace : public QWidget
 signals:
     void canvasInput(QPoint point);
 
+    void actionStarted();
+
 public slots:
     void updateDisplay(QImage canvas);
 

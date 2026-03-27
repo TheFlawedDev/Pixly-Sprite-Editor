@@ -1,5 +1,4 @@
 #include "action.h"
-#include "Canvas.h"
 
 Canvas oldPixels;
 Canvas newPixels;

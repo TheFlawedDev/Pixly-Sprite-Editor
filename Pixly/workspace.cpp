@@ -33,6 +33,8 @@ void Workspace::mousePressEvent(QMouseEvent* event)
 {
     if (event->button() == Qt::LeftButton)
     {
+        emit actionStarted();
+
         QPoint point = event->position().toPoint();
 
         int x = point.x() / 20; // TODO: hard coded

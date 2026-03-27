@@ -4,6 +4,7 @@
  */
 
 #include "model.h"
+#include "action.h"
 #include <QFile>
 #include <QPixmap>
 #include <QPainter>
@@ -255,3 +256,34 @@ void Model::onBrushToggle(){
 void Model::onFillToggle(){
     curBrush = FILL;
 }
+
+void Model::handleAction() {
+    undoStack.push(canvas.getImage());
+    redoStack.clear();
+}
+
+void Model::handleUndoPressed() {
+    //temp, ideally disable undo when stack empty
+    if(undoStack.isEmpty())
+        return;
+
+    redoStack.push(canvas.getImage());
+
+    QImage lastCanvas = undoStack.pop();
+    canvas.setImage(lastCanvas);
+    emit updateCanvasWidget(lastCanvas.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+}
+
+void Model::handleRedoPressed() {
+    //temp, ideally disable redo when stack empty
+    if(redoStack.isEmpty())
+        return;
+
+    undoStack.push(canvas.getImage());
+
+    QImage lastCanvas = redoStack.pop();
+    canvas.setImage(lastCanvas);
+    emit updateCanvasWidget(lastCanvas.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+}
+
+

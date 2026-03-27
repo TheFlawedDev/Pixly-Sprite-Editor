@@ -12,6 +12,7 @@
 #include <string>
 #include <QObject>
 #include <QPixmap>
+#include <QStack>
 #include <QColorDialog>
 
 class Model : public QObject
@@ -61,6 +62,12 @@ public slots:
      */
     void deleteCurrentFrame();
 
+    void handleAction();
+
+    void handleUndoPressed();
+
+    void handleRedoPressed();
+
 signals:
     void updateCanvasWidget(QImage image);
 
@@ -103,6 +110,8 @@ private:
     Canvas canvas;
     QList<Canvas> animationFrames; // List of all the frames(Canvas)
     int currentFrameIndex;
+    QStack<QImage> undoStack;
+    QStack<QImage> redoStack;
     bool fill;
 
 

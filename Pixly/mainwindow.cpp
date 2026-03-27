@@ -18,12 +18,15 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
 
     // View -> Model
     connect(workspace, &Workspace::canvasInput, model, &Model::handleInput);
-    connect(ui->Color_Button,&QPushButton::clicked, model, &Model::colorButtonHandle);
-    connect(ui->Eyedropper_Button,&QPushButton::clicked, model, &Model::eyedropperButtonHandle);
+    connect(ui->Color_Button, &QPushButton::clicked, model, &Model::colorButtonHandle);
     connect(ui->NewFrame_Button, &QPushButton::clicked, model, &Model::addFrame);
+    connect(this, &MainWindow::frameSelectedByUser, model, &Model::updateCanvas);
+    connect(workspace, &Workspace::actionStarted, model, &Model::handleAction);
+    connect(ui->Undo_Button, &QPushButton::clicked, model, &Model::handleUndoPressed);
+    connect(ui->Redo_Button, &QPushButton::clicked, model, &Model::handleRedoPressed);
+    connect(ui->Eyedropper_Button, &QPushButton::clicked, model, &Model::eyedropperButtonHandle);
     connect(ui->Fill_Button, &QPushButton::clicked, model, &Model::onFillToggle);
     connect(ui->Brush_Button, &QPushButton::clicked, model, &Model::onBrushToggle);
-    connect(this, &MainWindow::frameSelectedByUser, model, &Model::updateCanvas);
     connect(ui->DeleteFrame_Button, &QPushButton::clicked, model, &Model::deleteCurrentFrame);
     connect(ui->Burn_Button, &QPushButton::clicked, model, &Model::burnButtonHandle);
     connect(ui->Dodge_Button, &QPushButton::clicked, model, &Model::dodgeButtonHandle);

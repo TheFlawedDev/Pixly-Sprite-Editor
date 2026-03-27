@@ -26,9 +26,14 @@ const QImage& Canvas::getImage() const {
     return canvasData;
 }
 
+void Canvas::setImage(const QImage& newCanvas) {
+    canvasData = newCanvas;
+}
+
 int Canvas::getHeight(){
     return canvasData.height();
 }
+
 int Canvas::getWidth(){
     return canvasData.width();
 }
