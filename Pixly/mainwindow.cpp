@@ -5,6 +5,7 @@
 
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "animation.h"
 
 MainWindow::MainWindow(Model* model, QWidget* parent)
     : QMainWindow(parent)
@@ -32,6 +33,7 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     connect(ui->Burn_Button, &QPushButton::clicked, model, &Model::burnButtonHandle);
     connect(ui->Dodge_Button, &QPushButton::clicked, model, &Model::dodgeButtonHandle);
     connect(ui->Burn_Dodge_Slider, &QSlider::sliderMoved, model, &Model::dodgeBurnSliderHandle);
+    connect(model, &Model::spriteSheetUpdated, this, &MainWindow::on_Sprite_Sheet_Updated);
 
     // Model -> View
     connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
@@ -130,6 +132,10 @@ void MainWindow::on_Sync_Frame_Buttons(int totalFrames, int activeIndex)
             emit frameSelectedByUser(i);
         });
     }
+}
+
+void MainWindow::on_Sprite_Sheet_Updated(QPixmap* spritesheet){
+
 }
 
 

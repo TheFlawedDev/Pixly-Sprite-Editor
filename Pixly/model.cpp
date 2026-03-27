@@ -11,8 +11,7 @@
 #include <QTimer>
 #include "fill.h"
 
-int burnDodgeAmount = 3;
-Model::Brush curBrush;
+
 void Model::handleInput(QPoint point)
 {
     int x = point.x() / canvasScale;
@@ -133,7 +132,8 @@ Model::Model(QObject* parent)
             qDebug() << "Custom signal emitted after delay!";
         });
     emit updateCanvasWidget(canvas.getImage());
-     Brush curBrush = PAINT;
+    curBrush = PAINT;
+    burnDodgeAmount = 3;
 }
 
 void Model::start()
@@ -187,7 +187,7 @@ void Model::start()
     }
     painter.end();
     // Signal to update animation
-    emit spriteSheetUpdated(fullImage);
+    emit spriteSheetUpdated(&fullImage);
 }
 
 //========================================

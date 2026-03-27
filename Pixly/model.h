@@ -80,7 +80,7 @@ signals:
      *
      * @param QPixmap The updated sprite sheet.
      */
-    void spriteSheetUpdated(QPixmap spriteSheet);
+    void spriteSheetUpdated(QPixmap* spriteSheet);
 
     /*
      * @brief Signals the View that a new frame was added successfully.
@@ -117,6 +117,8 @@ private:
     QStack<QImage> undoStack;
     QStack<QImage> redoStack;
     bool fill;
+    Brush curBrush;
+    int burnDodgeAmount;
 
 
     // Helper method to stitch Canvas together for animation

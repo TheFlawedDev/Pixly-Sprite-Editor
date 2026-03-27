@@ -11,6 +11,7 @@
 #include "model.h"
 #include "workspace.h"
 #include <QMainWindow>
+#include "animation.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui
@@ -30,6 +31,7 @@ public:
 private:
     Ui::MainWindow* ui;
     Workspace* workspace;
+    Animation* animation;
 
 private slots:
     void on_Load_Button_clicked();
@@ -62,6 +64,8 @@ private slots:
     void on_DeleteFrame_Button_clicked();
 
     void on_BurnDodge_Slider_sliderMoved(int size);
+
+    void on_Sprite_Sheet_Updated(QPixmap* spritesheet);
 
 signals:
 
