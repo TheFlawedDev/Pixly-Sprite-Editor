@@ -169,6 +169,21 @@ border: 1px solid gray;
       <height>50</height>
      </size>
     </property>
+    <property name="styleSheet">
+     <string notr="true">QFrame#Frame_Container QPushButton{
+	    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+}
+QFrame#Frame_Container QPushButton:hover{
+	background-color: #2980b9;
+}
+QFrame#Frame_Container QPushButton:hover{
+	background-color: #1a6fa0;
+}</string>
+    </property>
     <property name="frameShape">
      <enum>QFrame::Shape::StyledPanel</enum>
     </property>
@@ -263,7 +278,7 @@ border: 1px solid gray;
      <x>0</x>
      <y>0</y>
      <width>1004</width>
-     <height>26</height>
+     <height>30</height>
     </rect>
    </property>
   </widget>

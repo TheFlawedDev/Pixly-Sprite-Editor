@@ -32,7 +32,7 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     // Model -> View
     connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
     //connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
-    connect(model, &Model::frameAdded, this, &MainWindow::on_NewFrame_Added_By_Model);
+    connect(model, &Model::frameListUpdated, this, &MainWindow::on_Sync_Frame_Buttons);;
 
 }
 
@@ -95,16 +95,36 @@ void MainWindow::on_Tile_Button_clicked()
 }
 
 
-void MainWindow::on_NewFrame_Added_By_Model(int index)
+void MainWindow::on_Sync_Frame_Buttons(int totalFrames, int activeIndex)
 {
-    // create the button with 'index' as the text
-    QPushButton* frameButton = new QPushButton("Frame "+ QString::number(index),this);
+    qDebug()<< "Rebuilding Frame_Container";
+    // Clear the frame container
+    QLayoutItem *item;
+    while ((item = ui->Frame_Container->layout()->takeAt(0)) != nullptr) {
+        if (item->widget()) {
+            delete item->widget();
+        }
+        delete item;
+    }
 
-    frameButton->setFixedSize(60,35);
-    ui->Frame_Container->layout()->addWidget(frameButton);
+    // Loop based on the integer provided by the signal
+    for (int i = 0; i < totalFrames; ++i) {
 
-    // When THIS specific button is clicked, emit the View's signal with THIS specific index.
-    connect(frameButton, &QPushButton::clicked, this, [this, index]() { emit frameSelectedByUser(index);});
+        QPushButton* frameButton = new QPushButton("Frame " + QString::number(i), this);
+        frameButton->setFixedSize(60, 35);
+
+        // Highlight the active button
+        if (i == activeIndex) {
+            frameButton->setStyleSheet("background-color: rgb(125,146,158); font-weight: bold; border-width: 1px; border-radius: 1px; border-color: black;");
+        }
+
+        ui->Frame_Container->layout()->addWidget(frameButton);
+
+        // When THIS specific button is clicked, emit the View's signal with THIS specific index.
+        connect(frameButton, &QPushButton::clicked, this, [this, i]() {
+            emit frameSelectedByUser(i);
+        });
+    }
 }
 
 

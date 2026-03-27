@@ -77,7 +77,7 @@ signals:
      *
      * @param index The index of the frame in model.
      */
-    void frameAdded(int index);
+    void frameListUpdated(int totalFrames, int activeIndex);
 
     /*
      *

@@ -15,7 +15,7 @@ int burnDodgeAmount = 3;
 Model::Brush curBrush;
 void Model::handleInput(QPoint point)
 {
-    animationFrames[currentFrameIndex] = canvas;
+
     //TODO Do brush handling heeerrrreeee
     switch (curBrush){
     //paint
@@ -79,6 +79,8 @@ void Model::handleInput(QPoint point)
 
 
     }
+    animationFrames[currentFrameIndex] = canvas;
+    stitchSpriteSheet();// after canvas pixels have been update the spritesheet must be update also. DONT REMOVE!
     emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
 }
 
@@ -94,7 +96,7 @@ Model::Model(QObject* parent)
     animationFrames.append(canvas);
     currentFrameIndex = 0;
     QTimer::singleShot(10, this, [this]() {
-            emit frameAdded(currentFrameIndex);
+            emit frameListUpdated(animationFrames.size(), currentFrameIndex);
             qDebug() << "Custom signal emitted after delay!";
         });
     emit updateCanvasWidget(canvas.getImage());
@@ -121,7 +123,7 @@ Model::Model(QObject* parent)
     stitchSpriteSheet();
     emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     // signal model to add frame button
-    emit frameAdded(currentFrameIndex);
+    emit frameListUpdated(animationFrames.size(), currentFrameIndex);
 }
 
     void Model::stitchSpriteSheet(){
@@ -153,6 +155,8 @@ Model::Model(QObject* parent)
         currentFrameIndex = index;
         canvas = animationFrames[index];
         emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+
+        emit frameListUpdated(animationFrames.size(), currentFrameIndex);
     }
 
     void Model::deleteCurrentFrame()
@@ -178,6 +182,7 @@ Model::Model(QObject* parent)
 
         // Tell the View to update the large central drawing area
         emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+        emit frameListUpdated(animationFrames.size(), currentFrameIndex);
     }
 
 
