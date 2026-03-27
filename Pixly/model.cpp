@@ -11,8 +11,38 @@
 
 void Model::handleInput(QPoint point)
 {
-    canvas.setPixel(point.x(), point.y(), color);
+    canvas.setPixel(point.x() / canvasScale, point.y() / canvasScale, color); // TODO: here
+
     emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+}
+
+void Model::handleScrollInput(int scrollAmount)
+{
+    double scale;
+
+    if (scrollAmount > 0)
+    {
+        scale = canvasScale * 1.01;
+    }
+    else
+    {
+        scale = canvasScale * 0.99;
+    }
+
+    if (scale < 1)
+    {
+        canvasScale = 1;
+    }
+    else if (scale > 50)
+    {
+        canvasScale = 50;
+    }
+    else
+    {
+        canvasScale = scale;
+    }
+
+    emit updateCanvasScale(canvasScale);
 }
 
 Model::Model(QObject* parent)
@@ -21,15 +51,21 @@ Model::Model(QObject* parent)
     color = qRgba(0, 0, 0, 255);
     canvasWidth = 32;
     canvasHeight = 32;
-    canvasScale = 20;
+    canvasScale = 15;
     canvas = Canvas();
-    emit updateCanvasWidget(canvas.getImage());
+
     //TODO: when model is initialize with the user defined canvas W x H,
     // we need to append this first canvas (frame ZERO) to 'animationFrames' to prevent
     // the spritesheet from missing the first Canvas.
     // uncomment below after setting models initial state.
     // animationFrames.append(canvas);
     // currentFrameIndex = 0;
+}
+
+void Model::start()
+{
+    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    emit updateCanvasScale(canvasScale);
 }
 
 //========================================
