@@ -1,0 +1,15 @@
+<RCC>
+    <qresource prefix="/UI-Custom-Design">
+        <file>BurnDodge.png</file>
+        <file>BurnDodgePressed.png</file>
+        <file>coloreyenomovenoeye.png</file>
+        <file>eyedropper_buttrno.png</file>
+        <file>eyedropper.png</file>
+        <file>FillButton.png</file>
+        <file>fillbuttonpressed.png</file>
+        <file>Redo.png</file>
+        <file>redopressd.png</file>
+        <file>Undo.png</file>
+        <file>undoPrssed.png</file>
+    </qresource>
+</RCC>

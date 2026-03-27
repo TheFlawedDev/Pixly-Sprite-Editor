@@ -115,7 +115,7 @@ void MainWindow::on_Sync_Frame_Buttons(int totalFrames, int activeIndex)
 
         // Highlight the active button
         if (i == activeIndex) {
-            frameButton->setStyleSheet("background-color: rgb(125,146,158); font-weight: bold; border-width: 1px; border-radius: 1px; border-color: black;");
+            frameButton->setStyleSheet("background-color: rgb(125,146,158); border-width: 1px; border-radius: 1px; border-color: black;");
         }
 
         ui->Frame_Container->layout()->addWidget(frameButton);
