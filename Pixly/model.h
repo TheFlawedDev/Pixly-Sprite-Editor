@@ -56,6 +56,10 @@ public slots:
 
     void onFillToggle();
     void onBrushToggle();
+    /*
+     * @brief Removes the canvas in the list.
+     */
+    void deleteCurrentFrame();
 
 signals:
     void updateCanvasWidget(QImage image);

@@ -93,7 +93,7 @@ signals:
      */
     void frameSelectedByUser(int index);
 
-    void deleteFrameSignal();
+    void deleteFrameSignal(int index);
 
     void sizeSignal();
 

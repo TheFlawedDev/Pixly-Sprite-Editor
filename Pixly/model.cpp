@@ -155,6 +155,31 @@ Model::Model(QObject* parent)
         emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     }
 
+    void Model::deleteCurrentFrame()
+    {
+        // Prevent deleting the very last frame
+        if (animationFrames.size() <= 1) {
+            return;
+        }
+
+        // Remove the active frame
+        animationFrames.removeAt(currentFrameIndex);
+
+        // Adjust the index (if we deleted the last frame in the list, step back by 1)
+        if (currentFrameIndex >= animationFrames.size()) {
+            currentFrameIndex = animationFrames.size() - 1;
+        }
+
+        // Update the active working canvas pointer
+        canvas = animationFrames[currentFrameIndex];
+
+        // Rebuild the sprite sheet for the animation preview
+        stitchSpriteSheet();
+
+        // Tell the View to update the large central drawing area
+        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    }
+
 
 bool Model::saveSspFile(std::string fileName) const
 {
