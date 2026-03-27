@@ -260,12 +260,9 @@ void Model::onFillToggle(){
 void Model::handleAction() {
     undoStack.push(canvas.getImage());
     redoStack.clear();
-    std::cout<<"action handled (added to undo stack)"<<std::endl;
 }
 
 void Model::handleUndoPressed() {
-    std::cout<<"undo pressed"<<std::endl;
-
     //temp, ideally disable undo when stack empty
     if(undoStack.isEmpty())
         return;
@@ -278,8 +275,6 @@ void Model::handleUndoPressed() {
 }
 
 void Model::handleRedoPressed() {
-    std::cout<<"redo pressed"<<std::endl;
-
     //temp, ideally disable redo when stack empty
     if(redoStack.isEmpty())
         return;
