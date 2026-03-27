@@ -23,7 +23,7 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     // Model -> View
     connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
     connect(model, &Model::updateCanvasScale, workspace, &Workspace::handleUpdateCanvasScale);
-    connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
+    // connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
     connect(ui->Color_Button, &QPushButton::clicked, model, &Model::colorButtonHandle);
     connect(ui->NewFrame_Button, &QPushButton::clicked, model, &Model::addFrame);
     connect(this, &MainWindow::frameSelectedByUser, model, &Model::updateCanvas);
