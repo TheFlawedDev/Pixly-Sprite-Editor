@@ -31,7 +31,6 @@ public slots:
      */
     void colorButtonHandle();
 
-    void handleScrollInput(int scrollAmount);
     /*
      *
      */
@@ -102,13 +101,11 @@ public:
 
     bool loadSspFile(std::string fileName);
 
-    void start();
-
 private:
     QRgb color;
     int canvasWidth;
     int canvasHeight;
-    double canvasScale;
+    int canvasScale;
     QColorDialog colorPicker;
     Canvas canvas;
     QList<Canvas> animationFrames; // List of all the frames(Canvas)

@@ -18,8 +18,6 @@ class Workspace : public QWidget
 signals:
     void canvasInput(QPoint point);
 
-    void scrollInput(int scrollAmount);
-    
     void actionStarted();
 
 public slots:
@@ -37,9 +35,9 @@ protected:
 
     void mouseReleaseEvent(QMouseEvent* event) override;
 
-    void wheelEvent(QWheelEvent* event) override;
-
     void paintEvent(QPaintEvent* event) override;
+
+    void resizeEvent(QResizeEvent* event) override;
 
 private:
     QImage display;

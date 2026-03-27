@@ -18,7 +18,6 @@ void Model::handleInput(QPoint point)
     int x = point.x() / canvasScale;
     int y = point.y() / canvasScale;
 
-
     //TODO Do brush handling heeerrrreeee
     switch (curBrush){
     //paint
@@ -124,7 +123,7 @@ Model::Model(QObject* parent)
     fill = false;
     canvasWidth = 32;
     canvasHeight = 32;
-    canvasScale = 15;
+    canvasScale = 20;
     canvas = Canvas();
     animationFrames.append(canvas);
     currentFrameIndex = 0;
@@ -140,6 +139,7 @@ void Model::start()
 {
     emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
 }
+
 //========================================
 // New Frame Created
 //========================================
@@ -159,6 +159,10 @@ void Model::start()
     canvas = animationFrames[currentFrameIndex];
     //update spritesheet with the new canvas
     stitchSpriteSheet();
+
+    undoStack.clear();
+    redoStack.clear();
+
     emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     // signal model to add frame button
     emit frameListUpdated(animationFrames.size(), currentFrameIndex);
@@ -192,6 +196,8 @@ void Model::start()
         qDebug() << "Canvas index: " << index;
         currentFrameIndex = index;
         canvas = animationFrames[index];
+        undoStack.clear();
+        redoStack.clear();
         emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
 
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
@@ -217,6 +223,9 @@ void Model::start()
 
         // Rebuild the sprite sheet for the animation preview
         stitchSpriteSheet();
+
+        undoStack.clear();
+        redoStack.clear();
 
         // Tell the View to update the large central drawing area
         emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));

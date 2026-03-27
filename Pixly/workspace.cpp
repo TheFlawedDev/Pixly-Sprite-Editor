@@ -37,10 +37,11 @@ void Workspace::mousePressEvent(QMouseEvent* event)
 
         QPoint point = event->position().toPoint();
 
-        int x = (point.x() - (width() - display.width()) / 2);
-        int y = (point.y() - (height() - display.height()) / 2);
+        int x = point.x() / 20; // TODO: hard coded
+        int y = point.y() / 20; // TODO: hard coded
 
         emit canvasInput(QPoint(x, y));
+
         leftButtonActive = true;
     }
 }
@@ -51,8 +52,8 @@ void Workspace::mouseMoveEvent(QMouseEvent* event)
     {
         QPoint point = event->position().toPoint();
 
-        int x = (point.x() - (width() - display.width()) / 2);
-        int y = (point.y() - (height() - display.height()) / 2);
+        int x = point.x() / 20; // TODO: hard coded
+        int y = point.y() / 20; // TODO: hard coded
 
         emit canvasInput(QPoint(x, y));
     }
@@ -64,11 +65,6 @@ void Workspace::mouseReleaseEvent(QMouseEvent* event)
     {
         leftButtonActive = false;
     }
-}
-
-void Workspace::wheelEvent(QWheelEvent* event)
-{
-    emit scrollInput(event->angleDelta().y());
 }
 
 void Workspace::paintEvent(QPaintEvent* event)

@@ -19,10 +19,7 @@ QRgb Canvas::getPixel(int x, int y) const
 
 void Canvas::setPixel(int x, int y, const QRgb color)
 {
-    if (x >= 0 && x < canvasData.width() && y >= 0 && y < canvasData.height())
-    {
-        canvasData.setPixel(x, y, color);
-    }
+    canvasData.setPixel(x, y, color);
 }
 
 const QImage& Canvas::getImage() const {
