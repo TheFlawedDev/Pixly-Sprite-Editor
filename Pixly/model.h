@@ -71,6 +71,8 @@ public slots:
 
     void handleRedoPressed();
 
+    void toggleTileMode();
+
 signals:
     void updateCanvasWidget(QImage image);
 
@@ -117,10 +119,12 @@ private:
     QStack<QImage> undoStack;
     QStack<QImage> redoStack;
     bool fill;
-
+    bool tiledMode;
 
     // Helper method to stitch Canvas together for animation
     void stitchSpriteSheet();
+
+    void displayCanvas();
 };
 
 #endif // MODEL_H

@@ -32,6 +32,7 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     connect(ui->Burn_Button, &QPushButton::clicked, model, &Model::burnButtonHandle);
     connect(ui->Dodge_Button, &QPushButton::clicked, model, &Model::dodgeButtonHandle);
     connect(ui->Burn_Dodge_Slider, &QSlider::sliderMoved, model, &Model::dodgeBurnSliderHandle);
+    connect(ui->Tile_Button, &QPushButton::clicked, model, &Model::toggleTileMode);
 
     // Model -> View
     connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);

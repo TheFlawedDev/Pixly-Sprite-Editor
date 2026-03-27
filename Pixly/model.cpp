@@ -85,7 +85,7 @@ void Model::handleInput(QPoint point)
     animationFrames[currentFrameIndex] = canvas;
     stitchSpriteSheet();// after canvas pixels have been update the spritesheet must be update also. DONT REMOVE!
 
-    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    displayCanvas();
 }
 
 void Model::handleScrollInput(int scrollAmount)
@@ -114,7 +114,7 @@ void Model::handleScrollInput(int scrollAmount)
         canvasScale = scale;
     }
 
-    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    displayCanvas();
 }
 
 Model::Model(QObject* parent)
@@ -134,6 +134,7 @@ Model::Model(QObject* parent)
         });
     emit updateCanvasWidget(canvas.getImage());
      Brush curBrush = PAINT;
+    tiledMode = false;
 }
 
 void Model::start()
@@ -144,12 +145,13 @@ void Model::start()
 //========================================
 // New Frame Created
 //========================================
-    void Model::addFrame(){
-        // TODO: what should be the limit of allowable frames the user can make?
-        if(animationFrames.size() > 8){
-            qDebug() << "TOO MANY FRAMES.";
-            return;
-        }
+void Model::addFrame()
+{
+    // TODO: what should be the limit of allowable frames the user can make?
+    if(animationFrames.size() > 8){
+        qDebug() << "TOO MANY FRAMES.";
+        return;
+    }
     // new blank canvas
     Canvas newFrame(canvasWidth, canvasHeight);
     // add new canvas to list of canvases
@@ -169,7 +171,8 @@ void Model::start()
     emit frameListUpdated(animationFrames.size(), currentFrameIndex);
 }
 
-    void Model::stitchSpriteSheet(){
+void Model::stitchSpriteSheet()
+{
     // Get the size of the new spritesheet
     int spriteSheetSize = canvasWidth * (animationFrames.size());
     // Create a new QPixmap with update dimensions
@@ -193,7 +196,8 @@ void Model::start()
 //========================================
 // Frame button clicked updates working canvas
 //========================================
-    void Model::updateCanvas(int index){
+void Model::updateCanvas(int index)
+{
         qDebug() << "Canvas index: " << index;
         currentFrameIndex = index;
         canvas = animationFrames[index];
@@ -202,7 +206,7 @@ void Model::start()
         emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
 
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
-    }
+}
 
     void Model::deleteCurrentFrame()
     {
@@ -335,4 +339,35 @@ void Model::handleRedoPressed() {
     emit updateCanvasWidget(lastCanvas.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
 }
 
+void Model::toggleTileMode()
+{
+    tiledMode = !tiledMode;
 
+    displayCanvas();
+}
+
+void Model::displayCanvas()
+{
+    if (tiledMode)
+    {
+        QImage canvasToDisplay;
+
+        canvasToDisplay = QImage(canvasWidth * 3, canvasHeight * 3, QImage::Format_ARGB32);
+        QPainter painter(&canvasToDisplay);
+
+        for (int y = 0; y < 3; y++)
+        {
+            for (int x = 0; x < 3; x++)
+            {
+                painter.drawImage(QPoint(x * canvasWidth, y * canvasHeight), canvas.getImage());
+            }
+        }
+        painter.end();
+
+        emit updateCanvasWidget(canvasToDisplay.scaled(canvasToDisplay.width() * canvasScale, canvasToDisplay.width() * canvasScale));
+    }
+    else
+    {
+        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    }
+}
