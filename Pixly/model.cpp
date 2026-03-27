@@ -318,6 +318,7 @@ void Model::handleUndoPressed() {
 
     QImage lastCanvas = undoStack.pop();
     canvas.setImage(lastCanvas);
+    animationFrames[currentFrameIndex] = canvas;
     emit updateCanvasWidget(lastCanvas.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
 }
 
@@ -330,6 +331,7 @@ void Model::handleRedoPressed() {
 
     QImage lastCanvas = redoStack.pop();
     canvas.setImage(lastCanvas);
+    animationFrames[currentFrameIndex] = canvas;
     emit updateCanvasWidget(lastCanvas.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
 }
 
