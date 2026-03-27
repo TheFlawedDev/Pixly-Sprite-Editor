@@ -57,7 +57,7 @@ private slots:
     /*
      * @brief Creates a new frame button in Frame container.
      */
-    void on_NewFrame_Added_By_Model(int index);
+    void on_Sync_Frame_Buttons(int totalFrames, int activeIndex);
 
     void on_DeleteFrame_Button_clicked();
 
@@ -93,7 +93,7 @@ signals:
      */
     void frameSelectedByUser(int index);
 
-    void deleteFrameSignal();
+    void deleteFrameSignal(int index);
 
     void sizeSignal();
 
