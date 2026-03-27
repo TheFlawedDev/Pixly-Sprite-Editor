@@ -31,6 +31,7 @@ public slots:
      */
     void colorButtonHandle();
 
+    void handleScrollInput(int scrollAmount);
     /*
      *
      */
@@ -71,6 +72,8 @@ public slots:
 signals:
     void updateCanvasWidget(QImage image);
 
+    void updateCanvasScale(int scale);
+
     /*
      * @brief Signals to View a sprite sheet update, allowing
      * animation to be updated with the current canvas.
@@ -101,11 +104,13 @@ public:
 
     bool loadSspFile(std::string fileName);
 
+    void start();
+
 private:
     QRgb color;
     int canvasWidth;
     int canvasHeight;
-    int canvasScale;
+    double canvasScale;
     QColorDialog colorPicker;
     Canvas canvas;
     QList<Canvas> animationFrames; // List of all the frames(Canvas)

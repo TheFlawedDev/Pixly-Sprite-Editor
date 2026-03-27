@@ -18,10 +18,14 @@ class Workspace : public QWidget
 signals:
     void canvasInput(QPoint point);
 
+    void scrollInput(int scrollAmount);
+    
     void actionStarted();
 
 public slots:
     void updateDisplay(QImage canvas);
+
+    void handleUpdateCanvasScale(int scale);
 
 public:
     explicit Workspace(QWidget* parent = nullptr);
@@ -35,11 +39,12 @@ protected:
 
     void mouseReleaseEvent(QMouseEvent* event) override;
 
+    void wheelEvent(QWheelEvent* event) override;
+
     void paintEvent(QPaintEvent* event) override;
 
-    void resizeEvent(QResizeEvent* event) override;
-
 private:
+    int canvasScale;
     QImage display;
 
     bool leftButtonActive;

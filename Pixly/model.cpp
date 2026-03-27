@@ -16,6 +16,8 @@ int burnDodgeAmount = 3;
 Model::Brush curBrush;
 void Model::handleInput(QPoint point)
 {
+    canvas.setPixel(point.x() / canvasScale, point.y() / canvasScale, color); // TODO: here
+
 
     //TODO Do brush handling heeerrrreeee
     switch (curBrush){
@@ -85,6 +87,36 @@ void Model::handleInput(QPoint point)
     emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
 }
 
+void Model::handleScrollInput(int scrollAmount)
+{
+    double scale;
+
+    if (scrollAmount > 0)
+    {
+        scale = canvasScale * 1.02;
+    }
+    else
+    {
+        scale = canvasScale * 0.98;
+    }
+
+    if (scale < 1)
+    {
+        canvasScale = 1;
+    }
+    else if (scale > 50)
+    {
+        canvasScale = 50;
+    }
+    else
+    {
+        canvasScale = scale;
+    }
+
+    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    emit updateCanvasScale((int)(canvasScale));
+}
+
 Model::Model(QObject* parent)
     : QObject(parent)
 {
@@ -92,7 +124,7 @@ Model::Model(QObject* parent)
     fill = false;
     canvasWidth = 32;
     canvasHeight = 32;
-    canvasScale = 20;
+    canvasScale = 15;
     canvas = Canvas();
     animationFrames.append(canvas);
     currentFrameIndex = 0;
@@ -102,6 +134,12 @@ Model::Model(QObject* parent)
         });
     emit updateCanvasWidget(canvas.getImage());
      Brush curBrush = PAINT;
+}
+
+void Model::start()
+{
+    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    emit updateCanvasScale(canvasScale);
 }
 //========================================
 // New Frame Created

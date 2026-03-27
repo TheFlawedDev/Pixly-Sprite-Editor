@@ -18,6 +18,12 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
 
     // View -> Model
     connect(workspace, &Workspace::canvasInput, model, &Model::handleInput);
+    connect(workspace, &Workspace::scrollInput, model, &Model::handleScrollInput);
+
+    // Model -> View
+    connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
+    connect(model, &Model::updateCanvasScale, workspace, &Workspace::handleUpdateCanvasScale);
+    // connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
     connect(ui->Color_Button, &QPushButton::clicked, model, &Model::colorButtonHandle);
     connect(ui->NewFrame_Button, &QPushButton::clicked, model, &Model::addFrame);
     connect(this, &MainWindow::frameSelectedByUser, model, &Model::updateCanvas);
@@ -31,12 +37,9 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     connect(ui->Burn_Button, &QPushButton::clicked, model, &Model::burnButtonHandle);
     connect(ui->Dodge_Button, &QPushButton::clicked, model, &Model::dodgeButtonHandle);
     connect(ui->Burn_Dodge_Slider, &QSlider::sliderMoved, model, &Model::dodgeBurnSliderHandle);
-
-    // Model -> View
-    connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
-    //connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
     connect(model, &Model::frameListUpdated, this, &MainWindow::on_Sync_Frame_Buttons);;
 
+    model->start();
 }
 
 MainWindow::~MainWindow()
