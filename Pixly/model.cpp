@@ -135,8 +135,8 @@ void Model::colorButtonHandle()
 
 }
 
-void Model::handleAction(QImage oldCanvasData) {
-    undoStack.push(oldCanvasData);
+void Model::handleAction() {
+    undoStack.push(canvas.getImage());
     redoStack.clear();
     std::cout<<"action handled (added to undo stack)"<<std::endl;
 }
@@ -148,14 +148,25 @@ void Model::handleUndoPressed() {
     if(undoStack.isEmpty())
         return;
 
-    QImage lastCanvas = undoStack.pop();
+    redoStack.push(canvas.getImage());
 
-    //todo change canvas and display
-    // emit updateCanvasWidget(lastCanvas);
+    QImage lastCanvas = undoStack.pop();
+    canvas.setImage(lastCanvas);
+    emit updateCanvasWidget(lastCanvas.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
 }
 
 void Model::handleRedoPressed() {
     std::cout<<"redo pressed"<<std::endl;
+
+    //temp, ideally disable redo when stack empty
+    if(redoStack.isEmpty())
+        return;
+
+    undoStack.push(canvas.getImage());
+
+    QImage lastCanvas = redoStack.pop();
+    canvas.setImage(lastCanvas);
+    emit updateCanvasWidget(lastCanvas.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
 }
 
 

@@ -27,7 +27,7 @@ const QImage& Canvas::getImage() const {
 }
 
 //need?
-void Canvas::setImage(QImage newCanvas) {
+void Canvas::setImage(const QImage& newCanvas) {
     canvasData = newCanvas;
 }
 

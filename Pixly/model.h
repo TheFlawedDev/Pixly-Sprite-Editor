@@ -34,7 +34,7 @@ public slots:
      */
     void updateCanvas(int index);
 
-    void handleAction(QImage oldCanvasData);
+    void handleAction();
 
     void handleUndoPressed();
 

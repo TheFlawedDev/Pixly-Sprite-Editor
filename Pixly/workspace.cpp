@@ -7,7 +7,6 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <math.h>
-#include <iostream>
 
 void Workspace::updateDisplay(QImage canvas)
 {
@@ -34,6 +33,8 @@ void Workspace::mousePressEvent(QMouseEvent* event)
 {
     if (event->button() == Qt::LeftButton)
     {
+        emit actionStarted();
+
         QPoint point = event->position().toPoint();
 
         int x = point.x() / 20; // TODO: hard coded
@@ -43,9 +44,6 @@ void Workspace::mousePressEvent(QMouseEvent* event)
 
         leftButtonActive = true;
     }
-    // save start of canvas emit
-    std::cout<<"start drawing"<<std::endl;
-    emit actionPerformed(display);
 }
 
 void Workspace::mouseMoveEvent(QMouseEvent* event)
@@ -67,8 +65,6 @@ void Workspace::mouseReleaseEvent(QMouseEvent* event)
     {
         leftButtonActive = false;
     }
-
-    std::cout<<"stop drawing"<<std::endl;
 }
 
 void Workspace::paintEvent(QPaintEvent* event)
