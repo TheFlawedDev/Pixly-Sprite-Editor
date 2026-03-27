@@ -25,8 +25,6 @@ signals:
 public slots:
     void updateDisplay(QImage canvas);
 
-    void handleUpdateCanvasScale(int scale);
-
 public:
     explicit Workspace(QWidget* parent = nullptr);
 
@@ -44,7 +42,6 @@ protected:
     void paintEvent(QPaintEvent* event) override;
 
 private:
-    int canvasScale;
     QImage display;
 
     bool leftButtonActive;

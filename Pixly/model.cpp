@@ -4,7 +4,6 @@
  */
 
 #include "model.h"
-#include "action.h"
 #include <QFile>
 #include <QPixmap>
 #include <QPainter>
@@ -16,23 +15,24 @@ int burnDodgeAmount = 3;
 Model::Brush curBrush;
 void Model::handleInput(QPoint point)
 {
-    canvas.setPixel(point.x() / canvasScale, point.y() / canvasScale, color); // TODO: here
+    int x = point.x() / canvasScale;
+    int y = point.y() / canvasScale;
 
 
     //TODO Do brush handling heeerrrreeee
     switch (curBrush){
     //paint
     case PAINT:
-        canvas.setPixel(point.x(), point.y(), color);
+        canvas.setPixel(x, y, color);
         break;
     //fill
     case FILL:
-        Fill(canvas.getWidth(), canvas.getHeight(), color).fill(point.x(), point.y(), canvas);
+        Fill(canvas.getWidth(), canvas.getHeight(), color).fill(x, y, canvas);
         break;
     //burn
     case BURN:
     {
-        QRgb colorToBurn = canvas.getPixel(point.x(), point.y());
+        QRgb colorToBurn = canvas.getPixel(x, y);
         int red;
         int green;
         int blue;
@@ -51,7 +51,7 @@ void Model::handleInput(QPoint point)
         else {
             green = 0;
         }
-        canvas.setPixel(point.x(), point.y(), qRgb(red, green, blue));
+        canvas.setPixel(x, y, qRgb(red, green, blue));
         break;
     }
     //dodge
@@ -80,7 +80,8 @@ void Model::handleInput(QPoint point)
         break;
     }
 
-
+    case EYEDROPPER:
+        break;
     }
     animationFrames[currentFrameIndex] = canvas;
     stitchSpriteSheet();// after canvas pixels have been update the spritesheet must be update also. DONT REMOVE!
@@ -104,9 +105,9 @@ void Model::handleScrollInput(int scrollAmount)
     {
         canvasScale = 1;
     }
-    else if (scale > 50)
+    else if (scale > 64)
     {
-        canvasScale = 50;
+        canvasScale = 64;
     }
     else
     {
@@ -114,7 +115,6 @@ void Model::handleScrollInput(int scrollAmount)
     }
 
     emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
-    emit updateCanvasScale((int)(canvasScale));
 }
 
 Model::Model(QObject* parent)
@@ -139,7 +139,6 @@ Model::Model(QObject* parent)
 void Model::start()
 {
     emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
-    emit updateCanvasScale(canvasScale);
 }
 //========================================
 // New Frame Created

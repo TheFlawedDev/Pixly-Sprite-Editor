@@ -7,18 +7,10 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <math.h>
-#include <iostream>
 
 void Workspace::updateDisplay(QImage canvas)
 {
     display = canvas; // TODO: tied to widget size
-
-    update();
-}
-
-void Workspace::handleUpdateCanvasScale(int scale)
-{
-    canvasScale = scale;
 
     update();
 }
@@ -85,8 +77,6 @@ void Workspace::paintEvent(QPaintEvent* event)
 
     painter.setBrush(QBrush(Qt::darkGray, Qt::SolidPattern));
     painter.drawRect(QRect((width() - display.width()) / 2, (height() - display.height()) / 2, display.width(), display.height()));
-
-    int tileSize = 8 * canvasScale;
 
     // for (int y = 0; y < display.height(); y += tileSize)
     // {

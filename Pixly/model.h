@@ -72,8 +72,6 @@ public slots:
 signals:
     void updateCanvasWidget(QImage image);
 
-    void updateCanvasScale(int scale);
-
     /*
      * @brief Signals to View a sprite sheet update, allowing
      * animation to be updated with the current canvas.
