@@ -32,6 +32,7 @@ private:
     Ui::MainWindow* ui;
     Workspace* workspace;
     Animation* animation;
+    QPixmap* animationSheet;
 
 private slots:
     void on_Load_Button_clicked();
