@@ -58,6 +58,10 @@ public:
 
     void setImage(const QImage& newCanvas);
 
+    int getHeight();
+    
+    int getWidth();
+
 private:
     QImage canvasData;
 };

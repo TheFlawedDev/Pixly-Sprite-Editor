@@ -9,11 +9,79 @@
 #include <QPixmap>
 #include <QPainter>
 #include <QColorDialog>
-#include <iostream>
+#include <QTimer>
+#include "fill.h"
 
+int burnDodgeAmount = 3;
+Model::Brush curBrush;
 void Model::handleInput(QPoint point)
 {
-    canvas.setPixel(point.x(), point.y(), color);
+
+    //TODO Do brush handling heeerrrreeee
+    switch (curBrush){
+    //paint
+    case PAINT:
+        canvas.setPixel(point.x(), point.y(), color);
+        break;
+    //fill
+    case FILL:
+        Fill(canvas.getWidth(), canvas.getHeight(), color).fill(point.x(), point.y(), canvas);
+        break;
+    //burn
+    case BURN:
+    {
+        QRgb colorToBurn = canvas.getPixel(point.x(), point.y());
+        int red;
+        int green;
+        int blue;
+        if(qRed(colorToBurn)-burnDodgeAmount > 0)
+            red = qRed(colorToBurn) - burnDodgeAmount;
+        else {
+            red = 0;
+        }
+        if(qBlue(colorToBurn)-burnDodgeAmount > 0)
+            blue = qBlue(colorToBurn) - burnDodgeAmount;
+        else {
+            blue = 0;
+        }
+        if(qGreen(colorToBurn)-burnDodgeAmount > 0)
+            green = qGreen(colorToBurn) - burnDodgeAmount;
+        else {
+            green = 0;
+        }
+        canvas.setPixel(point.x(), point.y(), qRgb(red, green, blue));
+        break;
+    }
+    //dodge
+    case DODGE:
+    {
+        QRgb colorToDodge = canvas.getPixel(point.x(), point.y());
+        int red;
+        int green;
+        int blue;
+        if(qRed(colorToDodge)+burnDodgeAmount <= 255)
+            red = qRed(colorToDodge) + burnDodgeAmount;
+        else {
+            red = 255;
+        }
+        if(qBlue(colorToDodge)+burnDodgeAmount <= 255)
+            blue = qBlue(colorToDodge) + burnDodgeAmount;
+        else {
+            blue = 255;
+        }
+        if(qGreen(colorToDodge)+burnDodgeAmount <= 255)
+            green = qGreen(colorToDodge) + burnDodgeAmount;
+        else {
+            green = 255;
+        }
+        canvas.setPixel(point.x(), point.y(), qRgb(red, green, blue));
+        break;
+    }
+
+
+    }
+    animationFrames[currentFrameIndex] = canvas;
+    stitchSpriteSheet();// after canvas pixels have been update the spritesheet must be update also. DONT REMOVE!
     emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
 }
 
@@ -21,19 +89,20 @@ Model::Model(QObject* parent)
     : QObject(parent)
 {
     color = qRgba(0, 0, 0, 255);
+    fill = false;
     canvasWidth = 32;
     canvasHeight = 32;
     canvasScale = 20;
     canvas = Canvas();
+    animationFrames.append(canvas);
+    currentFrameIndex = 0;
+    QTimer::singleShot(10, this, [this]() {
+            emit frameListUpdated(animationFrames.size(), currentFrameIndex);
+            qDebug() << "Custom signal emitted after delay!";
+        });
     emit updateCanvasWidget(canvas.getImage());
-    //TODO: when model is initialize with the user defined canvas W x H,
-    // we need to append this first canvas (frame ZERO) to 'animationFrames' to prevent
-    // the spritesheet from missing the first Canvas.
-    // uncomment below after setting models initial state.
-     animationFrames.append(canvas);
-     currentFrameIndex = 0;
+     Brush curBrush = PAINT;
 }
-
 //========================================
 // New Frame Created
 //========================================
@@ -53,8 +122,9 @@ Model::Model(QObject* parent)
     canvas = animationFrames[currentFrameIndex];
     //update spritesheet with the new canvas
     stitchSpriteSheet();
+    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     // signal model to add frame button
-    emit frameAdded(currentFrameIndex);
+    emit frameListUpdated(animationFrames.size(), currentFrameIndex);
 }
 
     void Model::stitchSpriteSheet(){
@@ -83,11 +153,37 @@ Model::Model(QObject* parent)
 //========================================
     void Model::updateCanvas(int index){
         qDebug() << "Canvas index: " << index;
+        currentFrameIndex = index;
         canvas = animationFrames[index];
-        //TODO: We want to pass the QImage(from canvas) to CanvasWidget so the UI uses the image the frame relates too.
-        //IF the View holds the instance of CanvasWidget then this slot needs to emit a signal that passes canvas.getImage to the view.
-        // So that Canvas can change its drawing to the models current image.
-        //IF Model holds the instance we pass the QImage directly but need to figure out how to update the Views version. BIG BRAIN.
+        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+
+        emit frameListUpdated(animationFrames.size(), currentFrameIndex);
+    }
+
+    void Model::deleteCurrentFrame()
+    {
+        // Prevent deleting the very last frame
+        if (animationFrames.size() <= 1) {
+            return;
+        }
+
+        // Remove the active frame
+        animationFrames.removeAt(currentFrameIndex);
+
+        // Adjust the index (if we deleted the last frame in the list, step back by 1)
+        if (currentFrameIndex >= animationFrames.size()) {
+            currentFrameIndex = animationFrames.size() - 1;
+        }
+
+        // Update the active working canvas pointer
+        canvas = animationFrames[currentFrameIndex];
+
+        // Rebuild the sprite sheet for the animation preview
+        stitchSpriteSheet();
+
+        // Tell the View to update the large central drawing area
+        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+        emit frameListUpdated(animationFrames.size(), currentFrameIndex);
     }
 
 
@@ -130,9 +226,35 @@ bool Model::loadSspFile(std::string fileName)
 
 void Model::colorButtonHandle()
 {
-    QColor color = QColorDialog::getColor();
-    emit colorSelectedSignal(color);
+    color = colorPicker.getColor().rgba();
+}
 
+void Model::eyedropperButtonHandle()
+{
+    QColor color = QColorDialog::getColor();
+}
+
+void Model::burnButtonHandle()
+{
+    curBrush =  BURN;
+}
+
+void Model::dodgeButtonHandle()
+{
+    curBrush = DODGE;
+}
+
+void Model::dodgeBurnSliderHandle(int size)
+{
+    burnDodgeAmount = size;
+}
+
+void Model::onBrushToggle(){
+    curBrush = PAINT;
+}
+
+void Model::onFillToggle(){
+    curBrush = FILL;
 }
 
 void Model::handleAction() {

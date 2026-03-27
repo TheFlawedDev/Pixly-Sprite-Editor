@@ -30,6 +30,14 @@ void Canvas::setImage(const QImage& newCanvas) {
     canvasData = newCanvas;
 }
 
+int Canvas::getHeight(){
+    return canvasData.height();
+}
+
+int Canvas::getWidth(){
+    return canvasData.width();
+}
+
 QJsonObject Canvas::toJson() const
 {
     int width = canvasData.width();

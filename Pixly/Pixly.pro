@@ -11,6 +11,7 @@ CONFIG += c++17
 SOURCES += \
     action.cpp \
     canvas.cpp \
+    fill.cpp \
     main.cpp \
     mainwindow.cpp \
     model.cpp \
@@ -20,6 +21,7 @@ SOURCES += \
 HEADERS += \
     action.h \
     canvas.h \
+    fill.h \
     mainwindow.h \
     model.h \
     tool.h \
@@ -32,3 +34,6 @@ FORMS += \
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
+
+RESOURCES += \
+    Resources.qrc

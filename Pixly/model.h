@@ -13,6 +13,7 @@
 #include <QObject>
 #include <QPixmap>
 #include <QStack>
+#include <QColorDialog>
 
 class Model : public QObject
 {
@@ -26,13 +27,40 @@ public slots:
     void addFrame();
 
     /*
-     *
+     * @brief Handles the changing of colors via the color button.
      */
     void colorButtonHandle();
+
+    /*
+     *
+     */
+    void eyedropperButtonHandle();
+
     /*
      * @brief Updates canvas interacted by model.
      */
     void updateCanvas(int index);
+    /*
+     * @brief Updates tool to the burn tool.
+     */
+    void burnButtonHandle();
+
+    /*
+     * @brief Updates tool to the dodge tool.
+     */
+    void dodgeButtonHandle();
+
+    /*
+     * @brief Updates slider slide.
+     */
+    void dodgeBurnSliderHandle(int size);
+
+    void onFillToggle();
+    void onBrushToggle();
+    /*
+     * @brief Removes the canvas in the list.
+     */
+    void deleteCurrentFrame();
 
     void handleAction();
 
@@ -56,14 +84,17 @@ signals:
      *
      * @param index The index of the frame in model.
      */
-    void frameAdded(int index);
+    void frameListUpdated(int totalFrames, int activeIndex);
 
     /*
      *
      */
-    void colorSelectedSignal(const QColor& color);
+    void colorSelectedSignal(QColor& color);
 
 public:
+
+    enum Brush {PAINT, FILL, BURN, DODGE, EYEDROPPER};
+
     explicit Model(QObject* parent = nullptr);
 
     bool saveSspFile(std::string fileName) const;
@@ -75,11 +106,14 @@ private:
     int canvasWidth;
     int canvasHeight;
     int canvasScale;
+    QColorDialog colorPicker;
     Canvas canvas;
     QList<Canvas> animationFrames; // List of all the frames(Canvas)
     int currentFrameIndex;
     QStack<QImage> undoStack;
     QStack<QImage> redoStack;
+    bool fill;
+
 
     // Helper method to stitch Canvas together for animation
     void stitchSpriteSheet();
