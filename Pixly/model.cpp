@@ -122,6 +122,10 @@ Model::Model(QObject* parent)
     canvas = animationFrames[currentFrameIndex];
     //update spritesheet with the new canvas
     stitchSpriteSheet();
+
+    undoStack.clear();
+    redoStack.clear();
+
     emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     // signal model to add frame button
     emit frameListUpdated(animationFrames.size(), currentFrameIndex);
@@ -155,6 +159,8 @@ Model::Model(QObject* parent)
         qDebug() << "Canvas index: " << index;
         currentFrameIndex = index;
         canvas = animationFrames[index];
+        undoStack.clear();
+        redoStack.clear();
         emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
 
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
@@ -180,6 +186,9 @@ Model::Model(QObject* parent)
 
         // Rebuild the sprite sheet for the animation preview
         stitchSpriteSheet();
+
+        undoStack.clear();
+        redoStack.clear();
 
         // Tell the View to update the large central drawing area
         emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
