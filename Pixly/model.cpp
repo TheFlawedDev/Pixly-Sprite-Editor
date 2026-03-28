@@ -122,23 +122,15 @@ Model::Model(QObject* parent)
 {
     color = qRgba(0, 0, 0, 255);
     fill = false;
-    canvasWidth = 32;
-    canvasHeight = 32;
-    canvasScale = 15;
-    canvas = Canvas();
-    animationFrames.append(canvas);
-    currentFrameIndex = 0;
-    QTimer::singleShot(10, this, [this]() {
-            emit frameListUpdated(animationFrames.size(), currentFrameIndex);
-            qDebug() << "Custom signal emitted after delay!";
-        });
-    emit updateCanvasWidget(canvas.getImage());
-     Brush curBrush = PAINT;
+    widthValid = false;
+    heightValid = false;
+    canvasScale = 15;  
 }
 
-void Model::start()
+void Model::startSetup()
 {
-    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    emit setupIncomplete();
+
 }
 
 //========================================
@@ -333,6 +325,48 @@ void Model::handleRedoPressed() {
     canvas.setImage(lastCanvas);
     animationFrames[currentFrameIndex] = canvas;
     emit updateCanvasWidget(lastCanvas.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+}
+
+void Model::handleWidthInput(int width){
+
+    qDebug() << "Width: " << width;
+
+    if (width >= 8 || width >= 64){
+        canvasWidth = width;
+        widthValid = true;
+    }
+}
+
+void Model::handleHeightInput(int height){
+
+    qDebug() << "Height: " << height;
+
+    if (height >= 8 || height >= 64){
+        canvasHeight = height;
+        heightValid = true;
+    }
+}
+
+void Model::handleSetup(){
+    if (widthValid && heightValid){
+
+        qDebug() << "Start!";
+
+        animationFrames.clear();
+        currentFrameIndex = 0;
+
+        canvas = Canvas(canvasWidth, canvasHeight);
+        animationFrames.append(canvas);
+
+        QTimer::singleShot(10, this, [this]() {
+               emit frameListUpdated(animationFrames.size(), currentFrameIndex);
+               qDebug() << "Custom signal emitted after delay!";
+        });
+
+        emit stitchSpriteSheet();
+        emit setupComplete();
+        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    }
 }
 
 

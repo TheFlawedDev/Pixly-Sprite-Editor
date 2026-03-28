@@ -71,6 +71,12 @@ public slots:
 
     void handleRedoPressed();
 
+    void handleWidthInput(int width);
+
+    void handleHeightInput(int height);
+
+    void handleSetup();
+
 signals:
     void updateCanvasWidget(QImage image);
 
@@ -94,12 +100,16 @@ signals:
      */
     void colorSelectedSignal(QColor& color);
 
+    void setupIncomplete();
+
+    void setupComplete();
+
 public:
     enum Brush {PAINT, FILL, BURN, DODGE, EYEDROPPER};
 
     explicit Model(QObject* parent = nullptr);
 
-    void start();
+    void startSetup();
 
     bool saveSspFile(std::string fileName) const;
 
@@ -117,7 +127,8 @@ private:
     QStack<QImage> undoStack;
     QStack<QImage> redoStack;
     bool fill;
-
+    bool widthValid;
+    bool heightValid;
 
     // Helper method to stitch Canvas together for animation
     void stitchSpriteSheet();
