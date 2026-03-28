@@ -10,9 +10,6 @@
     <height>780</height>
    </rect>
   </property>
-  <property name="focusPolicy">
-   <enum>Qt::FocusPolicy::ClickFocus</enum>
-   </property>
   <property name="minimumSize">
    <size>
     <width>1000</width>
@@ -24,6 +21,9 @@
     <width>1000</width>
     <height>780</height>
    </size>
+  </property>
+  <property name="focusPolicy">
+   <enum>Qt::FocusPolicy::ClickFocus</enum>
   </property>
   <property name="windowTitle">
    <string>MainWindow</string>
@@ -447,7 +447,7 @@ QPushButton#DeleteFrame_Button:pressed{
       <x>10</x>
       <y>10</y>
       <width>191</width>
-      <height>421</height>
+      <height>431</height>
      </rect>
     </property>
     <property name="styleSheet">
@@ -652,7 +652,7 @@ border:none;
     <property name="geometry">
      <rect>
       <x>10</x>
-      <y>410</y>
+      <y>450</y>
       <width>191</width>
       <height>60</height>
      </rect>
@@ -688,7 +688,7 @@ border:none;
      <x>0</x>
      <y>0</y>
      <width>1000</width>
-     <height>30</height>
+     <height>26</height>
     </rect>
    </property>
   </widget>
