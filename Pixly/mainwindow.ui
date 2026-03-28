@@ -10,6 +10,9 @@
     <height>840</height>
    </rect>
   </property>
+  <property name="focusPolicy">
+   <enum>Qt::FocusPolicy::ClickFocus</enum>
+  </property>
   <property name="windowTitle">
    <string>MainWindow</string>
   </property>
@@ -28,6 +31,9 @@ QFrame{
 	border-color: black;
 }
 </string>
+  </property>
+  <property name="inputMethodHints">
+   <set>Qt::InputMethodHint::ImhNone</set>
   </property>
   <widget class="QWidget" name="centralwidget">
    <widget class="QFrame" name="frame">
@@ -311,13 +317,13 @@ QFrame#Frame_Container QPushButton:pressed{
      </item>
     </layout>
    </widget>
-   <widget class="QFrame" name="frame_4">
+   <widget class="QFrame" name="Frame_Color_Preview">
     <property name="geometry">
      <rect>
       <x>10</x>
       <y>10</y>
       <width>191</width>
-      <height>391</height>
+      <height>421</height>
      </rect>
     </property>
     <property name="styleSheet">
@@ -424,9 +430,9 @@ border:25px black;
     <widget class="QPushButton" name="Animation_Play_Button">
      <property name="geometry">
       <rect>
-       <x>50</x>
+       <x>20</x>
        <y>340</y>
-       <width>93</width>
+       <width>41</width>
        <height>29</height>
       </rect>
      </property>
@@ -451,11 +457,58 @@ background-color:transparent;
       <bool>false</bool>
      </property>
     </widget>
+    <widget class="QCheckBox" name="Looping_Checkbox">
+     <property name="geometry">
+      <rect>
+       <x>80</x>
+       <y>340</y>
+       <width>91</width>
+       <height>24</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Looping</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="FPS_Label">
+     <property name="geometry">
+      <rect>
+       <x>120</x>
+       <y>390</y>
+       <width>63</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QLabel#FPS_Label{
+border:none;
+}</string>
+     </property>
+     <property name="text">
+      <string>FPS</string>
+     </property>
+    </widget>
+    <widget class="QDoubleSpinBox" name="FPS_SpinBox">
+     <property name="geometry">
+      <rect>
+       <x>21</x>
+       <y>390</y>
+       <width>91</width>
+       <height>26</height>
+      </rect>
+     </property>
+     <property name="minimum">
+      <double>1.000000000000000</double>
+     </property>
+     <property name="maximum">
+      <double>999.000000000000000</double>
+     </property>
+    </widget>
    </widget>
    <zorder>frame</zorder>
    <zorder>Frame_Container</zorder>
    <zorder>Frame_Toolbar</zorder>
-   <zorder>frame_4</zorder>
+   <zorder>Frame_Color_Preview</zorder>
    <zorder>workspace</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">

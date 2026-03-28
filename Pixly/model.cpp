@@ -115,6 +115,7 @@ void Model::handleScrollInput(int scrollAmount)
     }
 
     emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
 }
 
 Model::Model(QObject* parent)
@@ -133,6 +134,7 @@ Model::Model(QObject* parent)
             qDebug() << "Custom signal emitted after delay!";
         });
     emit updateCanvasWidget(canvas.getImage());
+    emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
     curBrush = PAINT;
     burnDodgeAmount = 3;
 }
@@ -140,6 +142,7 @@ Model::Model(QObject* parent)
 void Model::start()
 {
     emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
 }
 
 //========================================
@@ -166,6 +169,7 @@ void Model::start()
     redoStack.clear();
 
     emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
     // signal model to add frame button
     emit frameListUpdated(animationFrames.size(), currentFrameIndex);
 }
@@ -201,6 +205,7 @@ void Model::start()
         undoStack.clear();
         redoStack.clear();
         emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+        emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
 
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
     }
@@ -231,6 +236,7 @@ void Model::start()
 
         // Tell the View to update the large central drawing area
         emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+        emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
     }
 
@@ -321,6 +327,7 @@ void Model::handleUndoPressed() {
     canvas.setImage(lastCanvas);
     animationFrames[currentFrameIndex] = canvas;
     emit updateCanvasWidget(lastCanvas.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
 }
 
 void Model::handleRedoPressed() {
@@ -334,6 +341,7 @@ void Model::handleRedoPressed() {
     canvas.setImage(lastCanvas);
     animationFrames[currentFrameIndex] = canvas;
     emit updateCanvasWidget(lastCanvas.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
 }
 
 

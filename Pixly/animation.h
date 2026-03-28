@@ -30,7 +30,6 @@ public:
      * @param duration The duration in milliseconds of each frame.
      * @param parent The QT parent.
      */
-    explicit Animation(QString filepath, QLabel *targetLabel, int frames, float duration, float scaleFactor, QWidget *parent);
 
     explicit Animation(QPixmap* spritesheet, QLabel *targetLabel, int frames, float duration, float scaleFactor, QWidget *parent);
 
@@ -40,9 +39,11 @@ public:
      * @param currentFrame The current frame of the animation.
      * @param speedModifier The modifier to reduce the duration by.
      */
-    void animate(int currentFrame, float speedModifier);
+    void animate(int currentFrame, float speedModifier, bool looping);
 
     void setFrameDuration(float duration, int frameIndex);
+
+    void setFramesDuration(float duration);
 
     void insertFrame(int insertAt, QPixmap* newSpriteSheet);
 
@@ -57,8 +58,6 @@ public:
     void setBaseImage(QPixmap* base);
 
 private:
-
-    void loadSpriteSheetFromFiles();
 
     void loadSpriteSheetFromPixmaps(QPixmap* spritesheet);
 
@@ -83,6 +82,8 @@ private:
 
     QPixmap* baseImage;
 
+    QPixmap* rawBaseImage;
+
     // The label to display the animation on.
     QLabel* targetLabel;
 
@@ -95,8 +96,7 @@ private:
     
     float scaleFactor;
 
-    bool IsFromFile;
-public slots:
+private slots:
 signals:
 };
 
