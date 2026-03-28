@@ -11,5 +11,20 @@
         <file>redopressd.png</file>
         <file>Undo.png</file>
         <file>undoPrssed.png</file>
+        <file>AddFrame.png</file>
+        <file>AddFramePressed.png</file>
+        <file>blankbutton.png</file>
+        <file>BrushPressed.png</file>
+        <file>eRASE.png</file>
+        <file>erasepressed.png</file>
+        <file>load.png</file>
+        <file>loadpress.png</file>
+        <file>brush.png</file>
+        <file>removeframe.png</file>
+        <file>removeframepressed.png</file>
+        <file>save.png</file>
+        <file>savepress.png</file>
+        <file>tiling.png</file>
+        <file>tilingpressed.png</file>
     </qresource>
 </RCC>
