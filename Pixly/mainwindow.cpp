@@ -6,7 +6,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "animation.h"
-#include <string>
+#include <QString>
 #include <QFontDatabase>
 #include <QGraphicsDropShadowEffect>
 #include <QRandomGenerator>
@@ -22,6 +22,7 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     QString fontFamily = QFontDatabase::applicationFontFamilies(fontId).first();
     QFont pixelFont(fontFamily,32);
     ui->companyName->setFont(pixelFont);
+    // ui->Frame_Container->setFont(pixelFont);
 
     foreach(QWidget *child, findChildren<QWidget*>()){
         applyDropShadow(child);

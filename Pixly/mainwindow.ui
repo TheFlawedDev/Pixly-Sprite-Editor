@@ -26,7 +26,7 @@
    <enum>Qt::FocusPolicy::ClickFocus</enum>
   </property>
   <property name="windowTitle">
-   <string>MainWindow</string>
+   <string>Pixly</string>
   </property>
   <property name="styleSheet">
    <string notr="true">QMainWindow{
@@ -451,7 +451,7 @@ QPushButton#DeleteFrame_Button:pressed{
      </rect>
     </property>
     <property name="styleSheet">
-     <string notr="true">QFrame#preview_frame QPushButton {
+     <string notr="true">QFrame#Frame_Color_Preview QPushButton#Color_Button {
 	background-color: transparent;
     border: none;
 
@@ -460,6 +460,21 @@ QPushButton#DeleteFrame_Button:pressed{
     
     max-width: 100px; 
     max-height: 50px;
+}
+QFrame#Frame_Color_Preview QPushButton#Animation_Play_Button{
+	background-color: grey;
+ 	min-width: 50px;
+    min-height: 20px;
+    max-width: 50px; 
+    max-height: 20px;
+    border: none;
+}
+QFrame#Frame_Color_Preview QLabel#FPS_Label{
+	color: black;
+	background-color: transparent;
+    max-width: 50px; 
+    max-height: 20px;
+    border: none;
 }</string>
     </property>
     <property name="frameShape">
@@ -556,8 +571,8 @@ border:25px black;
       <rect>
        <x>20</x>
        <y>340</y>
-       <width>41</width>
-       <height>29</height>
+       <width>50</width>
+       <height>20</height>
       </rect>
      </property>
      <property name="styleSheet">
@@ -599,7 +614,7 @@ background-color:transparent;
       <rect>
        <x>120</x>
        <y>390</y>
-       <width>63</width>
+       <width>50</width>
        <height>20</height>
       </rect>
      </property>
@@ -610,6 +625,9 @@ border:none;
      </property>
      <property name="text">
       <string>FPS</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignmentFlag::AlignCenter</set>
      </property>
     </widget>
     <widget class="QDoubleSpinBox" name="FPS_SpinBox">
@@ -627,25 +645,6 @@ border:none;
      <property name="maximum">
       <double>999.000000000000000</double>
      </property>
-     <widget class="QLabel" name="Animation_Label">
-      <property name="geometry">
-       <rect>
-        <x>2</x>
-        <y>-1</y>
-        <width>151</width>
-        <height>151</height>
-       </rect>
-      </property>
-      <property name="layoutDirection">
-       <enum>Qt::LayoutDirection::LeftToRight</enum>
-      </property>
-      <property name="text">
-       <string/>
-      </property>
-      <property name="indent">
-       <number>-1</number>
-      </property>
-     </widget>
     </widget>
    </widget>
    <widget class="QLabel" name="companyName">
@@ -688,7 +687,7 @@ border:none;
      <x>0</x>
      <y>0</y>
      <width>1000</width>
-     <height>26</height>
+     <height>33</height>
     </rect>
    </property>
   </widget>
