@@ -59,7 +59,11 @@ public slots:
     void dodgeBurnSliderHandle(int size);
 
     void onFillToggle();
+
     void onBrushToggle();
+
+    void onEraseToggle();
+
     /*
      * @brief Removes the canvas in the list.
      */
@@ -105,7 +109,7 @@ signals:
     void setupComplete();
 
 public:
-    enum Brush {PAINT, FILL, BURN, DODGE, EYEDROPPER};
+    enum Brush {PAINT, ERASE, FILL, BURN, DODGE, EYEDROPPER};
 
     explicit Model(QObject* parent = nullptr);
 

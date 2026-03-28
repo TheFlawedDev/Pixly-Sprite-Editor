@@ -24,9 +24,14 @@ void Model::handleInput(QPoint point)
     case PAINT:
         canvas.setPixel(x, y, color);
         break;
+    //erase
+    case ERASE:
+        canvas.setPixel(x, y, qRgba(0,0,0,0));
+        qDebug() << "Erase";
+        break;
     //fill
     case FILL:
-        Fill(canvas.getWidth(), canvas.getHeight(), color).fill(x, y, canvas);
+        Fill(canvasWidth, canvasHeight, color).fill(x, y, canvas);
         break;
     //burn
     case BURN:
@@ -82,7 +87,7 @@ void Model::handleInput(QPoint point)
     case EYEDROPPER:
         QRgb selectedColor = canvas.getPixel(x, y);
         color = selectedColor;
-        break;
+        curBrush = PAINT;
     }
     animationFrames[currentFrameIndex] = canvas;
     stitchSpriteSheet();// after canvas pixels have been update the spritesheet must be update also. DONT REMOVE!
@@ -293,6 +298,11 @@ void Model::dodgeBurnSliderHandle(int size)
 void Model::onBrushToggle(){
     curBrush = PAINT;
 }
+
+void Model::onEraseToggle(){
+    curBrush = ERASE;
+}
+
 
 void Model::onFillToggle(){
     curBrush = FILL;
