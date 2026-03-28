@@ -86,6 +86,8 @@ void Model::handleInput(QPoint point)
     }
 
     case EYEDROPPER:
+        QRgb selectedColor = canvas.getPixel(x, y);
+        color = selectedColor;
         break;
     }
     animationFrames[currentFrameIndex] = canvas;
@@ -148,24 +150,15 @@ Model::Model(QObject* parent)
 {
     color = qRgba(0, 0, 0, 255);
     fill = false;
-    canvasWidth = 32;
-    canvasHeight = 32;
-    canvasScale = 15;
-    canvas = Canvas();
-    animationFrames.append(canvas);
-    currentFrameIndex = 0;
-    QTimer::singleShot(10, this, [this]() {
-            emit frameListUpdated(animationFrames.size(), currentFrameIndex);
-            qDebug() << "Custom signal emitted after delay!";
-        });
-    emit updateCanvasWidget(canvas.getImage());
-     Brush curBrush = PAINT;
-    tiledMode = false;
+    widthValid = false;
+    heightValid = false;
+    canvasScale = 15;  
 }
 
-void Model::start()
+void Model::startSetup()
 {
-    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    emit setupIncomplete();
+
 }
 
 //========================================
@@ -309,7 +302,7 @@ void Model::colorButtonHandle()
 
 void Model::eyedropperButtonHandle()
 {
-    QColor color = QColorDialog::getColor();
+    curBrush = EYEDROPPER;
 }
 
 void Model::burnButtonHandle()
@@ -374,23 +367,48 @@ void Model::toggleTileMode()
     displayCanvas(canvas.getImage());
 }
 
-void Model::displayCanvas(const QImage& canvasData)
-{
-    if (tiledMode)
-    {
-        QImage canvasToDisplay(canvasWidth * 3, canvasHeight * 3, QImage::Format_ARGB32);
-        canvasToDisplay.fill(Qt::transparent);
+void Model::handleWidthInput(int width){
 
-        QPainter painter(&canvasToDisplay);
+    qDebug() << "Width: " << width;
 
-        for (int y = 0; y < 3; y++)
-        {
-            for (int x = 0; x < 3; x++)
-            {
-                painter.drawImage(QPoint(x * canvasWidth, y * canvasHeight), canvasData);
-            }
-        }
-        painter.end();
+    if (width >= 8 || width >= 64){
+        canvasWidth = width;
+        widthValid = true;
+    }
+}
+
+void Model::handleHeightInput(int height){
+
+    qDebug() << "Height: " << height;
+
+    if (height >= 8 || height >= 64){
+        canvasHeight = height;
+        heightValid = true;
+    }
+}
+
+void Model::handleSetup(){
+    if (widthValid && heightValid){
+
+        qDebug() << "Start!";
+
+        animationFrames.clear();
+        currentFrameIndex = 0;
+
+        canvas = Canvas(canvasWidth, canvasHeight);
+        animationFrames.append(canvas);
+
+        QTimer::singleShot(10, this, [this]() {
+               emit frameListUpdated(animationFrames.size(), currentFrameIndex);
+               qDebug() << "Custom signal emitted after delay!";
+        });
+
+        emit stitchSpriteSheet();
+        emit setupComplete();
+        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    }
+}
+
 
         emit updateCanvasWidget(canvasToDisplay.scaled(canvasWidth * 3 * canvasScale, canvasHeight * 3 * canvasScale));
     }

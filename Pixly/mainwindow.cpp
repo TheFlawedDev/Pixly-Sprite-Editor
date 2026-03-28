@@ -35,12 +35,21 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     connect(ui->Burn_Dodge_Slider, &QSlider::sliderMoved, model, &Model::dodgeBurnSliderHandle);
     connect(ui->Tile_Button, &QPushButton::clicked, model, &Model::toggleTileMode);
 
+    // Setup
+    connect(ui->Width_Input, &QSpinBox::valueChanged, model, &Model::handleWidthInput);
+    connect(ui->Height_Input, &QSpinBox::valueChanged, model, &Model::handleHeightInput);
+    connect(ui->Done_Buton, &QPushButton::clicked, model, &Model::handleSetup);
+
     // Model -> View
     connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
-    //connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
     connect(model, &Model::frameListUpdated, this, &MainWindow::on_Sync_Frame_Buttons);
 
-    model->start();
+    connect(model, &Model::setupIncomplete, this, &MainWindow::handleSetupIncomplete);
+    connect(model, &Model::setupComplete, this, &MainWindow::handleSetupComplete);
+
+
+    model->startSetup();
+
 }
 
 MainWindow::~MainWindow()
@@ -48,59 +57,93 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-void MainWindow::on_Load_Button_clicked()
-{
+void MainWindow::handleSetupComplete(){
+    // Disable setup window after setup complete
+    ui->setupwindow->setEnabled(false);
+    ui->setupwindow->setVisible(false);
+
+    // Enable workspace after setup complete
+    ui->workspace->setEnabled(true);
+    ui->workspace->setVisible(true);
+
+    // Enable all buttons before setup
+    ui->Color_Button->setEnabled(true);
+    ui->Save_Button->setEnabled(true);
+    ui->Load_Button->setEnabled(true);
+    ui->Undo_Button->setEnabled(true);
+    ui->Redo_Button->setEnabled(true);
+    ui->Brush_Button->setEnabled(true);
+    ui->Erase_Button->setEnabled(true);
+    ui->Eyedropper_Button->setEnabled(true);
+    ui->Fill_Button->setEnabled(true);
+    ui->Burn_Button->setEnabled(true);
+    ui->Dodge_Button->setEnabled(true);
+    ui->Burn_Dodge_Slider->setEnabled(true);
+    ui->NewFrame_Button->setEnabled(true);
+    ui->DeleteFrame_Button->setEnabled(true);
+}
+
+void MainWindow::handleSetupIncomplete(){
+    // Disable workspace before setup complete
+    ui->workspace->setEnabled(false);
+    ui->workspace->setVisible(false);
+
+    // Disable all buttons before setup
+    ui->Color_Button->setEnabled(false);
+    ui->Save_Button->setEnabled(false);
+    ui->Load_Button->setEnabled(false);
+    ui->Undo_Button->setEnabled(false);
+    ui->Redo_Button->setEnabled(false);
+    ui->Brush_Button->setEnabled(false);
+    ui->Erase_Button->setEnabled(false);
+    ui->Eyedropper_Button->setEnabled(false);
+    ui->Fill_Button->setEnabled(false);
+    ui->Burn_Button->setEnabled(false);
+    ui->Dodge_Button->setEnabled(false);
+    ui->Burn_Dodge_Slider->setEnabled(false);
+    ui->NewFrame_Button->setEnabled(false);
+    ui->DeleteFrame_Button->setEnabled(false);
+}
+
+void MainWindow::on_Load_Button_clicked(){
 
 }
 
-
-void MainWindow::on_Save_Button_clicked()
-{
+void MainWindow::on_Save_Button_clicked(){
 
 }
 
-
-void MainWindow::on_Undo_Button_clicked()
-{
+void MainWindow::on_Undo_Button_clicked(){
 
 }
 
-
-void MainWindow::on_Redo_Button_clicked()
-{
+void MainWindow::on_Redo_Button_clicked(){
 
 }
 
-
-void MainWindow::on_Brush_Button_clicked()
-{
+void MainWindow::on_Brush_Button_clicked(){
 
 }
 
-
-void MainWindow::on_Erase_Button_clicked()
-{
+void MainWindow::on_Erase_Button_clicked(){
 
 }
 
-
-void MainWindow::on_Eyedropper_Button_clicked()
-{
+void MainWindow::on_Eyedropper_Button_clicked(){
 
 }
 
-
-void MainWindow::on_Fill_Button_clicked()
-{
-    emit fillSignal();
-}
-
-
-void MainWindow::on_Tile_Button_clicked()
-{
+void MainWindow::on_Fill_Button_clicked(){
 
 }
 
+void MainWindow::on_Tile_Button_clicked(){
+
+}
+
+void MainWindow::on_DeleteFrame_Button_clicked(){
+
+}
 
 void MainWindow::on_Sync_Frame_Buttons(int totalFrames, int activeIndex)
 {
@@ -134,13 +177,6 @@ void MainWindow::on_Sync_Frame_Buttons(int totalFrames, int activeIndex)
     }
 }
 
-
-void MainWindow::on_DeleteFrame_Button_clicked()
-{
-
-}
-
-
 void MainWindow::on_BurnDodge_Slider_sliderMoved(int size)
 {
     emit burnDodgeSliderSignal(size);
@@ -155,3 +191,19 @@ void MainWindow::on_Dodge_Button_clicked()
 {
     emit dodgeSignal();
 }
+
+void MainWindow::on_Width_Input_valueChanged(int width)
+{
+    emit widthSignal(width);
+}
+
+void MainWindow::on_Height_Input_valueChanged(int height)
+{
+    emit heightSignal(height);
+}
+
+void MainWindow::on_Done_Buton_clicked()
+{
+    emit setupSignal();
+}
+
