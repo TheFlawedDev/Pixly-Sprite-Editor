@@ -11,7 +11,6 @@
 #include <QTimer>
 #include "fill.h"
 #include <QFileDialog>
-#include <iostream>
 
 int burnDodgeAmount = 3;
 Model::Brush curBrush;
@@ -279,7 +278,6 @@ void Model::saveSspFile(QString fileName) const
     // QFile saveFile(QString::fromStdString(spriteName) + ".ssp");
     QFile saveFile(fileName);
 
-    std::cout << "somethign" << std::endl;
     if (!saveFile.open(QIODevice::WriteOnly))
     {
         // emit // TODO: Couldn't open save file.
@@ -293,7 +291,6 @@ void Model::loadSspFile(QString fileName)
 {
     // QJsonObject loadedSprite = QFileDialog::getOpenFileContent();
 
-    std::cout << "load" << std::endl;
     QFile loadFile(fileName);
 
     if (!loadFile.open(QIODevice::ReadOnly))
@@ -304,6 +301,13 @@ void Model::loadSspFile(QString fileName)
     QByteArray saveData = loadFile.readAll();
 
     QJsonDocument loadDoc(QJsonDocument::fromJson(saveData));
+
+    canvas = Canvas::fromJson(loadDoc.object());
+
+    displayCanvas(canvas.getImage());
+
+    undoStack.clear();
+    redoStack.clear();
 }
 
 //========================================
@@ -406,4 +410,10 @@ void Model::displayCanvas(const QImage& canvasData)
     {
         emit updateCanvasWidget(canvasData.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     }
+}
+
+
+QString Model::getSpriteName()
+{
+    return spriteName;
 }

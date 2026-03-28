@@ -109,6 +109,8 @@ public:
 
     void start();
 
+    QString getSpriteName();
+
 private:
     QRgb color;
     int canvasWidth;
@@ -122,7 +124,7 @@ private:
     QStack<QImage> redoStack;
     bool fill;
     bool tiledMode;
-    std::string spriteName;
+    QString spriteName;
 
     // Helper method to stitch Canvas together for animation
     void stitchSpriteSheet();

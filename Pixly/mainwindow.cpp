@@ -6,6 +6,8 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include <QFileDialog>
+#include <QStandardPaths>
+#include <iostream>
 
 MainWindow::MainWindow(Model* model, QWidget* parent)
     : QMainWindow(parent)
@@ -53,21 +55,27 @@ MainWindow::~MainWindow()
 
 void MainWindow::on_Load_Button_clicked()
 {
-    QString fileName = QFileDialog::getOpenFileName(this, tr("Load File"),
-                                                    "/home",
+    QString fileName = QFileDialog::getOpenFileName(this, tr("Load .ssp File"),
+                                                    QStandardPaths::writableLocation(QStandardPaths::DownloadLocation),
                                                     tr("Sprites (*.ssp)"));
-    emit loadFile(fileName);
+    if(!fileName.isEmpty())
+    {
+        emit loadFile(fileName);
+    }
 }
 
 
 void MainWindow::on_Save_Button_clicked()
 {
 
-    QString fileName = QFileDialog::getSaveFileName(this, tr("Save File"),
-                                                    "/home",
+    QString fileName = QFileDialog::getSaveFileName(this, tr("Save .ssp File"),
+                                                    QStandardPaths::writableLocation(QStandardPaths::DownloadLocation) + "/sprite", // TODO: put project name for preview
                                                     tr("Sprites (*.ssp)"));
 
-    emit saveFile(fileName);
+    if(!fileName.isEmpty())
+    {
+        emit saveFile(fileName);
+    }
 }
 
 

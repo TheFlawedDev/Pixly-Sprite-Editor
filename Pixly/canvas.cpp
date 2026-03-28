@@ -86,7 +86,7 @@ Canvas Canvas::fromJson(const QJsonObject& canvasJson)
 
     QImage canvasDataFromJson(width, height, QImage::Format_ARGB32);
 
-    QJsonArray rows = canvasJson["pixels"].toArray();
+    QJsonArray rows = canvasJson["canvas"].toArray();
 
     for (int y = 0; y < height; y++)
     {
