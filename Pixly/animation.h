@@ -17,8 +17,9 @@
 using std::vector;
 
 
-class Animation : public QObject
+class Animation : public QWidget
 {
+    Q_OBJECT
 public:
 
     /* @brief Constructor for animation object.
@@ -29,12 +30,12 @@ public:
      * @param duration The duration in milliseconds of each frame.
      * @param parent The QT parent.
      */
-    explicit Animation(QString filepath, QLabel *targetLabel, int frames, float duration, float scaleFactor, QObject *parent = nullptr);
+    explicit Animation(QString filepath, QLabel *targetLabel, int frames, float duration, float scaleFactor, QWidget *parent);
 
-    Animation(QPixmap* spritesheet, QLabel *targetLabel, int frames, float duration, float scaleFactor, QObject *parent);
+    explicit Animation(QPixmap* spritesheet, QLabel *targetLabel, int frames, float duration, float scaleFactor, QWidget *parent);
 
 
-    Animation(Animation& oldAnimation);
+    // explicit Animation(Animation& oldAnimation);
     /* @brief Runs the animation recursively using QTimers.
      * @param currentFrame The current frame of the animation.
      * @param speedModifier The modifier to reduce the duration by.
@@ -87,6 +88,8 @@ private:
     float scaleFactor;
 
     bool IsFromFile;
+private slots:
+signals:
 };
 
 #endif // ANIMATION_H
