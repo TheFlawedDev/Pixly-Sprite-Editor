@@ -136,7 +136,7 @@ void MainWindow::on_Sync_Frame_Buttons(int totalFrames, int activeIndex)
 
 void MainWindow::on_Sprite_Sheet_Updated(QPixmap* spritesheet){
     animationSheet = new QPixmap(*spritesheet);
-    animation = new Animation(animationSheet, ui->Animation_Label, 1.0, 1.0, 1.0, this);
+    animation = new Animation(animationSheet, ui->Animation_Label, 1.0, 1.0, 1.0, ui->animation);
     animation->animate(0, 1.0);
 }
 

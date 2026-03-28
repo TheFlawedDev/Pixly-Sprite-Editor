@@ -9,11 +9,12 @@
 #include "animation.h"
 #include <QLabel>
 #include <QTimer>
+#include <QObject>
 #include <vector>
 
 using std::vector;
 
-Animation::Animation(QString filepath, QLabel *targetLabel, int frames, float duration, float scaleFactor, QObject *parent) {
+Animation::Animation(QString filepath, QLabel *targetLabel, int frames, float duration, float scaleFactor, QWidget *parent = nullptr) : QWidget(parent) {
     IsFromFile = true;
     this->filepath = filepath;
     this->scaleFactor = scaleFactor;
@@ -27,7 +28,7 @@ Animation::Animation(QString filepath, QLabel *targetLabel, int frames, float du
     }
 }
 
-Animation::Animation(QPixmap* spritesheet, QLabel *targetLabel, int frames, float duration, float scaleFactor, QObject *parent)
+Animation::Animation(QPixmap* spritesheet, QLabel *targetLabel, int frames, float duration, float scaleFactor, QWidget *parent = nullptr) : QWidget(parent)
 {
     loadSpriteSheetFromPixmaps(spritesheet);
 
@@ -42,16 +43,16 @@ Animation::Animation(QPixmap* spritesheet, QLabel *targetLabel, int frames, floa
         durations.push_back(duration);
     }
 }
-Animation::Animation(Animation& oldAnimation){
-    IsFromFile = oldAnimation.IsFromFile;
-    this->filepath = oldAnimation.filepath;
-    this->scaleFactor = oldAnimation.scaleFactor;
-    this->frames = oldAnimation.frames;
-    this->duration = oldAnimation.duration;
-    loadSpriteSheetFromFiles();
-    this->targetLabel = oldAnimation.targetLabel;
-    durations = vector<float>(oldAnimation.durations);
-}
+// Animation::Animation(Animation& oldAnimation) : QObject(oldAnimation.parent()){
+//     IsFromFile = oldAnimation.IsFromFile;
+//     this->filepath = oldAnimation.filepath;
+//     this->scaleFactor = oldAnimation.scaleFactor;
+//     this->frames = oldAnimation.frames;
+//     this->duration = oldAnimation.duration;
+//     loadSpriteSheetFromFiles();
+//     this->targetLabel = oldAnimation.targetLabel;
+//     durations = vector<float>(oldAnimation.durations);
+// }
 
 Animation::~Animation() {
     for (auto timer : timers){

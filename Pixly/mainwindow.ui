@@ -361,18 +361,28 @@ QFrame#Frame_Container QPushButton:pressed{
       <string/>
      </property>
     </widget>
-    <widget class="QLabel" name="Animation_Label">
+    <widget class="QWidget" name="animation" native="true">
      <property name="geometry">
       <rect>
-       <x>10</x>
-       <y>230</y>
-       <width>171</width>
-       <height>151</height>
+       <x>20</x>
+       <y>220</y>
+       <width>150</width>
+       <height>150</height>
       </rect>
      </property>
-     <property name="text">
-      <string/>
-     </property>
+     <widget class="QLabel" name="Animation_Label">
+      <property name="geometry">
+       <rect>
+        <x>2</x>
+        <y>-1</y>
+        <width>151</width>
+        <height>151</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
     </widget>
    </widget>
    <zorder>frame</zorder>
