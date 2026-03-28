@@ -12,6 +12,7 @@
   </property>
   <property name="focusPolicy">
    <enum>Qt::FocusPolicy::ClickFocus</enum>
+   </property>
   <property name="minimumSize">
    <size>
     <width>1000</width>
