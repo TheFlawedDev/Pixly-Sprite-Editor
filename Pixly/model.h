@@ -122,6 +122,7 @@ private:
     QStack<QImage> redoStack;
     bool fill;
     bool tiledMode;
+    std::string spriteName;
 
     // Helper method to stitch Canvas together for animation
     void stitchSpriteSheet();

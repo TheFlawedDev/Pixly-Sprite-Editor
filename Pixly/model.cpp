@@ -10,6 +10,7 @@
 #include <QColorDialog>
 #include <QTimer>
 #include "fill.h"
+#include <iostream>
 
 int burnDodgeAmount = 3;
 Model::Brush curBrush;
@@ -160,8 +161,9 @@ Model::Model(QObject* parent)
             qDebug() << "Custom signal emitted after delay!";
         });
     emit updateCanvasWidget(canvas.getImage());
-     Brush curBrush = PAINT;
+    Brush curBrush = PAINT;
     tiledMode = false;
+    spriteName = "sprite";
 }
 
 void Model::start()
@@ -268,8 +270,9 @@ void Model::updateCanvas(int index)
 
 void Model::saveSspFile() const
 {
-    QFile saveFile(QString::fromStdString(fileName) + ".ssp");
+    QFile saveFile(QString::fromStdString(spriteName) + ".ssp");
 
+    std::cout << "somethign" << std::endl;
     if (!saveFile.open(QIODevice::WriteOnly))
     {
         // emit // TODO: Couldn't open save file.
@@ -281,8 +284,8 @@ void Model::saveSspFile() const
 
 void Model::loadSspFile()
 {
-    fileName = QFileDialog::getOpenFileContent();
-    QFile loadFile(QString::fromStdString(fileName) + ".ssp");
+    // QJsonObject loadedSprite = QFileDialog::getOpenFileContent();
+    QFile loadFile(QString::fromStdString(spriteName) + ".ssp");
 
     if (!loadFile.open(QIODevice::ReadOnly))
     {
