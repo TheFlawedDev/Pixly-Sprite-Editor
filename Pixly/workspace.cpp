@@ -17,7 +17,9 @@ void Workspace::updateDisplay(QImage canvas)
 
 Workspace::Workspace(QWidget *parent)
     : QWidget(parent)
-{}
+{
+    setMouseTracking(true);
+}
 
 void Workspace::setPaintColor(const QColor &newColor)
 {
@@ -52,6 +54,13 @@ void Workspace::mouseMoveEvent(QMouseEvent* event)
 
         emit canvasInput(QPoint(x, y));
     }
+
+    QPoint point = event->position().toPoint();
+
+    int x = (point.x() - (width() - display.width()) / 2);
+    int y = (point.y() - (height() - display.height()) / 2);
+
+    emit canvasHover(QPoint(x, y));
 }
 
 void Workspace::mouseReleaseEvent(QMouseEvent* event)

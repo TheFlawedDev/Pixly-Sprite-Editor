@@ -22,6 +22,8 @@ class Model : public QObject
 public slots:
     void handleInput(QPoint point);
 
+    void handleHover(QPoint point);
+
     void handleScrollInput(int scrollAmount);
 
     /*
@@ -124,7 +126,7 @@ private:
     // Helper method to stitch Canvas together for animation
     void stitchSpriteSheet();
 
-    void displayCanvas();
+    void displayCanvas(const QImage& canvasData);
 };
 
 #endif // MODEL_H

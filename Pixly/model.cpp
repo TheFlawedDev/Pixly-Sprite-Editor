@@ -91,7 +91,27 @@ void Model::handleInput(QPoint point)
     animationFrames[currentFrameIndex] = canvas;
     stitchSpriteSheet();// after canvas pixels have been update the spritesheet must be update also. DONT REMOVE!
 
-    displayCanvas();
+    displayCanvas(canvas.getImage());
+}
+
+void Model::handleHover(QPoint point)
+{
+    int x = point.x() / canvasScale;
+    int y = point.y() / canvasScale;
+
+    if (tiledMode)
+    {
+        x %= canvas.getWidth();
+        y %= canvas.getHeight();
+    }
+
+    // TODO: could be nicer
+    Canvas canvasCopy(canvasWidth, canvasHeight);
+    canvasCopy.setImage(canvas.getImage());
+
+    canvasCopy.setPixel(x, y, qRgba(255, 255, 255, 150));
+
+    displayCanvas(canvasCopy.getImage());
 }
 
 void Model::handleScrollInput(int scrollAmount)
@@ -120,7 +140,7 @@ void Model::handleScrollInput(int scrollAmount)
         canvasScale = scale;
     }
 
-    displayCanvas();
+    displayCanvas(canvas.getImage());
 }
 
 Model::Model(QObject* parent)
@@ -172,7 +192,7 @@ void Model::addFrame()
     undoStack.clear();
     redoStack.clear();
 
-    displayCanvas();
+    displayCanvas(canvas.getImage());
     // signal model to add frame button
     emit frameListUpdated(animationFrames.size(), currentFrameIndex);
 }
@@ -210,7 +230,7 @@ void Model::updateCanvas(int index)
         undoStack.clear();
         redoStack.clear();
 
-        displayCanvas();
+        displayCanvas(canvas.getImage());
 
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
 }
@@ -240,7 +260,7 @@ void Model::updateCanvas(int index)
         redoStack.clear();
 
         // Tell the View to update the large central drawing area
-        displayCanvas();
+        displayCanvas(canvas.getImage());
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
     }
 
@@ -331,7 +351,7 @@ void Model::handleUndoPressed() {
     canvas.setImage(undoStack.pop());
     animationFrames[currentFrameIndex] = canvas;
 
-    displayCanvas();
+    displayCanvas(canvas.getImage());
 }
 
 void Model::handleRedoPressed() {
@@ -344,17 +364,17 @@ void Model::handleRedoPressed() {
     canvas.setImage(redoStack.pop());
     animationFrames[currentFrameIndex] = canvas;
 
-    displayCanvas();
+    displayCanvas(canvas.getImage());
 }
 
 void Model::toggleTileMode()
 {
     tiledMode = !tiledMode;
 
-    displayCanvas();
+    displayCanvas(canvas.getImage());
 }
 
-void Model::displayCanvas()
+void Model::displayCanvas(const QImage& canvasData)
 {
     if (tiledMode)
     {
@@ -367,7 +387,7 @@ void Model::displayCanvas()
         {
             for (int x = 0; x < 3; x++)
             {
-                painter.drawImage(QPoint(x * canvasWidth, y * canvasHeight), canvas.getImage());
+                painter.drawImage(QPoint(x * canvasWidth, y * canvasHeight), canvasData);
             }
         }
         painter.end();
@@ -376,6 +396,6 @@ void Model::displayCanvas()
     }
     else
     {
-        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+        emit updateCanvasWidget(canvasData.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     }
 }

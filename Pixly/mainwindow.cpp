@@ -18,6 +18,7 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
 
     // View -> Model
     connect(workspace, &Workspace::canvasInput, model, &Model::handleInput);
+    connect(workspace, &Workspace::canvasHover, model, &Model::handleHover);
     connect(workspace, &Workspace::scrollInput, model, &Model::handleScrollInput);
     connect(ui->Color_Button, &QPushButton::clicked, model, &Model::colorButtonHandle);
     connect(ui->NewFrame_Button, &QPushButton::clicked, model, &Model::addFrame);
