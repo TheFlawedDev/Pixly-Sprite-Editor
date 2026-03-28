@@ -18,6 +18,12 @@ void Model::handleInput(QPoint point)
     int x = point.x() / canvasScale;
     int y = point.y() / canvasScale;
 
+    if (tiledMode)
+    {
+        x %= canvas.getWidth();
+        y %= canvas.getHeight();
+    }
+
     //TODO Do brush handling heeerrrreeee
     switch (curBrush){
     //paint
@@ -92,7 +98,27 @@ void Model::handleInput(QPoint point)
     animationFrames[currentFrameIndex] = canvas;
     stitchSpriteSheet();// after canvas pixels have been update the spritesheet must be update also. DONT REMOVE!
 
-    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    displayCanvas(canvas.getImage());
+}
+
+void Model::handleHover(QPoint point)
+{
+    int x = point.x() / canvasScale;
+    int y = point.y() / canvasScale;
+
+    if (tiledMode)
+    {
+        x %= canvas.getWidth();
+        y %= canvas.getHeight();
+    }
+
+    // TODO: could be nicer
+    Canvas canvasCopy(canvasWidth, canvasHeight);
+    canvasCopy.setImage(canvas.getImage());
+
+    canvasCopy.setPixel(x, y, qRgba(255, 255, 255, 150));
+
+    displayCanvas(canvasCopy.getImage());
 }
 
 void Model::handleScrollInput(int scrollAmount)
@@ -121,7 +147,7 @@ void Model::handleScrollInput(int scrollAmount)
         canvasScale = scale;
     }
 
-    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    displayCanvas(canvas.getImage());
 }
 
 Model::Model(QObject* parent)
@@ -143,12 +169,13 @@ void Model::startSetup()
 //========================================
 // New Frame Created
 //========================================
-    void Model::addFrame(){
-        // TODO: what should be the limit of allowable frames the user can make?
-        if(animationFrames.size() > 8){
-            qDebug() << "TOO MANY FRAMES.";
-            return;
-        }
+void Model::addFrame()
+{
+    // TODO: what should be the limit of allowable frames the user can make?
+    if(animationFrames.size() > 8){
+        qDebug() << "TOO MANY FRAMES.";
+        return;
+    }
     // new blank canvas
     Canvas newFrame(canvasWidth, canvasHeight);
     // add new canvas to list of canvases
@@ -163,12 +190,13 @@ void Model::startSetup()
     undoStack.clear();
     redoStack.clear();
 
-    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    displayCanvas(canvas.getImage());
     // signal model to add frame button
     emit frameListUpdated(animationFrames.size(), currentFrameIndex);
 }
 
-    void Model::stitchSpriteSheet(){
+void Model::stitchSpriteSheet()
+{
     // Get the size of the new spritesheet
     int spriteSheetSize = canvasWidth * (animationFrames.size());
     // Create a new QPixmap with update dimensions
@@ -192,16 +220,18 @@ void Model::startSetup()
 //========================================
 // Frame button clicked updates working canvas
 //========================================
-    void Model::updateCanvas(int index){
+void Model::updateCanvas(int index)
+{
         qDebug() << "Canvas index: " << index;
         currentFrameIndex = index;
         canvas = animationFrames[index];
         undoStack.clear();
         redoStack.clear();
-        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+
+        displayCanvas(canvas.getImage());
 
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
-    }
+}
 
     void Model::deleteCurrentFrame()
     {
@@ -228,7 +258,7 @@ void Model::startSetup()
         redoStack.clear();
 
         // Tell the View to update the large central drawing area
-        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+        displayCanvas(canvas.getImage());
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
     }
 
@@ -314,29 +344,37 @@ void Model::handleAction() {
 }
 
 void Model::handleUndoPressed() {
-    //temp, ideally disable undo when stack empty
+    // TODO:temp, ideally disable undo button when stack empty
     if(undoStack.isEmpty())
         return;
 
     redoStack.push(canvas.getImage());
 
-    QImage lastCanvas = undoStack.pop();
-    canvas.setImage(lastCanvas);
+
+    canvas.setImage(undoStack.pop());
     animationFrames[currentFrameIndex] = canvas;
-    emit updateCanvasWidget(lastCanvas.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+
+    displayCanvas(canvas.getImage());
 }
 
 void Model::handleRedoPressed() {
-    //temp, ideally disable redo when stack empty
+    // TODO: temp, ideally disable redo button when stack empty
     if(redoStack.isEmpty())
         return;
 
     undoStack.push(canvas.getImage());
 
-    QImage lastCanvas = redoStack.pop();
-    canvas.setImage(lastCanvas);
+    canvas.setImage(redoStack.pop());
     animationFrames[currentFrameIndex] = canvas;
-    emit updateCanvasWidget(lastCanvas.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+
+    displayCanvas(canvas.getImage());
+}
+
+void Model::toggleTileMode()
+{
+    tiledMode = !tiledMode;
+
+    displayCanvas(canvas.getImage());
 }
 
 void Model::handleWidthInput(int width){
@@ -382,3 +420,10 @@ void Model::handleSetup(){
 }
 
 
+        emit updateCanvasWidget(canvasToDisplay.scaled(canvasWidth * 3 * canvasScale, canvasHeight * 3 * canvasScale));
+    }
+    else
+    {
+        emit updateCanvasWidget(canvasData.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    }
+}
