@@ -29,6 +29,7 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     connect(ui->Eyedropper_Button, &QPushButton::clicked, model, &Model::eyedropperButtonHandle);
     connect(ui->Fill_Button, &QPushButton::clicked, model, &Model::onFillToggle);
     connect(ui->Brush_Button, &QPushButton::clicked, model, &Model::onBrushToggle);
+    connect(ui->Erase_Button, &QPushButton::clicked, model, &Model::onEraseToggle);
     connect(ui->DeleteFrame_Button, &QPushButton::clicked, model, &Model::deleteCurrentFrame);
     connect(ui->Burn_Button, &QPushButton::clicked, model, &Model::burnButtonHandle);
     connect(ui->Dodge_Button, &QPushButton::clicked, model, &Model::dodgeButtonHandle);
