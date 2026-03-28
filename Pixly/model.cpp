@@ -80,6 +80,8 @@ void Model::handleInput(QPoint point)
     }
 
     case EYEDROPPER:
+        QRgb selectedColor = canvas.getPixel(x, y);
+        color = selectedColor;
         break;
     }
     animationFrames[currentFrameIndex] = canvas;
@@ -270,7 +272,7 @@ void Model::colorButtonHandle()
 
 void Model::eyedropperButtonHandle()
 {
-    QColor color = QColorDialog::getColor();
+    curBrush = EYEDROPPER;
 }
 
 void Model::burnButtonHandle()

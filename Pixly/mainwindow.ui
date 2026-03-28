@@ -217,7 +217,7 @@ QPushButton#Fill_Button:pressed{
     <property name="geometry">
      <rect>
       <x>210</x>
-      <y>9</y>
+      <y>10</y>
       <width>640</width>
       <height>640</height>
      </rect>
