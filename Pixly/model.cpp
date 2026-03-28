@@ -85,6 +85,7 @@ void Model::handleInput(QPoint point)
     stitchSpriteSheet();// after canvas pixels have been update the spritesheet must be update also. DONT REMOVE!
 
     emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
 }
 
 void Model::handleScrollInput(int scrollAmount)

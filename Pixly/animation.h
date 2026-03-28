@@ -52,6 +52,10 @@ public:
 
     ~Animation();
 
+    void resetAnimation();
+
+    void setBaseImage(QPixmap* base);
+
 private:
 
     void loadSpriteSheetFromFiles();
@@ -75,6 +79,10 @@ private:
     // The sprite sheet for the animation.
     QPixmap* spriteSheet;
 
+    QPixmap* rawSpriteSheet;
+
+    QPixmap* baseImage;
+
     // The label to display the animation on.
     QLabel* targetLabel;
 
@@ -88,7 +96,7 @@ private:
     float scaleFactor;
 
     bool IsFromFile;
-private slots:
+public slots:
 signals:
 };
 

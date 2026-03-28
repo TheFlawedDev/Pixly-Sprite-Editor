@@ -33,6 +33,8 @@ private:
     Workspace* workspace;
     Animation* animation;
     QPixmap* animationSheet;
+    float animationDuration;
+    float animationScaling;
 
 private slots:
     void on_Load_Button_clicked();
@@ -67,6 +69,12 @@ private slots:
     void on_BurnDodge_Slider_sliderMoved(int size);
 
     void on_Sprite_Sheet_Updated(QPixmap spritesheet, int frameCount);
+
+    void on_Sprite_Size_Slider_Moved(int size);
+
+    void on_Sprite_Play_Button_Pressed();
+
+    void on_Base_Image_Updated(QPixmap baseImage);
 
 signals:
 

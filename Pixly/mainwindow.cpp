@@ -18,6 +18,8 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     workspace->show();
     animation = nullptr;
     animationSheet = nullptr;
+    animationDuration = 200.0;
+    animationScaling = ui->Animation_Size_Slider->value() / 10.0;
 
     // View -> Model
     connect(workspace, &Workspace::canvasInput, model, &Model::handleInput);
@@ -36,10 +38,13 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     connect(ui->Dodge_Button, &QPushButton::clicked, model, &Model::dodgeButtonHandle);
     connect(ui->Burn_Dodge_Slider, &QSlider::sliderMoved, model, &Model::dodgeBurnSliderHandle);
     connect(model, &Model::spriteSheetUpdated, this, &MainWindow::on_Sprite_Sheet_Updated);
+    connect(ui->Animation_Size_Slider, &QSlider::sliderMoved, this, &MainWindow::on_Sprite_Size_Slider_Moved);
+    connect(ui->Animation_Play_Button, &QPushButton::clicked, this, &MainWindow::on_Sprite_Play_Button_Pressed);
 
     // Model -> View
     connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
-    //connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
+    connect(model, &Model::updateAnimationBase, this, &MainWindow::on_Base_Image_Updated);
+    // connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
     connect(model, &Model::frameListUpdated, this, &MainWindow::on_Sync_Frame_Buttons);
 
     model->start();
@@ -145,10 +150,31 @@ void MainWindow::on_Sprite_Sheet_Updated(QPixmap spritesheet, int frameCount){
     }
 
     animationSheet = new QPixmap(spritesheet);
-    animation = new Animation(animationSheet, ui->Animation_Label, frameCount, 200, 1.0, this);
-    animation->animate(0, 1.0);
+    animation = new Animation(animationSheet, ui->Animation_Label, frameCount, animationDuration, animationScaling, this);
+    animation->resetAnimation();
+    // animation->animate(0, 1.0);
 }
 
+void MainWindow::on_Sprite_Size_Slider_Moved(int size){
+    animationScaling = size / 10.0;
+    if (animation != nullptr){
+        animation->setScaling(animationScaling);
+    }
+    animation->resetAnimation();
+}
+
+void MainWindow::on_Sprite_Play_Button_Pressed(){
+    animation->resetAnimation();
+    if (animation != nullptr){
+        animation->animate(0, 1.0);
+    }
+}
+
+void MainWindow::on_Base_Image_Updated(QPixmap baseImage){
+    if (animation != nullptr){
+        animation->setBaseImage(new QPixmap(baseImage));
+    }
+}
 
 void MainWindow::on_DeleteFrame_Button_clicked()
 {

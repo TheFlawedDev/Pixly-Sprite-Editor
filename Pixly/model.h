@@ -74,6 +74,8 @@ public slots:
 signals:
     void updateCanvasWidget(QImage image);
 
+    void updateAnimationBase(QPixmap baseImage);
+
     /*
      * @brief Signals to View a sprite sheet update, allowing
      * animation to be updated with the current canvas.
@@ -93,6 +95,8 @@ signals:
      *
      */
     void colorSelectedSignal(QColor& color);
+
+
 
 public:
     enum Brush {PAINT, FILL, BURN, DODGE, EYEDROPPER};
