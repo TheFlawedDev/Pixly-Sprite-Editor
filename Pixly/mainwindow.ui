@@ -27,13 +27,13 @@
   </property>
   <property name="styleSheet">
    <string notr="true">QMainWindow{
-	background-color: rgb(125, 146, 158);
+	background-color: rgb(199,226,242);
 	border-style: outset;
 	border-width: 3px;
 	border-color: black;
 }
 QFrame{
-	background-color: rgb(198, 198, 198);
+	background-color: rgb(249,249,247);
 	border-style: outset;
 	border-width: 2px;
 	border-radius: 4px;
@@ -65,10 +65,16 @@ QFrame{
 </string>
     </property>
     <property name="frameShape">
-     <enum>QFrame::Shape::StyledPanel</enum>
+     <enum>QFrame::Shape::Panel</enum>
     </property>
     <property name="frameShadow">
-     <enum>QFrame::Shadow::Raised</enum>
+     <enum>QFrame::Shadow::Sunken</enum>
+    </property>
+    <property name="lineWidth">
+     <number>6</number>
+    </property>
+    <property name="midLineWidth">
+     <number>6</number>
     </property>
     <layout class="QVBoxLayout" name="verticalLayout">
      <item>
@@ -320,9 +326,9 @@ border: 1px solid gray;
     <property name="geometry">
      <rect>
       <x>210</x>
-      <y>660</y>
+      <y>656</y>
       <width>641</width>
-      <height>50</height>
+      <height>55</height>
      </rect>
     </property>
     <property name="sizePolicy">
@@ -339,21 +345,15 @@ border: 1px solid gray;
     </property>
     <property name="styleSheet">
      <string notr="true">QFrame#Frame_Container QPushButton{
-    color: white;
-    /*border-radius: 4px;*/
-
-	background-color: rgb(195,221,240); 
-	border-width: 1px; 
-	border-radius: 4px; 
-	border-color: black;
-
+    border-image: url(:/UI-Custom-Design/blankbutton.png) 0 0 0 0 stretch stretch;
+    background-color: transparent;
+    border: none;
 }
-QFrame#Frame_Container QPushButton:hover{
-	
-}
-QFrame#Frame_Container QPushButton:pressed{
-	
-}</string>
+/*QFrame#Frame_Container QPushButton:pressed{
+	border-image: url(:/UI-Custom-Design/BurnDodgePressed.png) 0 0 0 0 stretch stretch;
+	background-color: transparent;
+	image: none;
+}*/</string>
     </property>
     <property name="frameShape">
      <enum>QFrame::Shape::StyledPanel</enum>
@@ -503,17 +503,51 @@ QPushButton#DeleteFrame_Button:pressed{
         <height>151</height>
        </rect>
       </property>
+      <property name="layoutDirection">
+       <enum>Qt::LayoutDirection::LeftToRight</enum>
+      </property>
       <property name="text">
        <string/>
       </property>
+      <property name="indent">
+       <number>-1</number>
+      </property>
      </widget>
     </widget>
+   </widget>
+   <widget class="QLabel" name="companyName">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>410</y>
+      <width>191</width>
+      <height>60</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLabel#companyName{
+	color: rgb(245,78,34);
+}</string>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Shape::NoFrame</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Shadow::Plain</enum>
+    </property>
+    <property name="text">
+     <string>Pixly</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignmentFlag::AlignCenter</set>
+    </property>
    </widget>
    <zorder>frame</zorder>
    <zorder>Frame_Container</zorder>
    <zorder>Frame_Toolbar</zorder>
    <zorder>frame_4</zorder>
    <zorder>workspace</zorder>
+   <zorder>companyName</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">

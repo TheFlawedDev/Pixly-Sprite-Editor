@@ -33,6 +33,8 @@ private:
     Workspace* workspace;
     Animation* animation;
     QPixmap* animationSheet;
+    void applyDropShadow(QWidget* widget);
+
 
 private slots:
     void on_Load_Button_clicked();

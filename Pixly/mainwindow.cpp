@@ -6,12 +6,28 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "animation.h"
+#include <QFontDatabase>
+#include <QGraphicsDropShadowEffect>
+#include <QRandomGenerator>
+
 
 MainWindow::MainWindow(Model* model, QWidget* parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+
+    int fontId = QFontDatabase::addApplicationFont(":/UI-Custom-Design/Retro_Gaming.ttf");
+    QString fontFamily = QFontDatabase::applicationFontFamilies(fontId).first();
+    QFont pixelFont(fontFamily,32);
+    ui->companyName->setFont(pixelFont);
+
+    foreach(QWidget *child, findChildren<QWidget*>()){
+        applyDropShadow(child);
+    }
+    // ui->frame->setGraphicsEffect(shadowEffect);
+    // ui->frame_4->setGraphicsEffect(shadowEffect);
+
 
     workspace = new Workspace(ui->workspace);
     workspace->setGeometry(0, 0, ui->workspace->width(), ui->workspace->height());
@@ -124,7 +140,7 @@ void MainWindow::on_Sync_Frame_Buttons(int totalFrames, int activeIndex)
 
         // Highlight the active button
         if (i == activeIndex) {
-            frameButton->setStyleSheet("background-color: rgb(125,146,158); border-width: 1px; border-radius: 1px; border-color: black;");
+            frameButton->setStyleSheet("color: black;");
         }
 
         ui->Frame_Container->layout()->addWidget(frameButton);
@@ -169,4 +185,13 @@ void MainWindow::on_Burn_Button_clicked()
 void MainWindow::on_Dodge_Button_clicked()
 {
     emit dodgeSignal();
+}
+void MainWindow::applyDropShadow(QWidget* widget){
+    QGraphicsDropShadowEffect* shadowEffect = new QGraphicsDropShadowEffect();
+    // shadowEffect->setColor("black");
+    int random_x_range = QRandomGenerator::global()->bounded(2, 4);
+    int random_y_range = QRandomGenerator::global()->bounded(3, 6);
+    shadowEffect->setBlurRadius(10);
+    shadowEffect->setOffset(random_x_range,random_y_range);
+    widget->setGraphicsEffect(shadowEffect);
 }
