@@ -75,6 +75,10 @@ public slots:
 
     void toggleTileMode();
 
+    void saveSspFile() const;
+
+    void loadSspFile();
+
 signals:
     void updateCanvasWidget(QImage image);
 
@@ -104,10 +108,6 @@ public:
     explicit Model(QObject* parent = nullptr);
 
     void start();
-
-    bool saveSspFile(std::string fileName) const;
-
-    bool loadSspFile(std::string fileName);
 
 private:
     QRgb color;

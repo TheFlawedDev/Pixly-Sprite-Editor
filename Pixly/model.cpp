@@ -109,7 +109,8 @@ void Model::handleHover(QPoint point)
     Canvas canvasCopy(canvasWidth, canvasHeight);
     canvasCopy.setImage(canvas.getImage());
 
-    canvasCopy.setPixel(x, y, qRgba(255, 255, 255, 150));
+    QRgb currColor = canvasCopy.getPixel(x, y);
+    canvasCopy.setPixel(x, y, qRgba(qRed(currColor), qGreen(currColor), qBlue(currColor) , 150));
 
     displayCanvas(canvasCopy.getImage());
 }
@@ -265,37 +266,32 @@ void Model::updateCanvas(int index)
     }
 
 
-bool Model::saveSspFile(std::string fileName) const
+void Model::saveSspFile() const
 {
     QFile saveFile(QString::fromStdString(fileName) + ".ssp");
 
     if (!saveFile.open(QIODevice::WriteOnly))
     {
-        // qWarning("Couldn't open save file.");
-        return false;
+        // emit // TODO: Couldn't open save file.
     }
 
     QJsonObject gameObject = canvas.toJson();
     saveFile.write(QJsonDocument(gameObject).toJson());
-
-    return true;
 }
 
-bool Model::loadSspFile(std::string fileName)
+void Model::loadSspFile()
 {
+    fileName = QFileDialog::getOpenFileContent();
     QFile loadFile(QString::fromStdString(fileName) + ".ssp");
 
     if (!loadFile.open(QIODevice::ReadOnly))
     {
-        // qWarning("Couldn't open save file.");
-        return false;
+        // emit // TODO: Couldn't open save file.
     }
 
     QByteArray saveData = loadFile.readAll();
 
     QJsonDocument loadDoc(QJsonDocument::fromJson(saveData));
-
-    return true;
 }
 
 //========================================

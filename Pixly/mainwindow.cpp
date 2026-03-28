@@ -34,6 +34,8 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     connect(ui->Dodge_Button, &QPushButton::clicked, model, &Model::dodgeButtonHandle);
     connect(ui->Burn_Dodge_Slider, &QSlider::sliderMoved, model, &Model::dodgeBurnSliderHandle);
     connect(ui->Tile_Button, &QPushButton::clicked, model, &Model::toggleTileMode);
+    connect(ui->Save_Button, &QPushButton::clicked, model, &Model::saveSspFile);
+    connect(ui->Load_Button, &QPushButton::clicked, model, &Model::loadSspFile);
 
     // Model -> View
     connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
