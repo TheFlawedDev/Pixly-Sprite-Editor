@@ -10,14 +10,16 @@
 
 void Workspace::updateDisplay(QImage canvas)
 {
-    display = canvas; // TODO: tied to widget size
+    display = canvas;
 
     update();
 }
 
 Workspace::Workspace(QWidget *parent)
     : QWidget(parent)
-{}
+{
+    setMouseTracking(true);
+}
 
 void Workspace::setPaintColor(const QColor &newColor)
 {
@@ -43,15 +45,17 @@ void Workspace::mousePressEvent(QMouseEvent* event)
 
 void Workspace::mouseMoveEvent(QMouseEvent* event)
 {
+    QPoint point = event->position().toPoint();
+
+    int x = (point.x() - (width() - display.width()) / 2);
+    int y = (point.y() - (height() - display.height()) / 2);
+
     if (((event->buttons() & Qt::LeftButton) && leftButtonActive))
     {
-        QPoint point = event->position().toPoint();
-
-        int x = (point.x() - (width() - display.width()) / 2);
-        int y = (point.y() - (height() - display.height()) / 2);
-
         emit canvasInput(QPoint(x, y));
     }
+
+    emit canvasHover(QPoint(x, y));
 }
 
 void Workspace::mouseReleaseEvent(QMouseEvent* event)

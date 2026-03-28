@@ -22,6 +22,8 @@ signals:
 
     void actionStarted();
 
+    void canvasHover(QPoint point);
+
 public slots:
     void updateDisplay(QImage canvas);
 

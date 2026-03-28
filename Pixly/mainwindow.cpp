@@ -18,6 +18,7 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
 
     // View -> Model
     connect(workspace, &Workspace::canvasInput, model, &Model::handleInput);
+    connect(workspace, &Workspace::canvasHover, model, &Model::handleHover);
     connect(workspace, &Workspace::scrollInput, model, &Model::handleScrollInput);
     connect(ui->Color_Button, &QPushButton::clicked, model, &Model::colorButtonHandle);
     connect(ui->NewFrame_Button, &QPushButton::clicked, model, &Model::addFrame);
@@ -32,6 +33,7 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     connect(ui->Burn_Button, &QPushButton::clicked, model, &Model::burnButtonHandle);
     connect(ui->Dodge_Button, &QPushButton::clicked, model, &Model::dodgeButtonHandle);
     connect(ui->Burn_Dodge_Slider, &QSlider::sliderMoved, model, &Model::dodgeBurnSliderHandle);
+    connect(ui->Tile_Button, &QPushButton::clicked, model, &Model::toggleTileMode);
 
     // Setup
     connect(ui->Width_Input, &QSpinBox::valueChanged, model, &Model::handleWidthInput);
