@@ -36,6 +36,8 @@ private:
     float animationDuration;
     float animationScaling;
     bool animationLooping;
+    void applyDropShadow(QWidget* widget);
+
 
 public slots:
     void on_Load_Button_clicked();
