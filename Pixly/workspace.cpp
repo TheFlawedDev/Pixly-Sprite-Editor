@@ -69,6 +69,13 @@ void Workspace::mouseReleaseEvent(QMouseEvent* event)
 void Workspace::wheelEvent(QWheelEvent* event)
 {
     emit scrollInput(event->angleDelta().y());
+
+    QPoint point = event->position().toPoint();
+
+    int x = (point.x() - (width() - display.width()) / 2);
+    int y = (point.y() - (height() - display.height()) / 2);
+
+    emit canvasHover(QPoint(x, y));
 }
 
 void Workspace::paintEvent(QPaintEvent* event)

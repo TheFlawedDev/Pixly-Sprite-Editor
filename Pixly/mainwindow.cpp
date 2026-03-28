@@ -5,6 +5,7 @@
 
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include <QFileDialog>
 
 MainWindow::MainWindow(Model* model, QWidget* parent)
     : QMainWindow(parent)
@@ -34,8 +35,8 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     connect(ui->Dodge_Button, &QPushButton::clicked, model, &Model::dodgeButtonHandle);
     connect(ui->Burn_Dodge_Slider, &QSlider::sliderMoved, model, &Model::dodgeBurnSliderHandle);
     connect(ui->Tile_Button, &QPushButton::clicked, model, &Model::toggleTileMode);
-    connect(ui->Save_Button, &QPushButton::clicked, model, &Model::saveSspFile);
-    connect(ui->Load_Button, &QPushButton::clicked, model, &Model::loadSspFile);
+    connect(this, &MainWindow::saveFile, model, &Model::saveSspFile);
+    connect(this, &MainWindow::loadFile, model, &Model::loadSspFile);
 
     // Model -> View
     connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
@@ -52,13 +53,21 @@ MainWindow::~MainWindow()
 
 void MainWindow::on_Load_Button_clicked()
 {
-
+    QString fileName = QFileDialog::getOpenFileName(this, tr("Load File"),
+                                                    "/home",
+                                                    tr("Sprites (*.ssp)"));
+    emit loadFile(fileName);
 }
 
 
 void MainWindow::on_Save_Button_clicked()
 {
 
+    QString fileName = QFileDialog::getSaveFileName(this, tr("Save File"),
+                                                    "/home",
+                                                    tr("Sprites (*.ssp)"));
+
+    emit saveFile(fileName);
 }
 
 

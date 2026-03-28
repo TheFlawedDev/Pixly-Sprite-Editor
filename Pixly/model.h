@@ -75,9 +75,9 @@ public slots:
 
     void toggleTileMode();
 
-    void saveSspFile() const;
+    void saveSspFile(QString fileName) const;
 
-    void loadSspFile();
+    void loadSspFile(QString fileName);
 
 signals:
     void updateCanvasWidget(QImage image);

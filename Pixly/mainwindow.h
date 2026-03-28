@@ -99,6 +99,10 @@ signals:
 
     void colorSignal();
 
+    void saveFile(QString fileName);
+
+    void loadFile(QString fileName);
+
 };
 
 #endif // MAINWINDOW_H

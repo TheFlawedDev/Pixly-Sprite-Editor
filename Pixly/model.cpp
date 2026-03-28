@@ -10,6 +10,7 @@
 #include <QColorDialog>
 #include <QTimer>
 #include "fill.h"
+#include <QFileDialog>
 #include <iostream>
 
 int burnDodgeAmount = 3;
@@ -106,14 +107,19 @@ void Model::handleHover(QPoint point)
         y %= canvas.getHeight();
     }
 
-    // TODO: could be nicer
-    Canvas canvasCopy(canvasWidth, canvasHeight);
-    canvasCopy.setImage(canvas.getImage());
+    if (x >= 0 && x < canvasWidth && y >= 0 && y < canvasHeight) {
+        Canvas canvasCopy(canvasWidth, canvasHeight);
+        canvasCopy.setImage(canvas.getImage());
 
-    QRgb currColor = canvasCopy.getPixel(x, y);
-    canvasCopy.setPixel(x, y, qRgba(qRed(currColor), qGreen(currColor), qBlue(currColor) , 150));
+        QRgb currColor = canvasCopy.getPixel(x, y);
+        canvasCopy.setPixel(x, y, qRgba(qRed(currColor), qGreen(currColor), qBlue(currColor) , 150));
 
-    displayCanvas(canvasCopy.getImage());
+        displayCanvas(canvasCopy.getImage());
+    }
+    else
+    {
+        displayCanvas(canvas.getImage());
+    }
 }
 
 void Model::handleScrollInput(int scrollAmount)
@@ -268,9 +274,10 @@ void Model::updateCanvas(int index)
     }
 
 
-void Model::saveSspFile() const
+void Model::saveSspFile(QString fileName) const
 {
-    QFile saveFile(QString::fromStdString(spriteName) + ".ssp");
+    // QFile saveFile(QString::fromStdString(spriteName) + ".ssp");
+    QFile saveFile(fileName);
 
     std::cout << "somethign" << std::endl;
     if (!saveFile.open(QIODevice::WriteOnly))
@@ -282,10 +289,12 @@ void Model::saveSspFile() const
     saveFile.write(QJsonDocument(gameObject).toJson());
 }
 
-void Model::loadSspFile()
+void Model::loadSspFile(QString fileName)
 {
     // QJsonObject loadedSprite = QFileDialog::getOpenFileContent();
-    QFile loadFile(QString::fromStdString(spriteName) + ".ssp");
+
+    std::cout << "load" << std::endl;
+    QFile loadFile(fileName);
 
     if (!loadFile.open(QIODevice::ReadOnly))
     {
