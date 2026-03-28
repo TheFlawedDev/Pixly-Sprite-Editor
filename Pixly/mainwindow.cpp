@@ -16,6 +16,8 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     workspace = new Workspace(ui->workspace);
     workspace->setGeometry(0, 0, ui->workspace->width(), ui->workspace->height());
     workspace->show();
+    animation = nullptr;
+    animationSheet = nullptr;
 
     // View -> Model
     connect(workspace, &Workspace::canvasInput, model, &Model::handleInput);
@@ -134,9 +136,16 @@ void MainWindow::on_Sync_Frame_Buttons(int totalFrames, int activeIndex)
     }
 }
 
-void MainWindow::on_Sprite_Sheet_Updated(QPixmap* spritesheet){
-    animationSheet = new QPixmap(*spritesheet);
-    animation = new Animation(animationSheet, ui->Animation_Label, 1.0, 1.0, 1.0, this);
+void MainWindow::on_Sprite_Sheet_Updated(QPixmap spritesheet, int frameCount){
+    if (animation != nullptr) {
+            delete animation;
+    }
+    if (animationSheet != nullptr) {
+            delete animationSheet;
+    }
+
+    animationSheet = new QPixmap(spritesheet);
+    animation = new Animation(animationSheet, ui->Animation_Label, frameCount, 200, 1.0, this);
     animation->animate(0, 1.0);
 }
 

@@ -66,7 +66,7 @@ private slots:
 
     void on_BurnDodge_Slider_sliderMoved(int size);
 
-    void on_Sprite_Sheet_Updated(QPixmap* spritesheet);
+    void on_Sprite_Sheet_Updated(QPixmap spritesheet, int frameCount);
 
 signals:
 

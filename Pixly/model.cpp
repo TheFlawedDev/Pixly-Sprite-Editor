@@ -187,7 +187,7 @@ void Model::start()
     }
     painter.end();
     // Signal to update animation
-    emit spriteSheetUpdated(&fullImage);
+    emit spriteSheetUpdated(fullImage, animationFrames.size());
 }
 
 //========================================

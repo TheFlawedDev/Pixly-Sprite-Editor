@@ -29,14 +29,16 @@ Animation::Animation(QString filepath, QLabel *targetLabel, int frames, float du
 
 Animation::Animation(QPixmap* spritesheet, QLabel *targetLabel, int frames, float duration, float scaleFactor, QObject *parent)
 {
-    loadSpriteSheetFromPixmaps(spritesheet);
+    // loadSpriteSheetFromPixmaps(spritesheet);
 
     IsFromFile = false;
     this->scaleFactor = scaleFactor;
     this->frames = frames;
     this->duration = duration;
-    loadSpriteSheetFromFiles();
+    // loadSpriteSheetFromFiles();
     this->targetLabel = targetLabel;
+    loadSpriteSheetFromPixmaps(spritesheet);
+
     durations = vector<float>{};
     for (int i = 0; i < frames; i++){
         durations.push_back(duration);

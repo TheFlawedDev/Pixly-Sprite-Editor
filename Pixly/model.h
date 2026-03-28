@@ -80,7 +80,7 @@ signals:
      *
      * @param QPixmap The updated sprite sheet.
      */
-    void spriteSheetUpdated(QPixmap* spriteSheet);
+    void spriteSheetUpdated(QPixmap spriteSheet, int frameCount);
 
     /*
      * @brief Signals the View that a new frame was added successfully.
