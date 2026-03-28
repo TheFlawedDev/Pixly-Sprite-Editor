@@ -10,7 +10,7 @@
 
 void Workspace::updateDisplay(QImage canvas)
 {
-    display = canvas; // TODO: tied to widget size
+    display = canvas;
 
     update();
 }

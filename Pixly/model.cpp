@@ -18,6 +18,12 @@ void Model::handleInput(QPoint point)
     int x = point.x() / canvasScale;
     int y = point.y() / canvasScale;
 
+    if (tiledMode)
+    {
+        x %= canvas.getWidth();
+        y %= canvas.getHeight();
+    }
+
     //TODO Do brush handling heeerrrreeee
     switch (curBrush){
     //paint
@@ -166,7 +172,7 @@ void Model::addFrame()
     undoStack.clear();
     redoStack.clear();
 
-    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    displayCanvas();
     // signal model to add frame button
     emit frameListUpdated(animationFrames.size(), currentFrameIndex);
 }
@@ -203,7 +209,8 @@ void Model::updateCanvas(int index)
         canvas = animationFrames[index];
         undoStack.clear();
         redoStack.clear();
-        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+
+        displayCanvas();
 
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
 }
@@ -233,7 +240,7 @@ void Model::updateCanvas(int index)
         redoStack.clear();
 
         // Tell the View to update the large central drawing area
-        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+        displayCanvas();
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
     }
 
@@ -314,29 +321,30 @@ void Model::handleAction() {
 }
 
 void Model::handleUndoPressed() {
-    //temp, ideally disable undo when stack empty
+    // TODO:temp, ideally disable undo button when stack empty
     if(undoStack.isEmpty())
         return;
 
     redoStack.push(canvas.getImage());
 
-    QImage lastCanvas = undoStack.pop();
-    canvas.setImage(lastCanvas);
+
+    canvas.setImage(undoStack.pop());
     animationFrames[currentFrameIndex] = canvas;
-    emit updateCanvasWidget(lastCanvas.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+
+    displayCanvas();
 }
 
 void Model::handleRedoPressed() {
-    //temp, ideally disable redo when stack empty
+    // TODO: temp, ideally disable redo button when stack empty
     if(redoStack.isEmpty())
         return;
 
     undoStack.push(canvas.getImage());
 
-    QImage lastCanvas = redoStack.pop();
-    canvas.setImage(lastCanvas);
+    canvas.setImage(redoStack.pop());
     animationFrames[currentFrameIndex] = canvas;
-    emit updateCanvasWidget(lastCanvas.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+
+    displayCanvas();
 }
 
 void Model::toggleTileMode()
@@ -350,9 +358,9 @@ void Model::displayCanvas()
 {
     if (tiledMode)
     {
-        QImage canvasToDisplay;
+        QImage canvasToDisplay(canvasWidth * 3, canvasHeight * 3, QImage::Format_ARGB32);
+        canvasToDisplay.fill(Qt::transparent);
 
-        canvasToDisplay = QImage(canvasWidth * 3, canvasHeight * 3, QImage::Format_ARGB32);
         QPainter painter(&canvasToDisplay);
 
         for (int y = 0; y < 3; y++)
@@ -364,7 +372,7 @@ void Model::displayCanvas()
         }
         painter.end();
 
-        emit updateCanvasWidget(canvasToDisplay.scaled(canvasToDisplay.width() * canvasScale, canvasToDisplay.width() * canvasScale));
+        emit updateCanvasWidget(canvasToDisplay.scaled(canvasWidth * 3 * canvasScale, canvasHeight * 3 * canvasScale));
     }
     else
     {
