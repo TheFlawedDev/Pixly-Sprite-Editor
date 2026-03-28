@@ -45,20 +45,15 @@ void Workspace::mousePressEvent(QMouseEvent* event)
 
 void Workspace::mouseMoveEvent(QMouseEvent* event)
 {
-    if (((event->buttons() & Qt::LeftButton) && leftButtonActive))
-    {
-        QPoint point = event->position().toPoint();
-
-        int x = (point.x() - (width() - display.width()) / 2);
-        int y = (point.y() - (height() - display.height()) / 2);
-
-        emit canvasInput(QPoint(x, y));
-    }
-
     QPoint point = event->position().toPoint();
 
     int x = (point.x() - (width() - display.width()) / 2);
     int y = (point.y() - (height() - display.height()) / 2);
+
+    if (((event->buttons() & Qt::LeftButton) && leftButtonActive))
+    {
+        emit canvasInput(QPoint(x, y));
+    }
 
     emit canvasHover(QPoint(x, y));
 }
