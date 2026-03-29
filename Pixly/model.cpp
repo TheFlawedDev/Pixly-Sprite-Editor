@@ -1,17 +1,46 @@
-/*
- * 3/24/2026
- * Jorge Velazquez and Jack Wakefield
+/**
+ * @brief Implementation of the model class
+ * @date 3/29/2026
+ * @author Matthew Knudson, Jorge Velazquez, and Jack Wakefield
+ * Reviewed by: [Name]
  */
 
 #include "model.h"
+#include "fill.h"
 #include <QFile>
 #include <QPixmap>
 #include <QPainter>
 #include <QColorDialog>
 #include <QTimer>
-#include "fill.h"
 #include <QFileDialog>
 
+Model::Model(QObject* parent)
+    : QObject(parent)
+{
+    color = qRgba(0, 0, 0, 255);
+    fill = false;
+    widthValid = false;
+    heightValid = false;
+    canvasWidth = 32;
+    canvasHeight = 32;
+    canvasScale = 15;
+    canvas = Canvas();
+    animationFrames.append(canvas);
+    currentFrameIndex = 0;
+    QTimer::singleShot(10, this, [this]() {
+        emit frameListUpdated(animationFrames.size(), currentFrameIndex);
+        qDebug() << "Custom signal emitted after delay!";
+    });
+    // emit updateCanvasWidget(canvas.getImage());
+    emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
+    curBrush = PAINT;
+    burnDodgeAmount = 3;
+    displayCanvas(canvas.getImage());
+
+    curBrush = PAINT;
+    tiledMode = false;
+    spriteName = "sprite";
+}
 
 void Model::handleInput(QPoint point)
 {
@@ -156,34 +185,6 @@ void Model::handleScrollInput(int scrollAmount)
 
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
     displayCanvas(canvas.getImage());
-}
-
-Model::Model(QObject* parent)
-    : QObject(parent)
-{
-    color = qRgba(0, 0, 0, 255);
-    fill = false;
-    widthValid = false;
-    heightValid = false;
-    canvasWidth = 32;
-    canvasHeight = 32;
-    canvasScale = 15;
-    canvas = Canvas();
-    animationFrames.append(canvas);
-    currentFrameIndex = 0;
-    QTimer::singleShot(10, this, [this]() {
-        emit frameListUpdated(animationFrames.size(), currentFrameIndex);
-        qDebug() << "Custom signal emitted after delay!";
-    });
-    // emit updateCanvasWidget(canvas.getImage());
-    emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
-    curBrush = PAINT;
-    burnDodgeAmount = 3;
-    displayCanvas(canvas.getImage());
-
-    curBrush = PAINT;
-    tiledMode = false;
-    spriteName = "sprite";
 }
 
 void Model::startSetup()
@@ -409,7 +410,7 @@ void Model::handleRedoPressed() {
     displayCanvas(canvas.getImage());
 }
 
-void Model::toggleTileMode()
+void Model::toggleTiledMode()
 {
     tiledMode = !tiledMode;
 
@@ -478,7 +479,7 @@ void Model::displayCanvas(const QImage& canvasData)
     }
     else
     {
-        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+        emit updateCanvasWidget(canvasData.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     }
 }
 
