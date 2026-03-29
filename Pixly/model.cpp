@@ -328,6 +328,9 @@ void Model::loadSspFile(QString fileName)
 
     undoStack.clear();
     redoStack.clear();
+
+    canvasWidth = canvas.getWidth();
+    canvasHeight = canvas.getHeight();
 }
 
 //========================================
