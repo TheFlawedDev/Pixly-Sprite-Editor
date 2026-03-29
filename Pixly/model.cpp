@@ -31,9 +31,14 @@ void Model::handleInput(QPoint point)
     case PAINT:
         canvas.setPixel(x, y, color);
         break;
+    //erase
+    case ERASE:
+        canvas.setPixel(x, y, qRgba(0,0,0,0));
+        qDebug() << "Erase";
+        break;
     //fill
     case FILL:
-        Fill(canvas.getWidth(), canvas.getHeight(), color).fill(x, y, canvas);
+        Fill(canvasWidth, canvasHeight, color).fill(x, y, canvas);
         break;
     //burn
     case BURN:
@@ -87,7 +92,9 @@ void Model::handleInput(QPoint point)
     }
 
     case EYEDROPPER:
-        break;
+        QRgb selectedColor = canvas.getPixel(x, y);
+        color = selectedColor;
+        curBrush = PAINT;
     }
     animationFrames[currentFrameIndex] = canvas;
     stitchSpriteSheet();// after canvas pixels have been update the spritesheet must be update also. DONT REMOVE!
@@ -155,6 +162,8 @@ Model::Model(QObject* parent)
 {
     color = qRgba(0, 0, 0, 255);
     fill = false;
+    widthValid = false;
+    heightValid = false;
     canvasWidth = 32;
     canvasHeight = 32;
     canvasScale = 15;
@@ -162,18 +171,21 @@ Model::Model(QObject* parent)
     animationFrames.append(canvas);
     currentFrameIndex = 0;
     QTimer::singleShot(10, this, [this]() {
-            emit frameListUpdated(animationFrames.size(), currentFrameIndex);
-            qDebug() << "Custom signal emitted after delay!";
-        });
-    emit updateCanvasWidget(canvas.getImage());
-    Brush curBrush = PAINT;
+        emit frameListUpdated(animationFrames.size(), currentFrameIndex);
+        qDebug() << "Custom signal emitted after delay!";
+    });
+    // emit updateCanvasWidget(canvas.getImage());
+    displayCanvas(canvas.getImage());
+
+    curBrush = PAINT;
     tiledMode = false;
     spriteName = "sprite";
 }
 
-void Model::start()
+void Model::startSetup()
 {
-    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    emit setupIncomplete();
+
 }
 
 //========================================
@@ -321,7 +333,7 @@ void Model::colorButtonHandle()
 
 void Model::eyedropperButtonHandle()
 {
-    QColor color = QColorDialog::getColor();
+    curBrush = EYEDROPPER;
 }
 
 void Model::burnButtonHandle()
@@ -342,6 +354,11 @@ void Model::dodgeBurnSliderHandle(int size)
 void Model::onBrushToggle(){
     curBrush = PAINT;
 }
+
+void Model::onEraseToggle(){
+    curBrush = ERASE;
+}
+
 
 void Model::onFillToggle(){
     curBrush = FILL;
@@ -386,15 +403,56 @@ void Model::toggleTileMode()
     displayCanvas(canvas.getImage());
 }
 
+void Model::handleWidthInput(int width){
+
+    qDebug() << "Width: " << width;
+
+    if (width >= 8 || width >= 64){
+        canvasWidth = width;
+        widthValid = true;
+    }
+}
+
+void Model::handleHeightInput(int height){
+
+    qDebug() << "Height: " << height;
+
+    if (height >= 8 || height >= 64){
+        canvasHeight = height;
+        heightValid = true;
+    }
+}
+
+void Model::handleSetup(){
+    if (widthValid && heightValid){
+
+        qDebug() << "Start!";
+
+        animationFrames.clear();
+        currentFrameIndex = 0;
+
+        canvas = Canvas(canvasWidth, canvasHeight);
+        animationFrames.append(canvas);
+
+        QTimer::singleShot(10, this, [this]() {
+               emit frameListUpdated(animationFrames.size(), currentFrameIndex);
+               qDebug() << "Custom signal emitted after delay!";
+        });
+
+        emit stitchSpriteSheet();
+        emit setupComplete();
+        displayCanvas(canvas.getImage());
+        // emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    }
+}
+
 void Model::displayCanvas(const QImage& canvasData)
 {
     if (tiledMode)
     {
         QImage canvasToDisplay(canvasWidth * 3, canvasHeight * 3, QImage::Format_ARGB32);
         canvasToDisplay.fill(Qt::transparent);
-
         QPainter painter(&canvasToDisplay);
-
         for (int y = 0; y < 3; y++)
         {
             for (int x = 0; x < 3; x++)
@@ -403,12 +461,11 @@ void Model::displayCanvas(const QImage& canvasData)
             }
         }
         painter.end();
-
         emit updateCanvasWidget(canvasToDisplay.scaled(canvasWidth * 3 * canvasScale, canvasHeight * 3 * canvasScale));
     }
     else
     {
-        emit updateCanvasWidget(canvasData.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     }
 }
 

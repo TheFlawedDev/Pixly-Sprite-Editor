@@ -61,7 +61,11 @@ public slots:
     void dodgeBurnSliderHandle(int size);
 
     void onFillToggle();
+
     void onBrushToggle();
+
+    void onEraseToggle();
+
     /*
      * @brief Removes the canvas in the list.
      */
@@ -78,6 +82,12 @@ public slots:
     void saveSspFile(QString fileName) const;
 
     void loadSspFile(QString fileName);
+    
+    void handleWidthInput(int width);
+
+    void handleHeightInput(int height);
+
+    void handleSetup();
 
 signals:
     void updateCanvasWidget(QImage image);
@@ -102,12 +112,16 @@ signals:
      */
     void colorSelectedSignal(QColor& color);
 
+    void setupIncomplete();
+
+    void setupComplete();
+
 public:
-    enum Brush {PAINT, FILL, BURN, DODGE, EYEDROPPER};
+    enum Brush {PAINT, ERASE, FILL, BURN, DODGE, EYEDROPPER};
 
     explicit Model(QObject* parent = nullptr);
 
-    void start();
+    void startSetup();
 
     QString getSpriteName();
 
@@ -125,6 +139,8 @@ private:
     bool fill;
     bool tiledMode;
     QString spriteName;
+    bool widthValid;
+    bool heightValid;
 
     // Helper method to stitch Canvas together for animation
     void stitchSpriteSheet();
