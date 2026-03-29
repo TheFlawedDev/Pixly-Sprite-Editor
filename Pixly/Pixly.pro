@@ -14,7 +14,6 @@ SOURCES += \
     main.cpp \
     mainwindow.cpp \
     model.cpp \
-    tool.cpp \
     workspace.cpp \
     animation.cpp \
 
@@ -23,7 +22,6 @@ HEADERS += \
     fill.h \
     mainwindow.h \
     model.h \
-    tool.h \
     workspace.h \
     animation.h \
 
