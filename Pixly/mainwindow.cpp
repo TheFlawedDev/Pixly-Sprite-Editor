@@ -84,7 +84,7 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
 
     // Model -> View
     connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
-    connect(model, &Model::frameListUpdated, this, &MainWindow::on_Sync_Frame_Buttons);
+    connect(model, &Model::frameListUpdated, this, &MainWindow::Sync_Frame_Buttons);
 
     connect(model, &Model::setupIncomplete, this, &MainWindow::handleSetupIncomplete);
     connect(model, &Model::setupComplete, this, &MainWindow::handleSetupComplete);
@@ -198,7 +198,7 @@ void MainWindow::on_Tile_Button_clicked(){
 
 }
 
-void MainWindow::on_DeleteFrame_Button_clicked(){
+void MainWindow::DeleteFrame_Button_clicked(){
 
 }
 
@@ -283,13 +283,6 @@ void MainWindow::Sprite_Looping_Set(bool looping){
         animation->resetAnimation();
     }
 }
-
-
-void MainWindow::DeleteFrame_Button_clicked()
-{
-
-}
-
 
 void MainWindow::BurnDodge_Slider_sliderMoved(int size)
 {
