@@ -15,7 +15,8 @@ SOURCES += \
     mainwindow.cpp \
     model.cpp \
     tool.cpp \
-    workspace.cpp
+    workspace.cpp \
+    animation.cpp \
 
 HEADERS += \
     canvas.h \
@@ -23,7 +24,8 @@ HEADERS += \
     mainwindow.h \
     model.h \
     tool.h \
-    workspace.h
+    workspace.h \
+    animation.h \
 
 FORMS += \
     mainwindow.ui

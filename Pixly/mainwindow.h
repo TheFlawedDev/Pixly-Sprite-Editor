@@ -11,6 +11,7 @@
 #include "model.h"
 #include "workspace.h"
 #include <QMainWindow>
+#include "animation.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui
@@ -30,8 +31,15 @@ public:
 private:
     Ui::MainWindow* ui;
     Workspace* workspace;
+    Animation* animation;
+    QPixmap* animationSheet;
+    float animationDuration;
+    float animationScaling;
+    bool animationLooping;
+    void applyDropShadow(QWidget* widget);
 
-private slots:
+
+public slots:
     void on_Load_Button_clicked();
 
     void on_Save_Button_clicked();
@@ -54,14 +62,28 @@ private slots:
 
     void on_Dodge_Button_clicked();
 
+
+    // DO NOT USE on_X_Y convention for non-widgets!
     /*
      * @brief Creates a new frame button in Frame container.
      */
-    void on_Sync_Frame_Buttons(int totalFrames, int activeIndex);
+    void Sync_Frame_Buttons(int totalFrames, int activeIndex);
 
-    void on_DeleteFrame_Button_clicked();
+    void DeleteFrame_Button_clicked();
 
-    void on_BurnDodge_Slider_sliderMoved(int size);
+    void BurnDodge_Slider_sliderMoved(int size);
+
+    void Sprite_Sheet_Updated(QPixmap spritesheet, int frameCount);
+
+    void Sprite_Size_Slider_Moved(int size);
+
+    void Sprite_FPS_Changed(float fps);
+
+    void Sprite_Looping_Set(bool looping);
+
+    void Sprite_Play_Button_Pressed();
+
+    void Base_Image_Updated(QPixmap baseImage);
 
     void on_Width_Input_valueChanged(int arg1);
 

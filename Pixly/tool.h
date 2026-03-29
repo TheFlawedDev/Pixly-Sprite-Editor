@@ -1,6 +1,6 @@
 #ifndef TOOL_H
 #define TOOL_H
-#include "Canvas.h"
+#include "canvas.h"
 class tool
 {
 public:

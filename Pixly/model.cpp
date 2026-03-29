@@ -12,8 +12,7 @@
 #include "fill.h"
 #include <QFileDialog>
 
-int burnDodgeAmount = 3;
-Model::Brush curBrush;
+
 void Model::handleInput(QPoint point)
 {
     int x = point.x() / canvasScale;
@@ -99,6 +98,7 @@ void Model::handleInput(QPoint point)
     animationFrames[currentFrameIndex] = canvas;
     stitchSpriteSheet();// after canvas pixels have been update the spritesheet must be update also. DONT REMOVE!
 
+    emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
     displayCanvas(canvas.getImage());
 }
 
@@ -154,6 +154,7 @@ void Model::handleScrollInput(int scrollAmount)
         canvasScale = scale;
     }
 
+    emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
     displayCanvas(canvas.getImage());
 }
 
@@ -175,6 +176,9 @@ Model::Model(QObject* parent)
         qDebug() << "Custom signal emitted after delay!";
     });
     // emit updateCanvasWidget(canvas.getImage());
+    emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
+    curBrush = PAINT;
+    burnDodgeAmount = 3;
     displayCanvas(canvas.getImage());
 
     curBrush = PAINT;
@@ -184,6 +188,7 @@ Model::Model(QObject* parent)
 
 void Model::startSetup()
 {
+    emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
     emit setupIncomplete();
 
 }
@@ -212,6 +217,7 @@ void Model::addFrame()
     undoStack.clear();
     redoStack.clear();
 
+    emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
     displayCanvas(canvas.getImage());
     // signal model to add frame button
     emit frameListUpdated(animationFrames.size(), currentFrameIndex);
@@ -236,7 +242,7 @@ void Model::stitchSpriteSheet()
     }
     painter.end();
     // Signal to update animation
-    emit spriteSheetUpdated(fullImage);
+    emit spriteSheetUpdated(fullImage, animationFrames.size());
 }
 
 //========================================
@@ -249,6 +255,7 @@ void Model::updateCanvas(int index)
         canvas = animationFrames[index];
         undoStack.clear();
         redoStack.clear();
+        emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
 
         displayCanvas(canvas.getImage());
 
@@ -280,6 +287,7 @@ void Model::updateCanvas(int index)
         redoStack.clear();
 
         // Tell the View to update the large central drawing area
+        emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
         displayCanvas(canvas.getImage());
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
     }
@@ -379,6 +387,7 @@ void Model::handleUndoPressed() {
 
     canvas.setImage(undoStack.pop());
     animationFrames[currentFrameIndex] = canvas;
+    emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
 
     displayCanvas(canvas.getImage());
 }
@@ -392,6 +401,7 @@ void Model::handleRedoPressed() {
 
     canvas.setImage(redoStack.pop());
     animationFrames[currentFrameIndex] = canvas;
+    emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
 
     displayCanvas(canvas.getImage());
 }

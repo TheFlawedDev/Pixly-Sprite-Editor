@@ -6,28 +6,46 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1004</width>
-    <height>840</height>
+    <width>1000</width>
+    <height>780</height>
    </rect>
   </property>
+  <property name="minimumSize">
+   <size>
+    <width>1000</width>
+    <height>780</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>1000</width>
+    <height>780</height>
+   </size>
+  </property>
+  <property name="focusPolicy">
+   <enum>Qt::FocusPolicy::ClickFocus</enum>
+  </property>
   <property name="windowTitle">
-   <string>MainWindow</string>
+   <string>Pixly</string>
   </property>
   <property name="styleSheet">
    <string notr="true">QMainWindow{
-	background-color: rgb(125, 146, 158);
+	background-color: rgb(199,226,242);
 	border-style: outset;
 	border-width: 3px;
 	border-color: black;
 }
 QFrame{
-	background-color: rgb(198, 198, 198);
+	background-color: rgb(249,249,247);
 	border-style: outset;
 	border-width: 2px;
 	border-radius: 4px;
 	border-color: black;
 }
 </string>
+  </property>
+  <property name="inputMethodHints">
+   <set>Qt::InputMethodHint::ImhNone</set>
   </property>
   <widget class="QWidget" name="centralwidget">
    <widget class="QFrame" name="frame">
@@ -36,7 +54,7 @@ QFrame{
       <x>860</x>
       <y>10</y>
       <width>128</width>
-      <height>691</height>
+      <height>701</height>
      </rect>
     </property>
     <property name="styleSheet">
@@ -50,31 +68,57 @@ QFrame{
     max-width: 100px; 
     max-height: 50px;
 }
-QFrame#frame QPushButton:hover{
-	image: qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, 
-           stop:0 rgba(0, 0, 0, 120), 
-           stop:1 rgba(0, 0, 0, 120));
-}
 </string>
     </property>
     <property name="frameShape">
-     <enum>QFrame::Shape::StyledPanel</enum>
+     <enum>QFrame::Shape::Panel</enum>
     </property>
     <property name="frameShadow">
-     <enum>QFrame::Shadow::Raised</enum>
+     <enum>QFrame::Shadow::Sunken</enum>
+    </property>
+    <property name="lineWidth">
+     <number>6</number>
+    </property>
+    <property name="midLineWidth">
+     <number>6</number>
     </property>
     <layout class="QVBoxLayout" name="verticalLayout">
      <item>
       <widget class="QPushButton" name="Load_Button">
+       <property name="styleSheet">
+        <string notr="true">QPushButton#Load_Button {
+    border-image: url(:/UI-Custom-Design/load.png) 0 0 0 0 stretch stretch;
+    background-color: transparent;
+    border: none;
+}
+
+QPushButton#Load_Button:pressed{
+	border-image: url(:/UI-Custom-Design/loadpress.png) 0 0 0 0 stretch stretch;
+	background-color: transparent;
+	image: none;
+}</string>
+       </property>
        <property name="text">
-        <string>Load</string>
+        <string/>
        </property>
       </widget>
      </item>
      <item>
       <widget class="QPushButton" name="Save_Button">
+       <property name="styleSheet">
+        <string notr="true">QPushButton#Save_Button {
+    border-image: url(:/UI-Custom-Design/save.png) 0 0 0 0 stretch stretch;
+    background-color: transparent;
+    border: none;
+}
+QPushButton#Save_Button:pressed{
+	border-image: url(:/UI-Custom-Design/savepress.png) 0 0 0 0 stretch stretch;
+	background-color: transparent;
+	image: none;
+}</string>
+       </property>
        <property name="text">
-        <string>Save</string>
+        <string/>
        </property>
       </widget>
      </item>
@@ -126,15 +170,39 @@ QPushButton#Redo_Button:pressed{
      </item>
      <item>
       <widget class="QPushButton" name="Brush_Button">
+       <property name="styleSheet">
+        <string notr="true">QPushButton#Brush_Button {
+    border-image: url(:/UI-Custom-Design/brush.png) 0 0 0 0 stretch stretch;
+    background-color: transparent;
+    border: none;
+}
+QPushButton#Brush_Button:pressed{
+	border-image: url(:/UI-Custom-Design/BrushPressed.png) 0 0 0 0 stretch stretch;
+	background-color: transparent;
+	image: none;
+}</string>
+       </property>
        <property name="text">
-        <string>Brush</string>
+        <string/>
        </property>
       </widget>
      </item>
      <item>
       <widget class="QPushButton" name="Erase_Button">
+       <property name="styleSheet">
+        <string notr="true">QPushButton#Erase_Button {
+    border-image: url(:/UI-Custom-Design/eRASE.png) 0 0 0 0 stretch stretch;
+    background-color: transparent;
+    border: none;
+}
+QPushButton#Erase_Button:pressed{
+	border-image: url(:/UI-Custom-Design/erasepressed.png) 0 0 0 0 stretch stretch;
+	background-color: transparent;
+	image: none;
+}</string>
+       </property>
        <property name="text">
-        <string>Erase</string>
+        <string/>
        </property>
       </widget>
      </item>
@@ -178,8 +246,22 @@ QPushButton#Fill_Button:pressed{
      </item>
      <item>
       <widget class="QPushButton" name="Tile_Button">
+       <property name="styleSheet">
+        <string notr="true">QPushButton#Tile_Button {
+    border-image: url(:/UI-Custom-Design/tiling.png) 0 0 0 0 stretch stretch;
+    background-color: transparent;
+    border: none;
+    outline: none;
+}
+QPushButton#Tile_Button:pressed {
+    border-image: url(:/UI-Custom-Design/tilingpressed.png) 0 0 0 0 stretch stretch;
+    background-color: transparent;
+    border: none;
+}
+</string>
+       </property>
        <property name="text">
-        <string>Tiling</string>
+        <string/>
        </property>
       </widget>
      </item>
@@ -190,6 +272,11 @@ QPushButton#Fill_Button:pressed{
     border-image: url(:/UI-Custom-Design/BurnDodge.png) 0 0 0 0 stretch stretch;
     background-color: transparent;
     border: none;
+}
+QPushButton#Fill_Button:pressed{
+	border-image: url(:/UI-Custom-Design/BurnDodgePressed.png) 0 0 0 0 stretch stretch;
+	background-color: transparent;
+	image: none;
 }</string>
        </property>
        <property name="text">
@@ -199,8 +286,20 @@ QPushButton#Fill_Button:pressed{
      </item>
      <item>
       <widget class="QPushButton" name="Dodge_Button">
+       <property name="styleSheet">
+        <string notr="true">QPushButton#Dodge_Button {
+    border-image: url(:/UI-Custom-Design/BurnDodge.png) 0 0 0 0 stretch stretch;
+    background-color: transparent;
+    border: none;
+}
+QPushButton#Dodge_Button:pressed{
+	border-image: url(:/UI-Custom-Design/BurnDodgePressed.png) 0 0 0 0 stretch stretch;
+	background-color: transparent;
+	image: none;
+}</string>
+       </property>
        <property name="text">
-        <string>Dodge</string>
+        <string/>
        </property>
       </widget>
      </item>
@@ -223,7 +322,7 @@ QPushButton#Fill_Button:pressed{
      </rect>
     </property>
     <property name="styleSheet">
-     <string notr="true">QWidget{
+     <string notr="true">QWidget#workspace{
 background-color: #2f2f2f;
 border: 1px solid gray;
 }</string>
@@ -232,10 +331,10 @@ border: 1px solid gray;
    <widget class="QFrame" name="Frame_Container">
     <property name="geometry">
      <rect>
-      <x>170</x>
-      <y>720</y>
-      <width>720</width>
-      <height>50</height>
+      <x>210</x>
+      <y>656</y>
+      <width>641</width>
+      <height>55</height>
      </rect>
     </property>
     <property name="sizePolicy">
@@ -246,27 +345,21 @@ border: 1px solid gray;
     </property>
     <property name="minimumSize">
      <size>
-      <width>720</width>
+      <width>630</width>
       <height>50</height>
      </size>
     </property>
     <property name="styleSheet">
      <string notr="true">QFrame#Frame_Container QPushButton{
-    color: white;
-    /*border-radius: 4px;*/
-
-	background-color: rgb(195,221,240); 
-	border-width: 1px; 
-	border-radius: 4px; 
-	border-color: black;
-
+    border-image: url(:/UI-Custom-Design/blankbutton.png) 0 0 0 0 stretch stretch;
+    background-color: transparent;
+    border: none;
 }
-QFrame#Frame_Container QPushButton:hover{
-	
-}
-QFrame#Frame_Container QPushButton:pressed{
-	
-}</string>
+/*QFrame#Frame_Container QPushButton:pressed{
+	border-image: url(:/UI-Custom-Design/BurnDodgePressed.png) 0 0 0 0 stretch stretch;
+	background-color: transparent;
+	image: none;
+}*/</string>
     </property>
     <property name="frameShape">
      <enum>QFrame::Shape::StyledPanel</enum>
@@ -279,49 +372,14 @@ QFrame#Frame_Container QPushButton:pressed{
    <widget class="QFrame" name="Frame_Toolbar">
     <property name="geometry">
      <rect>
-      <x>170</x>
-      <y>670</y>
-      <width>241</width>
-      <height>46</height>
-     </rect>
-    </property>
-    <property name="frameShape">
-     <enum>QFrame::Shape::StyledPanel</enum>
-    </property>
-    <property name="frameShadow">
-     <enum>QFrame::Shadow::Raised</enum>
-    </property>
-    <layout class="QHBoxLayout" name="horizontalLayout_2">
-     <item>
-      <widget class="QPushButton" name="DeleteFrame_Button">
-       <property name="text">
-        <string>DeleteFrame</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QPushButton" name="NewFrame_Button">
-       <property name="enabled">
-        <bool>true</bool>
-       </property>
-       <property name="text">
-        <string>NewFrame</string>
-       </property>
-      </widget>
-     </item>
-    </layout>
-   </widget>
-   <widget class="QFrame" name="frame_4">
-    <property name="geometry">
-     <rect>
-      <x>10</x>
-      <y>10</y>
-      <width>191</width>
-      <height>391</height>
+      <x>50</x>
+      <y>570</y>
+      <width>128</width>
+      <height>142</height>
      </rect>
     </property>
     <property name="styleSheet">
-     <string notr="true">QFrame#preview_frame QPushButton {
+     <string notr="true">QFrame#Frame_Toolbar QPushButton {
 	background-color: transparent;
     border: none;
 
@@ -330,6 +388,93 @@ QFrame#Frame_Container QPushButton:pressed{
     
     max-width: 100px; 
     max-height: 50px;
+}
+</string>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Shape::StyledPanel</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Shadow::Raised</enum>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_2">
+     <item>
+      <widget class="QPushButton" name="NewFrame_Button">
+       <property name="enabled">
+        <bool>true</bool>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton#NewFrame_Button {
+    border-image: url(:/UI-Custom-Design/AddFrame.png) 0 0 0 0 stretch stretch;
+    background-color: transparent;
+    border: none;
+}
+QPushButton#NewFrame_Button:pressed{
+	border-image: url(:/UI-Custom-Design/AddFramePressed.png) 0 0 0 0 stretch stretch;
+	background-color: transparent;
+	image: none;
+}</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="DeleteFrame_Button">
+       <property name="styleSheet">
+        <string notr="true">QPushButton#DeleteFrame_Button {
+    border-image: url(:/UI-Custom-Design/removeframe.png) 0 0 0 0 stretch stretch;
+    background-color: transparent;
+    border: none;
+}
+QPushButton#DeleteFrame_Button:pressed{
+	border-image: url(:/UI-Custom-Design/removeframepressed.png) 0 0 0 0 stretch stretch;
+	background-color: transparent;
+	image: none;
+}</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QFrame" name="Frame_Color_Preview">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>10</y>
+      <width>191</width>
+      <height>431</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QFrame#Frame_Color_Preview QPushButton#Color_Button {
+	background-color: transparent;
+    border: none;
+
+    min-width: 100px;
+    min-height: 50px;
+    
+    max-width: 100px; 
+    max-height: 50px;
+}
+QFrame#Frame_Color_Preview QPushButton#Animation_Play_Button{
+	background-color: grey;
+ 	min-width: 50px;
+    min-height: 20px;
+    max-width: 50px; 
+    max-height: 20px;
+    border: none;
+}
+QFrame#Frame_Color_Preview QLabel#FPS_Label{
+	color: black;
+	background-color: transparent;
+    max-width: 50px; 
+    max-height: 20px;
+    border: none;
 }</string>
     </property>
     <property name="frameShape">
@@ -338,16 +483,6 @@ QFrame#Frame_Container QPushButton:pressed{
     <property name="frameShadow">
      <enum>QFrame::Shadow::Raised</enum>
     </property>
-    <widget class="QWidget" name="widget_2" native="true">
-     <property name="geometry">
-      <rect>
-       <x>10</x>
-       <y>210</y>
-       <width>171</width>
-       <height>171</height>
-      </rect>
-     </property>
-    </widget>
     <widget class="QPushButton" name="Color_Button">
      <property name="enabled">
       <bool>true</bool>
@@ -371,6 +506,173 @@ QFrame#Frame_Container QPushButton:pressed{
       <string/>
      </property>
     </widget>
+    <widget class="QLabel" name="Animation_Label">
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>150</y>
+       <width>150</width>
+       <height>150</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <stylestrategy>NoAntialias</stylestrategy>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">Animation_Label{
+border:25px black;
+}</string>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::Shape::NoFrame</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Plain</enum>
+     </property>
+     <property name="lineWidth">
+      <number>0</number>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignmentFlag::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QSlider" name="Animation_Size_Slider">
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>310</y>
+       <width>160</width>
+       <height>22</height>
+      </rect>
+     </property>
+     <property name="minimum">
+      <number>10</number>
+     </property>
+     <property name="maximum">
+      <number>45</number>
+     </property>
+     <property name="singleStep">
+      <number>1</number>
+     </property>
+     <property name="value">
+      <number>45</number>
+     </property>
+     <property name="orientation">
+      <enum>Qt::Orientation::Horizontal</enum>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="Animation_Play_Button">
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>340</y>
+       <width>50</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">Animation_Play_Button{
+background-color:transparent;
+}</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="icon">
+      <iconset theme="QIcon::ThemeIcon::MediaPlaybackStart"/>
+     </property>
+     <property name="autoDefault">
+      <bool>false</bool>
+     </property>
+     <property name="default">
+      <bool>false</bool>
+     </property>
+     <property name="flat">
+      <bool>false</bool>
+     </property>
+    </widget>
+    <widget class="QCheckBox" name="Looping_Checkbox">
+     <property name="geometry">
+      <rect>
+       <x>80</x>
+       <y>340</y>
+       <width>91</width>
+       <height>24</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Looping</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="FPS_Label">
+     <property name="geometry">
+      <rect>
+       <x>120</x>
+       <y>390</y>
+       <width>50</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QLabel#FPS_Label{
+border:none;
+}</string>
+     </property>
+     <property name="text">
+      <string>FPS</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignmentFlag::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QDoubleSpinBox" name="FPS_SpinBox">
+     <property name="geometry">
+      <rect>
+       <x>21</x>
+       <y>390</y>
+       <width>91</width>
+       <height>26</height>
+      </rect>
+     </property>
+     <property name="minimum">
+      <double>1.000000000000000</double>
+     </property>
+     <property name="maximum">
+      <double>999.000000000000000</double>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QLabel" name="companyName">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>450</y>
+      <width>191</width>
+      <height>60</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLabel#companyName{
+	color: rgb(245,78,34);
+}</string>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Shape::NoFrame</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Shadow::Plain</enum>
+    </property>
+    <property name="text">
+     <string>Pixly</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignmentFlag::AlignCenter</set>
+    </property>
    </widget>
    <widget class="QWidget" name="setupwindow" native="true">
     <property name="geometry">
@@ -827,8 +1129,9 @@ QFrame#Frame_Container QPushButton:pressed{
    <zorder>frame</zorder>
    <zorder>Frame_Container</zorder>
    <zorder>Frame_Toolbar</zorder>
-   <zorder>frame_4</zorder>
+   <zorder>Frame_Color_Preview</zorder>
    <zorder>workspace</zorder>
+   <zorder>companyName</zorder>
    <zorder>setupwindow</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
@@ -836,8 +1139,8 @@ QFrame#Frame_Container QPushButton:pressed{
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>1004</width>
-     <height>21</height>
+     <width>1000</width>
+     <height>33</height>
     </rect>
    </property>
   </widget>

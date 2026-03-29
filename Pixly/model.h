@@ -92,13 +92,15 @@ public slots:
 signals:
     void updateCanvasWidget(QImage image);
 
+    void updateAnimationBase(QPixmap baseImage);
+
     /*
      * @brief Signals to View a sprite sheet update, allowing
      * animation to be updated with the current canvas.
      *
      * @param QPixmap The updated sprite sheet.
      */
-    void spriteSheetUpdated(QPixmap spriteSheet);
+    void spriteSheetUpdated(QPixmap spriteSheet, int frameCount);
 
     /*
      * @brief Signals the View that a new frame was added successfully.
@@ -111,6 +113,7 @@ signals:
      *
      */
     void colorSelectedSignal(QColor& color);
+
 
     void setupIncomplete();
 
@@ -137,6 +140,9 @@ private:
     QStack<QImage> undoStack;
     QStack<QImage> redoStack;
     bool fill;
+    Brush curBrush;
+    int burnDodgeAmount;
+
     bool tiledMode;
     QString spriteName;
     bool widthValid;
