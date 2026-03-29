@@ -1,8 +1,7 @@
-/*
- * MainWindow
- *
- * 3/23/2026
- * Team
+/**
+ * @brief A QMainWindow that displays the entire sprite editor
+ * @date 3/29/2026
+ * @authors Team
  */
 
 #ifndef MAINWINDOW_H
@@ -25,7 +24,16 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 public:
+    /**
+     * @brief MainWindow sets up connections
+     * @param model for method access
+     * @param parent QWidget
+     */
     MainWindow(Model* model, QWidget* parent = nullptr);
+
+    /**
+     * @brief Destructor for MainWindow
+     */
     ~MainWindow();
 
 private:
@@ -40,8 +48,14 @@ private:
 
 
 public slots:
+    /**
+     * @brief on_Load_Button_clicked displays file dialog
+     */
     void on_Load_Button_clicked();
 
+    /**
+     * @brief on_Save_Button_clicked displays file dialog
+     */
     void on_Save_Button_clicked();
 
     void on_Undo_Button_clicked();

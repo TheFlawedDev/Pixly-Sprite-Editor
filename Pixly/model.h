@@ -63,6 +63,28 @@ public slots:
     void addFrame();
 
     /*
+     * @brief Updates canvas interacted by model.
+     */
+    void updateCanvas(int index);
+
+    /*
+     * @brief Removes the canvas in the list.
+     */
+    void deleteCurrentFrame();
+
+    /**
+     * @brief saveSspFile Saves the current canvas to a .ssp file with the specified name.
+     * @param fileName Name of the file to be saved
+     */
+    void saveSspFile(QString fileName) const;
+
+    /**
+     * @brief loadSspFile Loads the specified .ssp file into the canvas to be displayed.
+     * @param fileName Neme of the file to be loaded
+     */
+    void loadSspFile(QString fileName);
+
+    /*
      * @brief Handles the changing of colors via the color button.
      */
     void colorButtonHandle();
@@ -72,10 +94,6 @@ public slots:
      */
     void eyedropperButtonHandle();
 
-    /*
-     * @brief Updates canvas interacted by model.
-     */
-    void updateCanvas(int index);
     /*
      * @brief Updates tool to the burn tool.
      */
@@ -97,10 +115,10 @@ public slots:
 
     void onEraseToggle();
 
-    /*
-     * @brief Removes the canvas in the list.
+    /**
+     * @brief toggleTiledMode Toggles the boolean for tiled mode and updates the display.
      */
-    void deleteCurrentFrame();
+    void toggleTiledMode();
 
     /**
      * @brief handleAction Updates the undo and redo stack.
@@ -116,24 +134,6 @@ public slots:
      * @brief handleRedoPressedUpdates the canvas being displayed as well as the undo and redo stack appropriatley.
      */
     void handleRedoPressed();
-
-    /**
-     * @brief toggleTiledMode Toggles the boolean for tiled mode and updates the display.
-     */
-    void toggleTiledMode();
-
-
-    /**
-     * @brief saveSspFile Saves the current canvas to a .ssp file with the specified name.
-     * @param fileName Name of the file to be saved
-     */
-    void saveSspFile(QString fileName) const;
-
-    /**
-     * @brief loadSspFile Loads the specified .ssp file into the canvas to be displayed.
-     * @param fileName Neme of the file to be loaded
-     */
-    void loadSspFile(QString fileName);
     
     void handleWidthInput(int width);
 

@@ -42,6 +42,18 @@ Model::Model(QObject* parent)
     spriteName = "sprite";
 }
 
+void Model::startSetup()
+{
+    emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
+    emit setupIncomplete();
+
+}
+
+QString Model::getSpriteName()
+{
+    return spriteName;
+}
+
 void Model::handleInput(QPoint point)
 {
     int x = point.x() / canvasScale;
@@ -53,7 +65,7 @@ void Model::handleInput(QPoint point)
         y %= canvas.getHeight();
     }
 
-    //TODO Do brush handling heeerrrreeee
+    //TODO Do brush handling here
     switch (curBrush){
     //paint
     case PAINT:
@@ -142,7 +154,8 @@ void Model::handleHover(QPoint point)
         y %= canvas.getHeight();
     }
 
-    if (x >= 0 && x < canvasWidth && y >= 0 && y < canvasHeight) {
+    if (x >= 0 && x < canvasWidth && y >= 0 && y < canvasHeight)
+    {
         Canvas canvasCopy(canvasWidth, canvasHeight);
         canvasCopy.setImage(canvas.getImage());
 
@@ -187,13 +200,6 @@ void Model::handleScrollInput(int scrollAmount)
     displayCanvas(canvas.getImage());
 }
 
-void Model::startSetup()
-{
-    emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
-    emit setupIncomplete();
-
-}
-
 //========================================
 // New Frame Created
 //========================================
@@ -236,10 +242,11 @@ void Model::stitchSpriteSheet()
     QPainter painter(&fullImage);
     int xOffset = 0;
 
-    for (const auto& canvas : animationFrames){
+    for (const auto& canvas : animationFrames)
+    {
         // copies image from QImage onto QPixmap
-       painter.drawImage(xOffset, 0, canvas.getImage());
-       xOffset += canvasWidth;
+        painter.drawImage(xOffset, 0, canvas.getImage());
+        xOffset += canvasWidth;
     }
     painter.end();
     // Signal to update animation
@@ -263,35 +270,35 @@ void Model::updateCanvas(int index)
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
 }
 
-    void Model::deleteCurrentFrame()
-    {
-        // Prevent deleting the very last frame
-        if (animationFrames.size() <= 1) {
-            return;
-        }
-
-        // Remove the active frame
-        animationFrames.removeAt(currentFrameIndex);
-
-        // Adjust the index (if we deleted the last frame in the list, step back by 1)
-        if (currentFrameIndex >= animationFrames.size()) {
-            currentFrameIndex = animationFrames.size() - 1;
-        }
-
-        // Update the active working canvas pointer
-        canvas = animationFrames[currentFrameIndex];
-
-        // Rebuild the sprite sheet for the animation preview
-        stitchSpriteSheet();
-
-        undoStack.clear();
-        redoStack.clear();
-
-        // Tell the View to update the large central drawing area
-        emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
-        displayCanvas(canvas.getImage());
-        emit frameListUpdated(animationFrames.size(), currentFrameIndex);
+void Model::deleteCurrentFrame()
+{
+    // Prevent deleting the very last frame
+    if (animationFrames.size() <= 1) {
+        return;
     }
+
+    // Remove the active frame
+    animationFrames.removeAt(currentFrameIndex);
+
+    // Adjust the index (if we deleted the last frame in the list, step back by 1)
+    if (currentFrameIndex >= animationFrames.size()) {
+        currentFrameIndex = animationFrames.size() - 1;
+    }
+
+    // Update the active working canvas pointer
+    canvas = animationFrames[currentFrameIndex];
+
+    // Rebuild the sprite sheet for the animation preview
+    stitchSpriteSheet();
+
+    undoStack.clear();
+    redoStack.clear();
+
+    // Tell the View to update the large central drawing area
+    emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
+    displayCanvas(canvas.getImage());
+    emit frameListUpdated(animationFrames.size(), currentFrameIndex);
+}
 
 
 void Model::saveSspFile(QString fileName) const
@@ -363,31 +370,42 @@ void Model::dodgeBurnSliderHandle(int size)
     burnDodgeAmount = size;
 }
 
-void Model::onBrushToggle(){
-    curBrush = PAINT;
-}
-
-void Model::onEraseToggle(){
-    curBrush = ERASE;
-}
-
-
-void Model::onFillToggle(){
+void Model::onFillToggle()
+{
     curBrush = FILL;
 }
 
-void Model::handleAction() {
+void Model::onBrushToggle()
+{
+    curBrush = PAINT;
+}
+
+void Model::onEraseToggle()
+{
+    curBrush = ERASE;
+}
+
+void Model::toggleTiledMode()
+{
+    tiledMode = !tiledMode;
+
+    displayCanvas(canvas.getImage());
+}
+
+void Model::handleAction()
+{
     undoStack.push(canvas.getImage());
     redoStack.clear();
 }
 
-void Model::handleUndoPressed() {
-    // TODO:temp, ideally disable undo button when stack empty
+void Model::handleUndoPressed()
+{
     if(undoStack.isEmpty())
+    {
         return;
+    }
 
     redoStack.push(canvas.getImage());
-
 
     canvas.setImage(undoStack.pop());
     animationFrames[currentFrameIndex] = canvas;
@@ -396,10 +414,12 @@ void Model::handleUndoPressed() {
     displayCanvas(canvas.getImage());
 }
 
-void Model::handleRedoPressed() {
-    // TODO: temp, ideally disable redo button when stack empty
+void Model::handleRedoPressed()
+{
     if(redoStack.isEmpty())
+    {
         return;
+    }
 
     undoStack.push(canvas.getImage());
 
@@ -410,36 +430,32 @@ void Model::handleRedoPressed() {
     displayCanvas(canvas.getImage());
 }
 
-void Model::toggleTiledMode()
+void Model::handleWidthInput(int width)
 {
-    tiledMode = !tiledMode;
-
-    displayCanvas(canvas.getImage());
-}
-
-void Model::handleWidthInput(int width){
-
     qDebug() << "Width: " << width;
 
-    if (width >= 8 && width <= 64){
+    if (width >= 8 && width <= 64)
+    {
         canvasWidth = width;
         widthValid = true;
     }
 }
 
-void Model::handleHeightInput(int height){
-
+void Model::handleHeightInput(int height)
+{
     qDebug() << "Height: " << height;
 
-    if (height >= 8 && height <= 64){
+    if (height >= 8 && height <= 64)
+    {
         canvasHeight = height;
         heightValid = true;
     }
 }
 
-void Model::handleSetup(){
-    if (widthValid && heightValid && (canvasWidth == canvasHeight)){
-
+void Model::handleSetup()
+{
+    if (widthValid && heightValid && (canvasWidth == canvasHeight))
+    {
         qDebug() << "Start!";
 
         animationFrames.clear();
@@ -456,7 +472,6 @@ void Model::handleSetup(){
         emit stitchSpriteSheet();
         emit setupComplete();
         displayCanvas(canvas.getImage());
-        // emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     }
 }
 
@@ -483,8 +498,3 @@ void Model::displayCanvas(const QImage& canvasData)
     }
 }
 
-
-QString Model::getSpriteName()
-{
-    return spriteName;
-}

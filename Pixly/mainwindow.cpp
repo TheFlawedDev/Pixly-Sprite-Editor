@@ -1,6 +1,7 @@
-/*
- * 3/23/2026
- * Team
+/**
+ * @brief Implementation of mainwindow
+ * @date 3/29/2026
+ * @authors Team
  */
 
 #include "mainwindow.h"
@@ -10,10 +11,8 @@
 #include <QFontDatabase>
 #include <QGraphicsDropShadowEffect>
 #include <QRandomGenerator>
-
 #include <QFileDialog>
 #include <QStandardPaths>
-#include <iostream>
 
 MainWindow::MainWindow(Model* model, QWidget* parent)
     : QMainWindow(parent)
@@ -73,7 +72,7 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     connect(model, &Model::updateAnimationBase, this, &MainWindow::Base_Image_Updated);
     // connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
     connect(model, &Model::frameListUpdated, this, &MainWindow::Sync_Frame_Buttons);
-    connect(ui->Tile_Button, &QPushButton::clicked, model, &Model::toggleTileMode);
+    connect(ui->Tile_Button, &QPushButton::clicked, model, &Model::toggleTiledMode);
     connect(this, &MainWindow::saveFile, model, &Model::saveSspFile);
     connect(this, &MainWindow::loadFile, model, &Model::loadSspFile);
 
@@ -97,17 +96,6 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
 MainWindow::~MainWindow()
 {
     delete ui;
-}
-
-void MainWindow::on_Load_Button_clicked()
-{
-    QString fileName = QFileDialog::getOpenFileName(this, tr("Load .ssp File"),
-                                                    QStandardPaths::writableLocation(QStandardPaths::DownloadLocation),
-                                                    tr("Sprites (*.ssp)"));
-    if(!fileName.isEmpty())
-    {
-        emit loadFile(fileName);
-    }
 }
 
 void MainWindow::handleSetupComplete(){
@@ -158,6 +146,18 @@ void MainWindow::handleSetupIncomplete(){
     ui->DeleteFrame_Button->setEnabled(false);
 }
 
+void MainWindow::on_Load_Button_clicked()
+{
+    QString fileName = QFileDialog::getOpenFileName(this, tr("Load .ssp File"),
+                                                    QStandardPaths::writableLocation(QStandardPaths::DownloadLocation),
+                                                    tr("Sprites (*.ssp)"));
+    if(!fileName.isEmpty())
+    {
+        emit loadFile(fileName);
+    }
+}
+
+
 void MainWindow::on_Save_Button_clicked(){
 
     QString fileName = QFileDialog::getSaveFileName(this, tr("Save .ssp File"),
@@ -201,7 +201,6 @@ void MainWindow::on_Tile_Button_clicked(){
 void MainWindow::DeleteFrame_Button_clicked(){
 
 }
-
 
 void MainWindow::Sync_Frame_Buttons(int totalFrames, int activeIndex)
 {
