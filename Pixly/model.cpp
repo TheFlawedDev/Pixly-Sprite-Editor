@@ -167,7 +167,9 @@ Model::Model(QObject* parent)
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
         qDebug() << "Custom signal emitted after delay!";
     });
-    emit updateCanvasWidget(canvas.getImage());
+    // emit updateCanvasWidget(canvas.getImage());
+    displayCanvas(canvas.getImage());
+
     curBrush = PAINT;
     tiledMode = false;
 }
@@ -427,7 +429,8 @@ void Model::handleSetup(){
 
         emit stitchSpriteSheet();
         emit setupComplete();
-        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+        displayCanvas(canvas.getImage());
+        // emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     }
 }
 
@@ -437,6 +440,15 @@ void Model::displayCanvas(const QImage& canvasData)
     {
         QImage canvasToDisplay(canvasWidth * 3, canvasHeight * 3, QImage::Format_ARGB32);
         canvasToDisplay.fill(Qt::transparent);
+        QPainter painter(&canvasToDisplay);
+        for (int y = 0; y < 3; y++)
+        {
+            for (int x = 0; x < 3; x++)
+            {
+                painter.drawImage(QPoint(x * canvasWidth, y * canvasHeight), canvasData);
+            }
+        }
+        painter.end();
         emit updateCanvasWidget(canvasToDisplay.scaled(canvasWidth * 3 * canvasScale, canvasHeight * 3 * canvasScale));
     }
     else
