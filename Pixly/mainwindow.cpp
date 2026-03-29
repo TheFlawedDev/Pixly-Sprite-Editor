@@ -5,6 +5,9 @@
 
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include <QFileDialog>
+#include <QStandardPaths>
+#include <iostream>
 
 MainWindow::MainWindow(Model* model, QWidget* parent)
     : QMainWindow(parent)
@@ -35,6 +38,8 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     connect(ui->Dodge_Button, &QPushButton::clicked, model, &Model::dodgeButtonHandle);
     connect(ui->Burn_Dodge_Slider, &QSlider::sliderMoved, model, &Model::dodgeBurnSliderHandle);
     connect(ui->Tile_Button, &QPushButton::clicked, model, &Model::toggleTileMode);
+    connect(this, &MainWindow::saveFile, model, &Model::saveSspFile);
+    connect(this, &MainWindow::loadFile, model, &Model::loadSspFile);
 
     // Setup
     connect(ui->Width_Input, &QSpinBox::valueChanged, model, &Model::handleWidthInput);
@@ -56,6 +61,17 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
 MainWindow::~MainWindow()
 {
     delete ui;
+}
+
+void MainWindow::on_Load_Button_clicked()
+{
+    QString fileName = QFileDialog::getOpenFileName(this, tr("Load .ssp File"),
+                                                    QStandardPaths::writableLocation(QStandardPaths::DownloadLocation),
+                                                    tr("Sprites (*.ssp)"));
+    if(!fileName.isEmpty())
+    {
+        emit loadFile(fileName);
+    }
 }
 
 void MainWindow::handleSetupComplete(){
@@ -106,12 +122,16 @@ void MainWindow::handleSetupIncomplete(){
     ui->DeleteFrame_Button->setEnabled(false);
 }
 
-void MainWindow::on_Load_Button_clicked(){
-
-}
-
 void MainWindow::on_Save_Button_clicked(){
 
+    QString fileName = QFileDialog::getSaveFileName(this, tr("Save .ssp File"),
+                                                    QStandardPaths::writableLocation(QStandardPaths::DownloadLocation) + "/sprite", // TODO: put project name for preview
+                                                    tr("Sprites (*.ssp)"));
+
+    if(!fileName.isEmpty())
+    {
+        emit saveFile(fileName);
+    }
 }
 
 void MainWindow::on_Undo_Button_clicked(){

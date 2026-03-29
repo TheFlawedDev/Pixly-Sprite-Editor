@@ -10,6 +10,7 @@
 #include <QColorDialog>
 #include <QTimer>
 #include "fill.h"
+#include <QFileDialog>
 
 int burnDodgeAmount = 3;
 Model::Brush curBrush;
@@ -112,13 +113,19 @@ void Model::handleHover(QPoint point)
         y %= canvas.getHeight();
     }
 
-    // TODO: could be nicer
-    Canvas canvasCopy(canvasWidth, canvasHeight);
-    canvasCopy.setImage(canvas.getImage());
+    if (x >= 0 && x < canvasWidth && y >= 0 && y < canvasHeight) {
+        Canvas canvasCopy(canvasWidth, canvasHeight);
+        canvasCopy.setImage(canvas.getImage());
 
-    canvasCopy.setPixel(x, y, qRgba(255, 255, 255, 150));
+        QRgb currColor = canvasCopy.getPixel(x, y);
+        canvasCopy.setPixel(x, y, qRgba(qRed(currColor), qGreen(currColor), qBlue(currColor) , 150));
 
-    displayCanvas(canvasCopy.getImage());
+        displayCanvas(canvasCopy.getImage());
+    }
+    else
+    {
+        displayCanvas(canvas.getImage());
+    }
 }
 
 void Model::handleScrollInput(int scrollAmount)
@@ -172,6 +179,7 @@ Model::Model(QObject* parent)
 
     curBrush = PAINT;
     tiledMode = false;
+    spriteName = "sprite";
 }
 
 void Model::startSetup()
@@ -277,37 +285,41 @@ void Model::updateCanvas(int index)
     }
 
 
-bool Model::saveSspFile(std::string fileName) const
+void Model::saveSspFile(QString fileName) const
 {
-    QFile saveFile(QString::fromStdString(fileName) + ".ssp");
+    // QFile saveFile(QString::fromStdString(spriteName) + ".ssp");
+    QFile saveFile(fileName);
 
     if (!saveFile.open(QIODevice::WriteOnly))
     {
-        // qWarning("Couldn't open save file.");
-        return false;
+        // emit // TODO: Couldn't open save file.
     }
 
     QJsonObject gameObject = canvas.toJson();
     saveFile.write(QJsonDocument(gameObject).toJson());
-
-    return true;
 }
 
-bool Model::loadSspFile(std::string fileName)
+void Model::loadSspFile(QString fileName)
 {
-    QFile loadFile(QString::fromStdString(fileName) + ".ssp");
+    // QJsonObject loadedSprite = QFileDialog::getOpenFileContent();
+
+    QFile loadFile(fileName);
 
     if (!loadFile.open(QIODevice::ReadOnly))
     {
-        // qWarning("Couldn't open save file.");
-        return false;
+        // emit // TODO: Couldn't open save file.
     }
 
     QByteArray saveData = loadFile.readAll();
 
     QJsonDocument loadDoc(QJsonDocument::fromJson(saveData));
 
-    return true;
+    canvas = Canvas::fromJson(loadDoc.object());
+
+    displayCanvas(canvas.getImage());
+
+    undoStack.clear();
+    redoStack.clear();
 }
 
 //========================================
@@ -455,4 +467,10 @@ void Model::displayCanvas(const QImage& canvasData)
     {
         emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     }
+}
+
+
+QString Model::getSpriteName()
+{
+    return spriteName;
 }

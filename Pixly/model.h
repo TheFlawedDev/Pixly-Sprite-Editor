@@ -79,6 +79,10 @@ public slots:
 
     void toggleTileMode();
 
+    void saveSspFile(QString fileName) const;
+
+    void loadSspFile(QString fileName);
+    
     void handleWidthInput(int width);
 
     void handleHeightInput(int height);
@@ -119,9 +123,7 @@ public:
 
     void startSetup();
 
-    bool saveSspFile(std::string fileName) const;
-
-    bool loadSspFile(std::string fileName);
+    QString getSpriteName();
 
 private:
     QRgb color;
@@ -136,6 +138,7 @@ private:
     QStack<QImage> redoStack;
     bool fill;
     bool tiledMode;
+    QString spriteName;
     bool widthValid;
     bool heightValid;
 

@@ -110,6 +110,9 @@ signals:
 
     void colorSignal();
 
+    void saveFile(QString fileName);
+
+    void loadFile(QString fileName);
     void widthSignal(int width);
 
     void heightSignal(int height);
