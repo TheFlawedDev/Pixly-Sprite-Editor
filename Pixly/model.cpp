@@ -420,7 +420,7 @@ void Model::handleWidthInput(int width){
 
     qDebug() << "Width: " << width;
 
-    if (width >= 8 || width >= 64){
+    if (width >= 8 && width <= 64){
         canvasWidth = width;
         widthValid = true;
     }
@@ -430,7 +430,7 @@ void Model::handleHeightInput(int height){
 
     qDebug() << "Height: " << height;
 
-    if (height >= 8 || height >= 64){
+    if (height >= 8 && height <= 64){
         canvasHeight = height;
         heightValid = true;
     }
