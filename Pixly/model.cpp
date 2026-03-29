@@ -10,6 +10,7 @@
 #include <QColorDialog>
 #include <QTimer>
 #include "fill.h"
+#include <QFileDialog>
 
 
 void Model::handleInput(QPoint point)
@@ -17,15 +18,26 @@ void Model::handleInput(QPoint point)
     int x = point.x() / canvasScale;
     int y = point.y() / canvasScale;
 
+    if (tiledMode)
+    {
+        x %= canvas.getWidth();
+        y %= canvas.getHeight();
+    }
+
     //TODO Do brush handling heeerrrreeee
     switch (curBrush){
     //paint
     case PAINT:
         canvas.setPixel(x, y, color);
         break;
+    //erase
+    case ERASE:
+        canvas.setPixel(x, y, qRgba(0,0,0,0));
+        qDebug() << "Erase";
+        break;
     //fill
     case FILL:
-        Fill(canvas.getWidth(), canvas.getHeight(), color).fill(x, y, canvas);
+        Fill(canvasWidth, canvasHeight, color).fill(x, y, canvas);
         break;
     //burn
     case BURN:
@@ -79,13 +91,41 @@ void Model::handleInput(QPoint point)
     }
 
     case EYEDROPPER:
-        break;
+        QRgb selectedColor = canvas.getPixel(x, y);
+        color = selectedColor;
+        curBrush = PAINT;
     }
     animationFrames[currentFrameIndex] = canvas;
     stitchSpriteSheet();// after canvas pixels have been update the spritesheet must be update also. DONT REMOVE!
 
-    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
+    displayCanvas(canvas.getImage());
+}
+
+void Model::handleHover(QPoint point)
+{
+    int x = point.x() / canvasScale;
+    int y = point.y() / canvasScale;
+
+    if (tiledMode)
+    {
+        x %= canvas.getWidth();
+        y %= canvas.getHeight();
+    }
+
+    if (x >= 0 && x < canvasWidth && y >= 0 && y < canvasHeight) {
+        Canvas canvasCopy(canvasWidth, canvasHeight);
+        canvasCopy.setImage(canvas.getImage());
+
+        QRgb currColor = canvasCopy.getPixel(x, y);
+        canvasCopy.setPixel(x, y, qRgba(qRed(currColor), qGreen(currColor), qBlue(currColor) , 150));
+
+        displayCanvas(canvasCopy.getImage());
+    }
+    else
+    {
+        displayCanvas(canvas.getImage());
+    }
 }
 
 void Model::handleScrollInput(int scrollAmount)
@@ -114,8 +154,8 @@ void Model::handleScrollInput(int scrollAmount)
         canvasScale = scale;
     }
 
-    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
+    displayCanvas(canvas.getImage());
 }
 
 Model::Model(QObject* parent)
@@ -123,6 +163,8 @@ Model::Model(QObject* parent)
 {
     color = qRgba(0, 0, 0, 255);
     fill = false;
+    widthValid = false;
+    heightValid = false;
     canvasWidth = 32;
     canvasHeight = 32;
     canvasScale = 15;
@@ -130,30 +172,37 @@ Model::Model(QObject* parent)
     animationFrames.append(canvas);
     currentFrameIndex = 0;
     QTimer::singleShot(10, this, [this]() {
-            emit frameListUpdated(animationFrames.size(), currentFrameIndex);
-            qDebug() << "Custom signal emitted after delay!";
-        });
-    emit updateCanvasWidget(canvas.getImage());
+        emit frameListUpdated(animationFrames.size(), currentFrameIndex);
+        qDebug() << "Custom signal emitted after delay!";
+    });
+    // emit updateCanvasWidget(canvas.getImage());
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
     curBrush = PAINT;
     burnDodgeAmount = 3;
+    displayCanvas(canvas.getImage());
+
+    curBrush = PAINT;
+    tiledMode = false;
+    spriteName = "sprite";
 }
 
-void Model::start()
+void Model::startSetup()
 {
-    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
+    emit setupIncomplete();
+
 }
 
 //========================================
 // New Frame Created
 //========================================
-    void Model::addFrame(){
-        // TODO: what should be the limit of allowable frames the user can make?
-        if(animationFrames.size() > 8){
-            qDebug() << "TOO MANY FRAMES.";
-            return;
-        }
+void Model::addFrame()
+{
+    // TODO: what should be the limit of allowable frames the user can make?
+    if(animationFrames.size() > 8){
+        qDebug() << "TOO MANY FRAMES.";
+        return;
+    }
     // new blank canvas
     Canvas newFrame(canvasWidth, canvasHeight);
     // add new canvas to list of canvases
@@ -168,13 +217,14 @@ void Model::start()
     undoStack.clear();
     redoStack.clear();
 
-    emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
+    displayCanvas(canvas.getImage());
     // signal model to add frame button
     emit frameListUpdated(animationFrames.size(), currentFrameIndex);
 }
 
-    void Model::stitchSpriteSheet(){
+void Model::stitchSpriteSheet()
+{
     // Get the size of the new spritesheet
     int spriteSheetSize = canvasWidth * (animationFrames.size());
     // Create a new QPixmap with update dimensions
@@ -198,17 +248,19 @@ void Model::start()
 //========================================
 // Frame button clicked updates working canvas
 //========================================
-    void Model::updateCanvas(int index){
+void Model::updateCanvas(int index)
+{
         qDebug() << "Canvas index: " << index;
         currentFrameIndex = index;
         canvas = animationFrames[index];
         undoStack.clear();
         redoStack.clear();
-        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
         emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
 
+        displayCanvas(canvas.getImage());
+
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
-    }
+}
 
     void Model::deleteCurrentFrame()
     {
@@ -235,43 +287,47 @@ void Model::start()
         redoStack.clear();
 
         // Tell the View to update the large central drawing area
-        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
         emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
+        displayCanvas(canvas.getImage());
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
     }
 
 
-bool Model::saveSspFile(std::string fileName) const
+void Model::saveSspFile(QString fileName) const
 {
-    QFile saveFile(QString::fromStdString(fileName) + ".ssp");
+    // QFile saveFile(QString::fromStdString(spriteName) + ".ssp");
+    QFile saveFile(fileName);
 
     if (!saveFile.open(QIODevice::WriteOnly))
     {
-        // qWarning("Couldn't open save file.");
-        return false;
+        // emit // TODO: Couldn't open save file.
     }
 
     QJsonObject gameObject = canvas.toJson();
     saveFile.write(QJsonDocument(gameObject).toJson());
-
-    return true;
 }
 
-bool Model::loadSspFile(std::string fileName)
+void Model::loadSspFile(QString fileName)
 {
-    QFile loadFile(QString::fromStdString(fileName) + ".ssp");
+    // QJsonObject loadedSprite = QFileDialog::getOpenFileContent();
+
+    QFile loadFile(fileName);
 
     if (!loadFile.open(QIODevice::ReadOnly))
     {
-        // qWarning("Couldn't open save file.");
-        return false;
+        // emit // TODO: Couldn't open save file.
     }
 
     QByteArray saveData = loadFile.readAll();
 
     QJsonDocument loadDoc(QJsonDocument::fromJson(saveData));
 
-    return true;
+    canvas = Canvas::fromJson(loadDoc.object());
+
+    displayCanvas(canvas.getImage());
+
+    undoStack.clear();
+    redoStack.clear();
 }
 
 //========================================
@@ -285,7 +341,7 @@ void Model::colorButtonHandle()
 
 void Model::eyedropperButtonHandle()
 {
-    QColor color = QColorDialog::getColor();
+    curBrush = EYEDROPPER;
 }
 
 void Model::burnButtonHandle()
@@ -307,6 +363,11 @@ void Model::onBrushToggle(){
     curBrush = PAINT;
 }
 
+void Model::onEraseToggle(){
+    curBrush = ERASE;
+}
+
+
 void Model::onFillToggle(){
     curBrush = FILL;
 }
@@ -317,31 +378,109 @@ void Model::handleAction() {
 }
 
 void Model::handleUndoPressed() {
-    //temp, ideally disable undo when stack empty
+    // TODO:temp, ideally disable undo button when stack empty
     if(undoStack.isEmpty())
         return;
 
     redoStack.push(canvas.getImage());
 
-    QImage lastCanvas = undoStack.pop();
-    canvas.setImage(lastCanvas);
+
+    canvas.setImage(undoStack.pop());
     animationFrames[currentFrameIndex] = canvas;
-    emit updateCanvasWidget(lastCanvas.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
+
+    displayCanvas(canvas.getImage());
 }
 
 void Model::handleRedoPressed() {
-    //temp, ideally disable redo when stack empty
+    // TODO: temp, ideally disable redo button when stack empty
     if(redoStack.isEmpty())
         return;
 
     undoStack.push(canvas.getImage());
 
-    QImage lastCanvas = redoStack.pop();
-    canvas.setImage(lastCanvas);
+    canvas.setImage(redoStack.pop());
     animationFrames[currentFrameIndex] = canvas;
-    emit updateCanvasWidget(lastCanvas.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
+
+    displayCanvas(canvas.getImage());
+}
+
+void Model::toggleTileMode()
+{
+    tiledMode = !tiledMode;
+
+    displayCanvas(canvas.getImage());
+}
+
+void Model::handleWidthInput(int width){
+
+    qDebug() << "Width: " << width;
+
+    if (width >= 8 || width >= 64){
+        canvasWidth = width;
+        widthValid = true;
+    }
+}
+
+void Model::handleHeightInput(int height){
+
+    qDebug() << "Height: " << height;
+
+    if (height >= 8 || height >= 64){
+        canvasHeight = height;
+        heightValid = true;
+    }
+}
+
+void Model::handleSetup(){
+    if (widthValid && heightValid && (canvasWidth == canvasHeight)){
+
+        qDebug() << "Start!";
+
+        animationFrames.clear();
+        currentFrameIndex = 0;
+
+        canvas = Canvas(canvasWidth, canvasHeight);
+        animationFrames.append(canvas);
+
+        QTimer::singleShot(10, this, [this]() {
+               emit frameListUpdated(animationFrames.size(), currentFrameIndex);
+               qDebug() << "Custom signal emitted after delay!";
+        });
+
+        emit stitchSpriteSheet();
+        emit setupComplete();
+        displayCanvas(canvas.getImage());
+        // emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    }
+}
+
+void Model::displayCanvas(const QImage& canvasData)
+{
+    if (tiledMode)
+    {
+        QImage canvasToDisplay(canvasWidth * 3, canvasHeight * 3, QImage::Format_ARGB32);
+        canvasToDisplay.fill(Qt::transparent);
+        QPainter painter(&canvasToDisplay);
+        for (int y = 0; y < 3; y++)
+        {
+            for (int x = 0; x < 3; x++)
+            {
+                painter.drawImage(QPoint(x * canvasWidth, y * canvasHeight), canvasData);
+            }
+        }
+        painter.end();
+        emit updateCanvasWidget(canvasToDisplay.scaled(canvasWidth * 3 * canvasScale, canvasHeight * 3 * canvasScale));
+    }
+    else
+    {
+        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+    }
 }
 
 
+QString Model::getSpriteName()
+{
+    return spriteName;
+}

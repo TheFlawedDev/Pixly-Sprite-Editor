@@ -22,6 +22,8 @@ class Model : public QObject
 public slots:
     void handleInput(QPoint point);
 
+    void handleHover(QPoint point);
+
     void handleScrollInput(int scrollAmount);
 
     /*
@@ -59,7 +61,11 @@ public slots:
     void dodgeBurnSliderHandle(int size);
 
     void onFillToggle();
+
     void onBrushToggle();
+
+    void onEraseToggle();
+
     /*
      * @brief Removes the canvas in the list.
      */
@@ -70,6 +76,18 @@ public slots:
     void handleUndoPressed();
 
     void handleRedoPressed();
+
+    void toggleTileMode();
+
+    void saveSspFile(QString fileName) const;
+
+    void loadSspFile(QString fileName);
+    
+    void handleWidthInput(int width);
+
+    void handleHeightInput(int height);
+
+    void handleSetup();
 
 signals:
     void updateCanvasWidget(QImage image);
@@ -97,17 +115,18 @@ signals:
     void colorSelectedSignal(QColor& color);
 
 
+    void setupIncomplete();
+
+    void setupComplete();
 
 public:
-    enum Brush {PAINT, FILL, BURN, DODGE, EYEDROPPER};
+    enum Brush {PAINT, ERASE, FILL, BURN, DODGE, EYEDROPPER};
 
     explicit Model(QObject* parent = nullptr);
 
-    void start();
+    void startSetup();
 
-    bool saveSspFile(std::string fileName) const;
-
-    bool loadSspFile(std::string fileName);
+    QString getSpriteName();
 
 private:
     QRgb color;
@@ -124,9 +143,15 @@ private:
     Brush curBrush;
     int burnDodgeAmount;
 
+    bool tiledMode;
+    QString spriteName;
+    bool widthValid;
+    bool heightValid;
 
     // Helper method to stitch Canvas together for animation
     void stitchSpriteSheet();
+
+    void displayCanvas(const QImage& canvasData);
 };
 
 #endif // MODEL_H

@@ -85,9 +85,20 @@ public slots:
 
     void Base_Image_Updated(QPixmap baseImage);
 
+    void on_Width_Input_valueChanged(int arg1);
+
+    void on_Height_Input_valueChanged(int arg1);
+
+    void on_Done_Buton_clicked();
+
+    void handleSetupComplete();
+
+    void handleSetupIncomplete();
+
 signals:
 
     void burnDodgeSliderSignal(int size);
+
     void burnSignal();
 
     void dodgeSignal();
@@ -120,6 +131,15 @@ signals:
     void sizeSignal();
 
     void colorSignal();
+
+    void saveFile(QString fileName);
+
+    void loadFile(QString fileName);
+    void widthSignal(int width);
+
+    void heightSignal(int height);
+
+    void setupSignal();
 
 };
 
