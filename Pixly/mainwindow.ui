@@ -570,7 +570,7 @@ QFrame#Frame_Container QPushButton:pressed{
            </font>
           </property>
           <property name="text">
-           <string>(Between 8px - 64px)</string>
+           <string>(Between 8px - 64px, width must equal height)</string>
           </property>
           <property name="alignment">
            <set>Qt::AlignmentFlag::AlignCenter</set>

@@ -412,7 +412,7 @@ void Model::handleHeightInput(int height){
 }
 
 void Model::handleSetup(){
-    if (widthValid && heightValid){
+    if (widthValid && heightValid && (canvasWidth == canvasHeight)){
 
         qDebug() << "Start!";
 
