@@ -72,6 +72,8 @@ void MainWindow::on_Load_Button_clicked()
     {
         emit loadFile(fileName);
     }
+}
+
 void MainWindow::handleSetupComplete(){
     // Disable setup window after setup complete
     ui->setupwindow->setEnabled(false);
