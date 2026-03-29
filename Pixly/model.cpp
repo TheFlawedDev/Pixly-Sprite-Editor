@@ -347,7 +347,7 @@ void Model::loadSspFile(QString fileName)
 
 void Model::colorButtonHandle()
 {
-    color = colorPicker.getColor().rgba();
+    color = colorPicker.getColor(Qt::white, nullptr, "Pick Color", QColorDialog::ShowAlphaChannel).rgba();
 }
 
 void Model::eyedropperButtonHandle()
