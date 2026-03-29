@@ -16,13 +16,5 @@ int main(int argc, char* argv[])
    Model model;
    MainWindow w(&model);
    w.show();
-    // ========================
-    // TEST setting a pixels color and returning the JSON string format.
-    // ========================
-   // Canvas testCanvas(2,2);
-
-    //testCanvas.setPixel(0,0,QColor(255, 0, 0, 127));
-    //testCanvas.toJson();
-
-    return a.exec();
+   return a.exec();
 }
