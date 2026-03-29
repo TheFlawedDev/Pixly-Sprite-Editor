@@ -24,9 +24,9 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     ui->companyName->setFont(pixelFont);
     // ui->Frame_Container->setFont(pixelFont);
 
-    foreach(QWidget *child, findChildren<QWidget*>()){
-        applyDropShadow(child);
-    }
+    // foreach(QWidget *child, findChildren<QWidget*>()){
+    //     applyDropShadow(child);
+    // }
     // ui->frame->setGraphicsEffect(shadowEffect);
     // ui->frame_4->setGraphicsEffect(shadowEffect);
 
