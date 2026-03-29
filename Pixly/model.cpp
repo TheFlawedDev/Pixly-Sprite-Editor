@@ -157,7 +157,19 @@ Model::Model(QObject* parent)
     fill = false;
     widthValid = false;
     heightValid = false;
-    canvasScale = 15;  
+    canvasWidth = 32;
+    canvasHeight = 32;
+    canvasScale = 15;
+    canvas = Canvas();
+    animationFrames.append(canvas);
+    currentFrameIndex = 0;
+    QTimer::singleShot(10, this, [this]() {
+        emit frameListUpdated(animationFrames.size(), currentFrameIndex);
+        qDebug() << "Custom signal emitted after delay!";
+    });
+    emit updateCanvasWidget(canvas.getImage());
+    curBrush = PAINT;
+    tiledMode = false;
 }
 
 void Model::startSetup()
@@ -419,11 +431,16 @@ void Model::handleSetup(){
     }
 }
 
-
+void Model::displayCanvas(const QImage& canvasData)
+{
+    if (tiledMode)
+    {
+        QImage canvasToDisplay(canvasWidth * 3, canvasHeight * 3, QImage::Format_ARGB32);
+        canvasToDisplay.fill(Qt::transparent);
         emit updateCanvasWidget(canvasToDisplay.scaled(canvasWidth * 3 * canvasScale, canvasHeight * 3 * canvasScale));
     }
     else
     {
-        emit updateCanvasWidget(canvasData.scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
+        emit updateCanvasWidget(canvas.getImage().scaled(canvasWidth * canvasScale, canvasHeight * canvasScale));
     }
 }

@@ -77,6 +77,8 @@ public slots:
 
     void handleRedoPressed();
 
+    void toggleTileMode();
+
     void handleWidthInput(int width);
 
     void handleHeightInput(int height);
@@ -133,6 +135,7 @@ private:
     QStack<QImage> undoStack;
     QStack<QImage> redoStack;
     bool fill;
+    bool tiledMode;
     bool widthValid;
     bool heightValid;
 
