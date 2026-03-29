@@ -68,7 +68,21 @@ QFrame{
     max-width: 100px; 
     max-height: 50px;
 }
-</string>
+
+QSlider#Burn_Dodge_Slider::groove:horizontal {
+    border: 1px solid rgba(30, 30, 30, 0.13);
+    height: 6px;
+    background-color: rgba(180, 180, 180, 0.8);
+    border-radius: 3px;
+}
+
+QSlider#Burn_Dodge_Slider::handle:horizontal {
+    background: rgb(74, 144, 226);
+    border: 1px solid rgb(40, 90, 143);
+    width: 16px;
+    margin: -5px 0;
+    border-radius: 8px;
+}</string>
     </property>
     <property name="frameShape">
      <enum>QFrame::Shape::Panel</enum>
@@ -354,12 +368,7 @@ border: 1px solid gray;
     border-image: url(:/UI-Custom-Design/blankbutton.png) 0 0 0 0 stretch stretch;
     background-color: transparent;
     border: none;
-}
-/*QFrame#Frame_Container QPushButton:pressed{
-	border-image: url(:/UI-Custom-Design/BurnDodgePressed.png) 0 0 0 0 stretch stretch;
-	background-color: transparent;
-	image: none;
-}*/</string>
+}</string>
     </property>
     <property name="frameShape">
      <enum>QFrame::Shape::StyledPanel</enum>
@@ -451,30 +460,102 @@ QPushButton#DeleteFrame_Button:pressed{
      </rect>
     </property>
     <property name="styleSheet">
-     <string notr="true">QFrame#Frame_Color_Preview QPushButton#Color_Button {
-	background-color: transparent;
+     <string notr="true">
+QFrame#Frame_Color_Preview {
+	background-color: rgb(249,249,247);
+    border: 2px solid rgb(30, 30, 30);
+    border-radius: 6px;
+}
+QPushButton#Color_Button {
+    background-color: transparent;
     border: none;
-
     min-width: 100px;
     min-height: 50px;
-    
     max-width: 100px; 
     max-height: 50px;
 }
-QFrame#Frame_Color_Preview QPushButton#Animation_Play_Button{
-	background-color: grey;
- 	min-width: 50px;
-    min-height: 20px;
-    max-width: 50px; 
-    max-height: 20px;
+QLabel#Animation_Label {
+    background-color: rgba(180, 180, 180, 0.15);
+    border: 2px solid rgba(85, 85, 85, 0.75);
+    border-radius: 4px;
+}
+QPushButton#Animation_Play_Button {
+	border-image: url(:/UI-Custom-Design/blankbutton.png) 0 0 0 0 stretch stretch;
+	background-color: transparent;
+	min-width: 30px;
+	min-height: 30px;
+	max-width: 35px;
+	max-height: 35px;
+	border: none;
+}
+
+QPushButton#Animation_Play_Button:hover {
+    border: 2px;
+}
+
+QPushButton#Animation_Play_Button:pressed {
+    border: 3px;
+}
+
+QSlider#Animation_Size_Slider::groove:horizontal {
+    border: 1px solid rgba(30, 30, 30, 0.13);
+    height: 6px;
+    background-color: rgba(180, 180, 180, 0.8);
+    border-radius: 3px;
+}
+
+QSlider#Animation_Size_Slider::handle:horizontal {
+    background: rgb(74, 144, 226);
+    border: 1px solid rgb(40, 90, 143);
+    width: 16px;
+    margin: -5px 0;
+    border-radius: 8px;
+}
+
+QLabel#FPS_Label {
+    color: black;
+    font-size: 14px;
+    font-weight: bold;
+    background-color: rgba(180, 180, 180, 0.10);
     border: none;
 }
-QFrame#Frame_Color_Preview QLabel#FPS_Label{
-	color: black;
+
+QDoubleSpinBox#FPS_SpinBox {
+    background-color: rgba(180, 180, 180, 0.75);
+    color: rgb(255, 255, 255);
+    border: 2px solid rgba(85, 85, 85,0.45);
+    border-radius: 4px;
+    padding: 4px;
+}
+
+QDoubleSpinBox#FPS_SpinBox:focus {
+    border: 2px solid rgb(74, 144, 226); 
+}
+
+QDoubleSpinBox#FPS_SpinBox QLineEdit {
+    color: rgb(255, 255, 255) !important;
+}
+
+QCheckBox {
+    color: black;
 	background-color: transparent;
-    max-width: 50px; 
-    max-height: 20px;
-    border: none;
+    font-size: 13px;
+    spacing: 2px;
+}
+QCheckBox::indicator {
+    background-color: rgba(180, 180, 180, 0.15);
+    border: 2px solid rgb(85, 85, 85);
+    border-radius: 4px;
+    width: 16px;
+    height: 16px;
+}
+
+QCheckBox::indicator:checked {
+    background-color: rgba(0, 245, 0, 0.85);
+    border: 2px solid rgb(74, 144, 226);
+}
+QCheckBox::indicator:hover {
+    background-color: rgba(0, 245, 0, 0.15);
 }</string>
     </property>
     <property name="frameShape">
@@ -509,9 +590,9 @@ QFrame#Frame_Color_Preview QLabel#FPS_Label{
     <widget class="QLabel" name="Animation_Label">
      <property name="geometry">
       <rect>
-       <x>20</x>
+       <x>13</x>
        <y>150</y>
-       <width>150</width>
+       <width>165</width>
        <height>150</height>
       </rect>
      </property>
@@ -544,9 +625,9 @@ border:25px black;
     <widget class="QSlider" name="Animation_Size_Slider">
      <property name="geometry">
       <rect>
-       <x>20</x>
+       <x>14</x>
        <y>310</y>
-       <width>160</width>
+       <width>165</width>
        <height>22</height>
       </rect>
      </property>
@@ -571,8 +652,8 @@ border:25px black;
       <rect>
        <x>20</x>
        <y>340</y>
-       <width>50</width>
-       <height>20</height>
+       <width>35</width>
+       <height>30</height>
       </rect>
      </property>
      <property name="styleSheet">
@@ -719,7 +800,6 @@ QPushButton#Done_Buton:hover {
 }
 
 QPushButton#Done_Buton:pressed {
-    background-color: rgb(40, 90, 143);
     border: 1px solid rgb(40, 90, 143);
 }
 QSpinBox, QSpinBox QLineEdit {
