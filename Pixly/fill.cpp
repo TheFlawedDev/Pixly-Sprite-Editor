@@ -117,7 +117,6 @@ vector<vector<int>> Fill::getPixelNeighbors(int x, int y)
         }
     }
 
-
     return neighbors;
 }
 

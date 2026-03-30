@@ -29,9 +29,8 @@ Model::Model(QObject* parent)
     animationFrames.append(canvas);
     currentFrameIndex = 0;
     QTimer::singleShot(10, this, [this]()
-                       {
+    {
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
-        qDebug() << "Custom signal emitted after delay!";
     });
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
     curBrush = PAINT;
@@ -250,7 +249,6 @@ QPixmap Model::stitchSpriteSheet()
 //========================================
 void Model::updateCanvas(int index)
 {
-        qDebug() << "Canvas index: " << index;
         currentFrameIndex = index;
         canvas = animationFrames[index];
         undoStack.clear();
@@ -447,8 +445,6 @@ void Model::handleRedoPressed()
 
 void Model::handleWidthInput(int width)
 {
-    qDebug() << "Width: " << width;
-
     if (width >= 8 && width <= 64)
     {
         canvasWidth = width;
@@ -458,8 +454,6 @@ void Model::handleWidthInput(int width)
 
 void Model::handleHeightInput(int height)
 {
-    qDebug() << "Height: " << height;
-
     if (height >= 8 && height <= 64)
     {
         canvasHeight = height;
@@ -471,8 +465,6 @@ void Model::handleSetup()
 {
     if (widthValid && heightValid && (canvasWidth == canvasHeight))
     {
-        qDebug() << "Start!";
-
         animationFrames.clear();
         currentFrameIndex = 0;
 
@@ -480,9 +472,8 @@ void Model::handleSetup()
         animationFrames.append(canvas);
 
         QTimer::singleShot(10, this, [this]()
-                           {
+        {
             emit frameListUpdated(animationFrames.size(), currentFrameIndex);
-            qDebug() << "Custom signal emitted after delay!";
         });
 
         emit spriteSheetUpdated(stitchSpriteSheet(), animationFrames.size()); // Signal to update animation
