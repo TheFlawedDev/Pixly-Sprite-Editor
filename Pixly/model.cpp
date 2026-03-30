@@ -42,7 +42,6 @@ Model::Model(QObject* parent)
 
     // Settings setup
     tiledMode = false;
-    spriteName = "sprite";
     widthValid = false;
     heightValid = false;
 }
@@ -51,11 +50,6 @@ void Model::startSetup()
 {
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
     emit setupIncomplete();
-}
-
-QString Model::getSpriteName()
-{
-    return spriteName;
 }
 
 void Model::handleInput(QPoint point)
@@ -284,11 +278,6 @@ void Model::saveSspFile(QString fileName)
 {
     QFile saveFile(fileName);
 
-    if (!saveFile.open(QIODevice::WriteOnly))
-    {
-        // emit // TODO: Couldn't open save file.
-    }
-
     QPixmap spriteSheet = stitchSpriteSheet();
     Canvas sheetCanvas{spriteSheet.width(), spriteSheet.height()};
     sheetCanvas.setImage(spriteSheet.toImage());
@@ -299,11 +288,6 @@ void Model::saveSspFile(QString fileName)
 void Model::loadSspFile(QString fileName)
 {
     QFile loadFile(fileName);
-
-    if (!loadFile.open(QIODevice::ReadOnly))
-    {
-        // emit // TODO: Couldn't open save file.
-    }
 
     QByteArray saveData = loadFile.readAll();
     QJsonDocument loadDoc(QJsonDocument::fromJson(saveData));

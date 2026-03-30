@@ -32,12 +32,6 @@ public:
      */
     void startSetup();
 
-    /**
-     * @brief getSpriteName Getter for sprite name.
-     * @return The sprite's name.
-     */
-    QString getSpriteName();
-
 public slots:
     /**
      * @brief handleInput Updates the model so canvas holds the correct input values.
@@ -247,7 +241,6 @@ private:
 
     // Settings
     bool tiledMode;
-    QString spriteName;
 
     // Other
     bool widthValid;
