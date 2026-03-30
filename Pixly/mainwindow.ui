@@ -546,6 +546,19 @@ QSlider#Animation_Size_Slider::handle:horizontal {
     margin: -5px 0;
     border-radius: 8px;
 }
+QSlider#Transparency_Slider::groove:horizontal {
+    border: 1px solid rgba(30, 30, 30, 0.13);
+    height: 6px;
+    background-color: rgba(180, 180, 180, 0.8);
+    border-radius: 3px;
+}
+QSlider#Transparency_Slider::handle:horizontal {
+    background: rgb(74, 144, 226);
+    border: 1px solid rgb(40, 90, 143);
+    width: 16px;
+    margin: -5px 0;
+    border-radius: 8px;
+}
 QLabel#FPS_Label {
     color: black;
     font-size: 14px;
@@ -562,10 +575,6 @@ QDoubleSpinBox#FPS_SpinBox {
 }
 QDoubleSpinBox#FPS_SpinBox:focus {
     border: 2px solid rgb(74, 144, 226); 
-}
-
-QDoubleSpinBox#FPS_SpinBox QLineEdit {
-    color: rgb(255, 255, 255) !important;
 }
 QCheckBox {
     color: black;
@@ -586,6 +595,9 @@ QCheckBox::indicator:checked {
 }
 QCheckBox::indicator:hover {
     background-color: rgba(0, 245, 0, 0.15);
+}
+QDoubleSpinBox#FPS_SpinBox QLineEdit {
+    color: rgb(255, 255, 255) !important;
 }</string>
     </property>
     <property name="frameShape">
@@ -2692,7 +2704,7 @@ QSpinBox, QSpinBox QLineEdit {
      <x>0</x>
      <y>0</y>
      <width>1000</width>
-     <height>21</height>
+     <height>33</height>
     </rect>
    </property>
   </widget>
