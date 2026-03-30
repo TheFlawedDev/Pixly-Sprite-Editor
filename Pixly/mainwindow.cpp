@@ -190,7 +190,6 @@ void MainWindow::on_Save_Button_clicked()
 
 void MainWindow::Sync_Frame_Buttons(int totalFrames, int activeIndex)
 {
-    qDebug()<< "Rebuilding Frame_Container";
     // Clear the frame container
     QLayoutItem *item;
     while ((item = ui->Frame_Container->layout()->takeAt(0)) != nullptr) {
