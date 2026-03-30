@@ -73,7 +73,6 @@ void Model::handleInput(QPoint point)
         break;
     case ERASE:
         canvas.setPixel(x, y, qRgba(0,0,0,0));
-        qDebug() << "Erase";
         break;
     case FILL:
         Fill(canvasWidth, canvasHeight, color).fill(x, y, canvas);
@@ -105,7 +104,6 @@ void Model::handleInput(QPoint point)
         canvas.setPixel(x, y, qRgb(red, green, blue));
         break;
     }
-    //dodge
     case DODGE:
     {
         QRgb colorToDodge = canvas.getPixel(x, y);
@@ -348,6 +346,9 @@ void Model::loadSspFile(QString fileName)
     canvas = animationFrames[0];
     currentFrameIndex = 0;
 
+    canvasWidth = canvas.getWidth();
+    canvasHeight = canvas.getHeight();
+
     displayCanvas(canvas.getImage());
     emit spriteSheetUpdated(stitchSpriteSheet(), animationFrames.size()); // Signal to update animation
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
@@ -355,9 +356,6 @@ void Model::loadSspFile(QString fileName)
 
     undoStack.clear();
     redoStack.clear();
-
-    canvasWidth = canvas.getWidth();
-    canvasHeight = canvas.getHeight();
 }
 
 //========================================
