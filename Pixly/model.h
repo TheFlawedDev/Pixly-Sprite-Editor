@@ -141,25 +141,26 @@ public slots:
     void handleRedoPressed();
 
     /**
-     * @brief handleWidthInput
-     * @param width
+     * @brief handleWidthInput Takes the given int and assigns it to be the canvas width.
+     * @param width int representing number of pixels wide
      */
     void handleWidthInput(int width);
 
     /**
-     * @brief handleHeightInput
-     * @param height
+     * @brief handleHeightInput Takes the given int and assigns it to tbe the canvas height.
+     * @param height int representing number of pixels tall
      */
     void handleHeightInput(int height);
 
     /**
-     * @brief handleSetup
+     * @brief handleSetup Validates the dimensions are square (height = width), then resets animation frames creates a new canvas,
+     *        and intializes first frame.
      */
     void handleSetup();
 
     /**
-     * @brief handleTransparencySlider
-     * @param value
+     * @brief handleTransparencySlider Based on the range of 0-255 update the alpha value of the currently selected color.
+     * @param value int value representing transparency from 0-255
      */
     void handleTransparencySlider(int value);
 
@@ -193,18 +194,18 @@ signals:
     void frameListUpdated(int totalFrames, int activeIndex);
 
     /**
-     * @brief colorSelectedSignal
-     * @param color
+     * @brief colorSelectedSignal Signals the View that a new color has been selected to paint with.
+     * @param color RGBA values of current color selected
      */
     void colorSelectedSignal(QRgb color);
 
     /**
-     * @brief setupIncomplete
+     * @brief setupIncomplete Signal to be emitted initially before canvas size has been selected.
      */
     void setupIncomplete();
 
     /**
-     * @brief setupComplete
+     * @brief setupComplete Signal to be emitted after canvas size has been selected.
      */
     void setupComplete();
 
