@@ -18,13 +18,18 @@
 Model::Model(QObject* parent)
     : QObject(parent)
 {
-    color = qRgba(0, 0, 0, 255);
-    widthValid = false;
-    heightValid = false;
+    // Canvas setup
     canvasWidth = 32;
     canvasHeight = 32;
     canvasScale = 15;
     canvas = Canvas();
+
+    // Tool setup
+    color = qRgba(0, 0, 0, 255);
+    curBrush = PAINT;
+    burnDodgeAmount = 3;
+
+    // Animation setup
     animationFrames.append(canvas);
     currentFrameIndex = 0;
     QTimer::singleShot(10, this, [this]()
@@ -32,13 +37,14 @@ Model::Model(QObject* parent)
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
     });
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
-    curBrush = PAINT;
-    burnDodgeAmount = 3;
+
     displayCanvas(canvas.getImage());
 
-    curBrush = PAINT;
+    // Settings setup
     tiledMode = false;
     spriteName = "sprite";
+    widthValid = false;
+    heightValid = false;
 }
 
 void Model::startSetup()

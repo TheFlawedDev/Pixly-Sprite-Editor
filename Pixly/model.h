@@ -112,17 +112,17 @@ public slots:
     void dodgeBurnSliderHandle(int size);
 
     /**
-     * @brief onFillToggle
+     * @brief onFillToggle Sets current brush (curBrush) to FILL.
      */
     void onFillToggle();
 
     /**
-     * @brief onBrushToggle
+     * @brief onBrushToggle Sets current brush (curBrush) to PAINT.
      */
     void onBrushToggle();
 
     /**
-     * @brief onEraseToggle
+     * @brief onEraseToggle Sets current brush (curBrush) to ERASE.
      */
     void onEraseToggle();
 
@@ -177,8 +177,9 @@ signals:
     void updateCanvasWidget(QImage image);
 
     /**
-     * @brief updateAnimationBase
-     * @param baseImage
+     * @brief updateAnimationBase Signals the view that the image to display for the animation preview, when not animating,
+     * has changed.
+     * @param baseImage The new static image to display for the animation preview.
      */
     void updateAnimationBase(QPixmap baseImage);
 
@@ -186,7 +187,7 @@ signals:
      * @brief spriteSheetUpdated Signals to View a sprite sheet update, allowing
      * animation to be updated with the current canvas.
      * @param spriteSheet The updated sprite sheet.
-     * @param frameCount The frames in the spritersheet.
+     * @param frameCount The frames in the spritesheet.
      */
     void spriteSheetUpdated(QPixmap spriteSheet, int frameCount);
 
