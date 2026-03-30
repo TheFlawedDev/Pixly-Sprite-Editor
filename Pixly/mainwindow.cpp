@@ -2,6 +2,7 @@
  * @brief Implementation of mainwindow
  * @date 3/29/2026
  * @authors Team
+ * Checked by Petros Flagg
  */
 
 #include "mainwindow.h"
@@ -102,7 +103,8 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-void MainWindow::handleSetupComplete(){
+void MainWindow::handleSetupComplete()
+{
     // Disable setup window after setup complete
     ui->setupwindow->setEnabled(false);
     ui->setupwindow->setVisible(false);
@@ -133,7 +135,8 @@ void MainWindow::handleSetupComplete(){
 
 }
 
-void MainWindow::handleSetupIncomplete(){
+void MainWindow::handleSetupIncomplete()
+{
     // Disable workspace before setup complete
     ui->workspace->setEnabled(false);
     ui->workspace->setVisible(false);
@@ -172,7 +175,8 @@ void MainWindow::on_Load_Button_clicked()
 }
 
 
-void MainWindow::on_Save_Button_clicked(){
+void MainWindow::on_Save_Button_clicked()
+{
 
     QString fileName = QFileDialog::getSaveFileName(this, tr("Save .ssp File"),
                                                     QStandardPaths::writableLocation(QStandardPaths::DownloadLocation) + "/sprite", // TODO: put project name for preview
@@ -217,7 +221,8 @@ void MainWindow::Sync_Frame_Buttons(int totalFrames, int activeIndex)
     }
 }
 
-void MainWindow::Sprite_Sheet_Updated(QPixmap spritesheet, int frameCount){
+void MainWindow::Sprite_Sheet_Updated(QPixmap spritesheet, int frameCount)
+{
     if (animation != nullptr) {
             delete animation;
     }
@@ -230,7 +235,8 @@ void MainWindow::Sprite_Sheet_Updated(QPixmap spritesheet, int frameCount){
     animation->resetAnimation();
 }
 
-void MainWindow::Sprite_Size_Slider_Moved(int size){
+void MainWindow::Sprite_Size_Slider_Moved(int size)
+{
     animationScaling = size / 10.0;
     if (animation != nullptr){
         animation->setScaling(animationScaling);
@@ -238,20 +244,23 @@ void MainWindow::Sprite_Size_Slider_Moved(int size){
     }
 }
 
-void MainWindow::Sprite_Play_Button_Pressed(){
+void MainWindow::Sprite_Play_Button_Pressed()
+{
     if (animation != nullptr){
         animation->resetAnimation();
         animation->animate(0, 1.0, animationLooping);
     }
 }
 
-void MainWindow::Base_Image_Updated(QPixmap baseImage){
+void MainWindow::Base_Image_Updated(QPixmap baseImage)
+{
     if (animation != nullptr){
         animation->setBaseImage(new QPixmap(baseImage));
     }
 }
 
-void MainWindow::Sprite_FPS_Changed(float fps){
+void MainWindow::Sprite_FPS_Changed(float fps)
+{
     animationDuration = 1000.0 / fps;
     if (animation != nullptr){
         animation->resetAnimation();
@@ -259,7 +268,8 @@ void MainWindow::Sprite_FPS_Changed(float fps){
     }
 }
 
-void MainWindow::Sprite_Looping_Set(bool looping){
+void MainWindow::Sprite_Looping_Set(bool looping)
+{
     animationLooping = looping;
     if (!looping && animation != nullptr){
         animation->resetAnimation();
@@ -280,7 +290,8 @@ void MainWindow::on_Dodge_Button_clicked()
 {
     emit dodgeSignal();
 }
-void MainWindow::applyDropShadow(QWidget* widget){
+void MainWindow::applyDropShadow(QWidget* widget)
+{
     QGraphicsDropShadowEffect* shadowEffect = new QGraphicsDropShadowEffect();
     shadowEffect->setBlurRadius(10);
     shadowEffect->setOffset(3,5);
@@ -297,8 +308,5 @@ void MainWindow::on_Height_Input_valueChanged(int height)
     emit heightSignal(height);
 }
 
-void MainWindow::on_Done_Buton_clicked()
-{
-    emit setupSignal();
-}
+
 
