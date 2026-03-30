@@ -196,6 +196,7 @@ void Model::handleScrollInput(int scrollAmount)
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
     displayCanvas(canvas.getImage());
 }
+
 void Model::addFrame()
 {
     // Return if the size exceeds 8 items.
@@ -216,6 +217,7 @@ void Model::addFrame()
     displayCanvas(canvas.getImage());
     emit frameListUpdated(animationFrames.size(), currentFrameIndex); // Signal model to add frame button.
 }
+
 QPixmap Model::stitchSpriteSheet()
 {
     int spriteSheetSize = canvasWidth * (animationFrames.size()); // Get the size of the new spritesheet.
@@ -233,6 +235,7 @@ QPixmap Model::stitchSpriteSheet()
     painter.end();
     return fullImage;
 }
+
 void Model::updateCanvas(int index)
 {
         currentFrameIndex = index;
@@ -245,6 +248,7 @@ void Model::updateCanvas(int index)
 
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
 }
+
 void Model::deleteCurrentFrame()
 {
     // Prevent deleting the very last frame.
@@ -274,6 +278,7 @@ void Model::deleteCurrentFrame()
     displayCanvas(canvas.getImage());
     emit frameListUpdated(animationFrames.size(), currentFrameIndex);
 }
+
 void Model::saveSspFile(QString fileName)
 {
     QFile saveFile(fileName);
@@ -287,6 +292,7 @@ void Model::saveSspFile(QString fileName)
     QJsonObject jsonCanvas{sheetCanvas.toJson(animationFrames.count())};
     saveFile.write(QJsonDocument(jsonCanvas).toJson());
 }
+
 void Model::loadSspFile(QString fileName)
 {
     QFile loadFile(fileName);
@@ -327,50 +333,61 @@ void Model::loadSspFile(QString fileName)
     undoStack.clear();
     redoStack.clear();
 }
+
 void Model::colorButtonHandle()
 {
     color = colorPicker.getColor(Qt::white, nullptr, "Pick Color", QColorDialog::ShowAlphaChannel).rgba();
     emit colorSelectedSignal(color);
 }
+
 void Model::eyedropperButtonHandle()
 {
     curBrush = EYEDROPPER;
 }
+
 void Model::burnButtonHandle()
 {
     curBrush =  BURN;
 }
+
 void Model::dodgeButtonHandle()
 {
     curBrush = DODGE;
 }
+
 void Model::dodgeBurnSliderHandle(int size)
 {
     burnDodgeAmount = size;
 }
+
 void Model::onFillToggle()
 {
     curBrush = FILL;
 }
+
 void Model::onBrushToggle()
 {
     curBrush = PAINT;
 }
+
 void Model::onEraseToggle()
 {
     curBrush = ERASE;
 }
+
 void Model::toggleTiledMode()
 {
     tiledMode = !tiledMode;
 
     displayCanvas(canvas.getImage());
 }
+
 void Model::handleAction()
 {
     undoStack.push(canvas.getImage());
     redoStack.clear();
 }
+
 void Model::handleUndoPressed()
 {
     if(undoStack.isEmpty())
@@ -386,6 +403,7 @@ void Model::handleUndoPressed()
 
     displayCanvas(canvas.getImage());
 }
+
 void Model::handleRedoPressed()
 {
     if(redoStack.isEmpty())
@@ -401,6 +419,7 @@ void Model::handleRedoPressed()
 
     displayCanvas(canvas.getImage());
 }
+
 void Model::handleWidthInput(int width)
 {
     if (width >= 8 && width <= 64)
@@ -409,6 +428,7 @@ void Model::handleWidthInput(int width)
         widthValid = true;
     }
 }
+
 void Model::handleHeightInput(int height)
 {
     if (height >= 8 && height <= 64)
@@ -417,6 +437,7 @@ void Model::handleHeightInput(int height)
         heightValid = true;
     }
 }
+
 void Model::handleSetup()
 {
     if (widthValid && heightValid && (canvasWidth == canvasHeight))
@@ -437,10 +458,12 @@ void Model::handleSetup()
         displayCanvas(canvas.getImage());
     }
 }
+
 void Model::handleTransparencySlider(int value)\
 {
     color = qRgba(qRed(color), qGreen(color), qBlue(color), value);
 }
+
 void Model::displayCanvas(const QImage& canvasData)
 {
     if (tiledMode)
