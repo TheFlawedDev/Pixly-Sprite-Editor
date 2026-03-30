@@ -1,9 +1,8 @@
 /**
- * Authors: Benjamin Lingwall & Jorge Velazquez
- * 3/2026
- *
- * Represents an individual animation.
- *
+ * @brief Represents an individual animation.
+ * @date 3/30/2026
+ * @author Benjamin Lingwall and Jorge Velazquez
+ * Reviewed by: [name]
  */
 
 #ifndef ANIMATION_H
@@ -31,7 +30,7 @@ public:
      * @param parent The QT parent.
      */
 
-    explicit Animation(QPixmap* spritesheet, QLabel *targetLabel, int frames, float duration, float scaleFactor, QWidget *parent);
+    explicit Animation(QPixmap* spriteSheet, QLabel* targetLabel, int frames, float duration, float scaleFactor, QWidget* parent);
 
 
     // explicit Animation(Animation& oldAnimation);
@@ -55,11 +54,11 @@ public:
 
     void resetAnimation();
 
-    void setBaseImage(QPixmap* base);
+    void setBaseImage(QPixmap* baseImage);
 
 private:
 
-    void loadSpriteSheetFromPixmaps(QPixmap* spritesheet);
+    void loadSpriteSheetFromPixmaps(QPixmap* spriteSheet);
 
 
 
@@ -91,13 +90,8 @@ private:
     vector<QTimer*> timers;
 
     vector<float> durations;
-
-    QString filepath;
     
     float scaleFactor;
-
-private slots:
-signals:
 };
 
 #endif // ANIMATION_H
