@@ -21,6 +21,7 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
 {
     ui->setupUi(this);
 
+    // Style ui's appearance
     int fontId = QFontDatabase::addApplicationFont(":/UI-Custom-Design/Retro_Gaming.ttf");
     QString fontFamily = QFontDatabase::applicationFontFamilies(fontId).first();
     QFont pixelFont(fontFamily,32);
@@ -34,52 +35,54 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     applyDropShadow(ui->frame);
     applyDropShadow(ui->workspace);
 
+    // Initialize transparancy ui data
+    ui->Transparency_Slider->setRange(0, 255);  // min = 0, max = 255
+    ui->Transparency_Slider->setValue(255);     // default value
 
+    // Initialize workspace and workspace settings
     workspace = new Workspace(ui->workspace);
     workspace->setGeometry(0, 0, ui->workspace->width(), ui->workspace->height());
     workspace->show();
+
+    // Initialize animation and animation settings
     animation = nullptr;
     animationSheet = nullptr;
     animationDuration = 1000.0 / ui->FPS_SpinBox->value();
     animationScaling = ui->Animation_Size_Slider->value() / 10.0;
     animationLooping = false;
 
-    // View -> Model
+    // View (file save/load) -> Model
+    connect(this, &MainWindow::saveFile, model, &Model::saveSspFile);
+    connect(this, &MainWindow::loadFile, model, &Model::loadSspFile);
+
+    // View (Workspace) -> Model
     connect(workspace, &Workspace::canvasInput, model, &Model::handleInput);
     connect(workspace, &Workspace::canvasHover, model, &Model::handleHover);
     connect(workspace, &Workspace::scrollInput, model, &Model::handleScrollInput);
-    connect(ui->Color_Button, &QPushButton::clicked, model, &Model::colorButtonHandle);
-    connect(ui->NewFrame_Button, &QPushButton::clicked, model, &Model::addFrame);
-    connect(this, &MainWindow::frameSelectedByUser, model, &Model::updateCanvas);
     connect(workspace, &Workspace::actionStarted, model, &Model::handleAction);
+
+    // View (tools) -> Model
+    connect(ui->Color_Button, &QPushButton::clicked, model, &Model::colorButtonHandle);
     connect(ui->Undo_Button, &QPushButton::clicked, model, &Model::handleUndoPressed);
     connect(ui->Redo_Button, &QPushButton::clicked, model, &Model::handleRedoPressed);
     connect(ui->Eyedropper_Button, &QPushButton::clicked, model, &Model::eyedropperButtonHandle);
     connect(ui->Fill_Button, &QPushButton::clicked, model, &Model::onFillToggle);
     connect(ui->Brush_Button, &QPushButton::clicked, model, &Model::onBrushToggle);
     connect(ui->Erase_Button, &QPushButton::clicked, model, &Model::onEraseToggle);
-    connect(ui->DeleteFrame_Button, &QPushButton::clicked, model, &Model::deleteCurrentFrame);
     connect(ui->Burn_Button, &QPushButton::clicked, model, &Model::burnButtonHandle);
     connect(ui->Dodge_Button, &QPushButton::clicked, model, &Model::dodgeButtonHandle);
+    connect(ui->Tile_Button, &QPushButton::clicked, model, &Model::toggleTiledMode);
     connect(ui->Burn_Dodge_Slider, &QSlider::sliderMoved, model, &Model::dodgeBurnSliderHandle);
     connect(ui->Transparency_Slider, &QSlider::sliderMoved, model, &Model::handleTransparencySlider);
-    ui->Transparency_Slider->setRange(0, 255);  // min = 0, max = 255
-    ui->Transparency_Slider->setValue(255);     // default value
 
-    connect(model, &Model::spriteSheetUpdated, this, &MainWindow::Sprite_Sheet_Updated);
-    connect(ui->Animation_Size_Slider, &QSlider::sliderMoved, this, &MainWindow::Sprite_Size_Slider_Moved);
+    // View (animation) -> Model
+    connect(ui->NewFrame_Button, &QPushButton::clicked, model, &Model::addFrame);
+    connect(ui->DeleteFrame_Button, &QPushButton::clicked, model, &Model::deleteCurrentFrame);
     connect(ui->Animation_Play_Button, &QPushButton::clicked, this, &MainWindow::Sprite_Play_Button_Pressed);
+    connect(ui->Animation_Size_Slider, &QSlider::sliderMoved, this, &MainWindow::Sprite_Size_Slider_Moved);
     connect(ui->FPS_SpinBox, &QDoubleSpinBox::valueChanged, this, &MainWindow::Sprite_FPS_Changed);
     connect(ui->Looping_Checkbox, &QCheckBox::clicked, this, &MainWindow::Sprite_Looping_Set);
-
-    // Model -> View
-    connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
-    connect(model, &Model::updateAnimationBase, this, &MainWindow::Base_Image_Updated);
-    // connect(model, &Model::colorSelectedSignal, this, &MainWindow::on_Color_Button_clicked);
-    connect(model, &Model::frameListUpdated, this, &MainWindow::Sync_Frame_Buttons);
-    connect(ui->Tile_Button, &QPushButton::clicked, model, &Model::toggleTiledMode);
-    connect(this, &MainWindow::saveFile, model, &Model::saveSspFile);
-    connect(this, &MainWindow::loadFile, model, &Model::loadSspFile);
+    connect(this, &MainWindow::frameSelectedByUser, model, &Model::updateCanvas);
 
     // Setup
     connect(ui->Width_Input, &QSpinBox::valueChanged, model, &Model::handleWidthInput);
@@ -89,13 +92,15 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     // Model -> View
     connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
     connect(model, &Model::frameListUpdated, this, &MainWindow::Sync_Frame_Buttons);
-
     connect(model, &Model::setupIncomplete, this, &MainWindow::handleSetupIncomplete);
     connect(model, &Model::setupComplete, this, &MainWindow::handleSetupComplete);
+    connect(model, &Model::updateCanvasWidget, workspace, &Workspace::updateDisplay);
+    connect(model, &Model::updateAnimationBase, this, &MainWindow::Base_Image_Updated);
+    connect(model, &Model::spriteSheetUpdated, this, &MainWindow::Sprite_Sheet_Updated);
+    connect(model, &Model::frameListUpdated, this, &MainWindow::Sync_Frame_Buttons);
 
 
     model->startSetup();
-
 }
 
 MainWindow::~MainWindow()
@@ -222,10 +227,12 @@ void MainWindow::Sync_Frame_Buttons(int totalFrames, int activeIndex)
 
 void MainWindow::Sprite_Sheet_Updated(QPixmap spritesheet, int frameCount)
 {
-    if (animation != nullptr) {
+    if (animation != nullptr)
+    {
             delete animation;
     }
-    if (animationSheet != nullptr) {
+    if (animationSheet != nullptr)
+    {
             delete animationSheet;
     }
 
@@ -237,7 +244,8 @@ void MainWindow::Sprite_Sheet_Updated(QPixmap spritesheet, int frameCount)
 void MainWindow::Sprite_Size_Slider_Moved(int size)
 {
     animationScaling = size / 10.0;
-    if (animation != nullptr){
+    if (animation != nullptr)
+    {
         animation->setScaling(animationScaling);
         animation->resetAnimation();
     }
@@ -245,7 +253,8 @@ void MainWindow::Sprite_Size_Slider_Moved(int size)
 
 void MainWindow::Sprite_Play_Button_Pressed()
 {
-    if (animation != nullptr){
+    if (animation != nullptr)
+    {
         animation->resetAnimation();
         animation->animate(0, 1.0, animationLooping);
     }
@@ -253,7 +262,8 @@ void MainWindow::Sprite_Play_Button_Pressed()
 
 void MainWindow::Base_Image_Updated(QPixmap baseImage)
 {
-    if (animation != nullptr){
+    if (animation != nullptr)
+    {
         animation->setBaseImage(new QPixmap(baseImage));
     }
 }
@@ -261,7 +271,8 @@ void MainWindow::Base_Image_Updated(QPixmap baseImage)
 void MainWindow::Sprite_FPS_Changed(float fps)
 {
     animationDuration = 1000.0 / fps;
-    if (animation != nullptr){
+    if (animation != nullptr)
+    {
         animation->resetAnimation();
         animation->setFramesDuration(animationDuration);
     }
@@ -270,7 +281,8 @@ void MainWindow::Sprite_FPS_Changed(float fps)
 void MainWindow::Sprite_Looping_Set(bool looping)
 {
     animationLooping = looping;
-    if (!looping && animation != nullptr){
+    if (!looping && animation != nullptr)
+    {
         animation->resetAnimation();
     }
 }
@@ -306,6 +318,3 @@ void MainWindow::on_Height_Input_valueChanged(int height)
 {
     emit heightSignal(height);
 }
-
-
-

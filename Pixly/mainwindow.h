@@ -2,6 +2,7 @@
  * @brief A QMainWindow that displays the entire sprite editor
  * @date 3/29/2026
  * @authors Team
+ * Checked by Petros Flagg
  */
 
 #ifndef MAINWINDOW_H
@@ -69,7 +70,7 @@ private:
     float animationScaling;
     /**
      * @brief animationLooping
-     * Whether or not the animation is looping or not.
+     * Whether the animation is looping or not.
      */
     bool animationLooping;
     /**
@@ -143,41 +144,32 @@ public slots:
     void Sprite_Sheet_Updated(QPixmap spritesheet, int frameCount);
 
     /**
-     * @brief Sprite_Size_Slider_Moved
-     * @param size
-     *
-     * Changes the size of the sprite.
+     * @brief Sprite_Size_Slider_Moved Resizes the animation preview.
+     * @param size The new size setting from the slider.
      */
     void Sprite_Size_Slider_Moved(int size);
 
     /**
-     * @brief Sprite_FPS_Changed
-     * @param fps
-     *
-     * Changes the FPS of the animation preview.
+     * @brief Sprite_FPS_Changed Changes the FPS of the animation preview.
+     * @param fps The new fps.
      */
     void Sprite_FPS_Changed(float fps);
 
     /**
-     * @brief Sprite_Looping_Set
-     * @param looping
-     *
-     * Allows for looping of the animation.
+     * @brief Sprite_Looping_Set Sets whether an animation loops or not.
+     * Also stops a currently looping animation if set to false.
+     * @param looping If the animation should loop or not.
      */
     void Sprite_Looping_Set(bool looping);
 
     /**
-     * @brief Sprite_Play_Button_Pressed
-     *
-     * Plays the animation currently contained in the sprites.
+     * @brief Sprite_Play_Button_Pressed Plays the animation currently contained in the sprites.
      */
     void Sprite_Play_Button_Pressed();
 
     /**
-     * @brief Base_Image_Updated
-     * @param baseImage
-     *
-     * Updated the base image of the sprite that's previewed.
+     * @brief Base_Image_Updated Updates the base image of the sprite that's previewed in response to the model.
+     * @param baseImage The new static image to display.
      */
     void Base_Image_Updated(QPixmap baseImage);
 
