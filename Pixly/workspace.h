@@ -54,14 +54,43 @@ signals:
     void canvasHover(QPoint point);
 
 protected:
+    /**
+     * @brief mousePressEvent Handles left mouse press and begins a canvas action.
+     *
+     * Emits actionStarted, converts the cursor postion to a coordinates,
+     * emits canvasInput, and then activates left-click drawing.
+     *
+     * @param event Left click, that stores position on canvas
+     */
     void mousePressEvent(QMouseEvent* event) override;
 
+    /**
+     * @brief mouseMoveEvent Handles mouse movement and updats canvas interaction.
+     *
+     * Converts cursor position to canvas coordinates, emits canvasInpur during
+     * left-click moving, and always emits canvasHover.
+     *
+     * @param event Position moving on canvas
+     */
     void mouseMoveEvent(QMouseEvent* event) override;
 
+    /**
+     * @brief mouseReleaseEvent Handles left mouse release and ends drawing.
+     *
+     * @param event Left click release, that stores position on canvs
+     */
     void mouseReleaseEvent(QMouseEvent* event) override;
 
+    /**
+     * @brief wheelEvent Handles mouse wheel input for zooming
+     * @param event Scroll of mouse wheel
+     */
     void wheelEvent(QWheelEvent* event) override;
 
+    /**
+     * @brief paintEvent Renders the workspace and centered display image
+     * @param event Drawing
+     */
     void paintEvent(QPaintEvent* event) override;
 
 private:
