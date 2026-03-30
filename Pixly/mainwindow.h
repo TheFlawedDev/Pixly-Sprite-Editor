@@ -198,13 +198,6 @@ public slots:
     void on_Height_Input_valueChanged(int arg1);
 
     /**
-     * @brief on_Done_Buton_clicked
-     *
-     * User has completed the sprite loading process.
-     */
-    void on_Done_Buton_clicked();
-
-    /**
      * @brief handleSetupComplete
      *
      * Handles setup of the sprite editor.
