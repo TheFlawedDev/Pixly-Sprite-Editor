@@ -103,7 +103,6 @@ void Model::handleInput(QPoint point)
         canvas.setPixel(x, y, qRgb(red, green, blue));
         break;
     }
-    //dodge
     case DODGE:
     {
         QRgb colorToDodge = canvas.getPixel(x, y);
@@ -325,7 +324,10 @@ void Model::loadSspFile(QString fileName)
     QJsonDocument loadDoc(QJsonDocument::fromJson(saveData));
     QJsonObject jsonData = loadDoc.object();
 
-    int frameCount = jsonData.value("frames").toInt();
+    int frameCount = 1;
+    if (jsonData.contains("frames")){
+        frameCount = jsonData.value("frames").toInt();
+    }
     int frameHeight = jsonData.value("height").toInt();
     int frameWidth = jsonData.value("width").toInt() / frameCount;
 
@@ -342,6 +344,9 @@ void Model::loadSspFile(QString fileName)
     canvas = animationFrames[0];
     currentFrameIndex = 0;
 
+    canvasWidth = canvas.getWidth();
+    canvasHeight = canvas.getHeight();
+
     displayCanvas(canvas.getImage());
     emit spriteSheetUpdated(stitchSpriteSheet(), animationFrames.size()); // Signal to update animation
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
@@ -349,9 +354,6 @@ void Model::loadSspFile(QString fileName)
 
     undoStack.clear();
     redoStack.clear();
-
-    canvasWidth = canvas.getWidth();
-    canvasHeight = canvas.getHeight();
 }
 
 //========================================
