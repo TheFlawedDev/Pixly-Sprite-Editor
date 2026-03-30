@@ -188,6 +188,8 @@ private:
 
     Canvas canvas;
 
+    QPoint lastPoint;
+
     // List of all the frames(Canvas)
     QList<Canvas> animationFrames;
 
@@ -210,6 +212,8 @@ private:
     bool widthValid;
 
     bool heightValid;
+
+    bool lmClicked;
 
     // Helper method to stitch Canvas together for animation
     void stitchSpriteSheet();

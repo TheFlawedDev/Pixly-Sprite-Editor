@@ -56,20 +56,70 @@ QString Model::getSpriteName()
 
 void Model::handleInput(QPoint point)
 {
-    int x = point.x() / canvasScale;
-    int y = point.y() / canvasScale;
+    int rawX = point.x() / canvasScale;
+    int rawY = point.y() / canvasScale;
+
+    int x = rawX;
+    int y = rawY;
 
     if (tiledMode)
     {
-        x %= canvas.getWidth();
-        y %= canvas.getHeight();
+        int w = canvas.getWidth();
+        int h = canvas.getHeight();
+
+        // wrap for drawing
+        x %= w;
+        y %= h;
+
+        if (x < 0) x += w;
+        if (y < 0) y += h;
+
+        // detect crossing tile boundary in RAW space
+        int dx = rawX - lastPoint.x();
+        int dy = rawY - lastPoint.y();
+
+        if (abs(dx) >= w || abs(dy) >= h)
+        {
+            lmClicked = false;
+        }
     }
+
+    int dx = rawX - lastPoint.x();
+    int dy = rawY - lastPoint.y();
+
+    int steps = std::max(abs(dx), abs(dy));
+    if (steps == 0) steps = 1;
 
     //TODO Do brush handling here
     switch (curBrush){
     //paint
     case PAINT:
         canvas.setPixel(x, y, color);
+
+        if (lmClicked)
+        {
+            for (int i = 0; i <= steps; i++)
+            {
+                float t = i / (float)steps;
+
+                // interpolate in RAW space
+                int px = lastPoint.x() + t * dx;
+                int py = lastPoint.y() + t * dy;
+
+                // wrap only when drawing
+                if (tiledMode)
+                {
+                    px %= canvas.getWidth();
+                    py %= canvas.getHeight();
+
+                    if (px < 0) px += canvas.getWidth();
+                    if (py < 0) py += canvas.getHeight();
+                }
+
+                canvas.setPixel(px, py, color);
+            }
+        }
+
         break;
     //erase
     case ERASE:
@@ -138,6 +188,9 @@ void Model::handleInput(QPoint point)
     }
     animationFrames[currentFrameIndex] = canvas;
     stitchSpriteSheet();// after canvas pixels have been update the spritesheet must be update also. DONT REMOVE!
+
+    lastPoint = QPoint(rawX, rawY);
+    lmClicked = true;
 
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
     displayCanvas(canvas.getImage());
@@ -392,6 +445,7 @@ void Model::handleAction()
 {
     undoStack.push(canvas.getImage());
     redoStack.clear();
+    lmClicked = false;
 }
 
 void Model::handleUndoPressed()
