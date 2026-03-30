@@ -68,14 +68,12 @@ QFrame{
     max-width: 100px; 
     max-height: 50px;
 }
-
 QSlider#Burn_Dodge_Slider::groove:horizontal {
     border: 1px solid rgba(30, 30, 30, 0.13);
     height: 6px;
     background-color: rgba(180, 180, 180, 0.8);
     border-radius: 3px;
 }
-
 QSlider#Burn_Dodge_Slider::handle:horizontal {
     background: rgb(74, 144, 226);
     border: 1px solid rgb(40, 90, 143);
@@ -105,12 +103,15 @@ QSlider#Burn_Dodge_Slider::handle:horizontal {
     background-color: transparent;
     border: none;
 }
-
+QPushButton#Load_Button:hover {
+    border: 2px;
+}
 QPushButton#Load_Button:pressed{
 	border-image: url(:/UI-Custom-Design/loadpress.png) 0 0 0 0 stretch stretch;
 	background-color: transparent;
 	image: none;
-}</string>
+}
+</string>
        </property>
        <property name="text">
         <string/>
@@ -124,6 +125,9 @@ QPushButton#Load_Button:pressed{
     border-image: url(:/UI-Custom-Design/save.png) 0 0 0 0 stretch stretch;
     background-color: transparent;
     border: none;
+}
+QPushButton#Save_Button:hover {
+    border: 2px;
 }
 QPushButton#Save_Button:pressed{
 	border-image: url(:/UI-Custom-Design/savepress.png) 0 0 0 0 stretch stretch;
@@ -143,6 +147,9 @@ QPushButton#Save_Button:pressed{
     border-image: url(:/UI-Custom-Design/Undo.png) 0 0 0 0 stretch stretch;
     background-color: transparent;
     border: none;
+}
+QPushButton#Undo_Button:hover {
+    border: 2px;
 }
 QPushButton#Undo_Button:pressed{
 	border-image: url(:/UI-Custom-Design/undoPrssed.png) 0 0 0 0 stretch stretch;
@@ -164,7 +171,9 @@ QPushButton#Undo_Button:pressed{
     border: none;
 	image: none;
 }
-
+QPushButton#Redo_Button:hover {
+    border: 2px;
+}
 QPushButton#Redo_Button:pressed{
 	border-image: url(:/UI-Custom-Design/redopressd.png) 0 0 0 0 stretch stretch;
 	background-color: transparent;
@@ -190,6 +199,9 @@ QPushButton#Redo_Button:pressed{
     background-color: transparent;
     border: none;
 }
+QPushButton#Brush_Button:hover {
+    border: 2px;
+}
 QPushButton#Brush_Button:pressed{
 	border-image: url(:/UI-Custom-Design/BrushPressed.png) 0 0 0 0 stretch stretch;
 	background-color: transparent;
@@ -208,6 +220,9 @@ QPushButton#Brush_Button:pressed{
     border-image: url(:/UI-Custom-Design/eRASE.png) 0 0 0 0 stretch stretch;
     background-color: transparent;
     border: none;
+}
+QPushButton#Erase_Button:hover {
+    border: 2px;
 }
 QPushButton#Erase_Button:pressed{
 	border-image: url(:/UI-Custom-Design/erasepressed.png) 0 0 0 0 stretch stretch;
@@ -228,6 +243,9 @@ QPushButton#Erase_Button:pressed{
     background-color: transparent;
     border: none;
 }
+QPushButton#Eyedropper_Button:hover {
+    border: 2px;
+}
 QPushButton#Eyedropper_Button:pressed{
 	border-image: url(:/UI-Custom-Design/eyedropper.png) 0 0 0 0 stretch stretch;
 	background-color: transparent;
@@ -246,6 +264,9 @@ QPushButton#Eyedropper_Button:pressed{
     border-image: url(:/UI-Custom-Design/FillButton.png) 0 0 0 0 stretch stretch;
     background-color: transparent;
     border: none;
+}
+QPushButton#Fill_Button:hover {
+    border: 2px;
 }
 QPushButton#Fill_Button:pressed{
 	border-image: url(:/UI-Custom-Design/fillbuttonpressed.png) 0 0 0 0 stretch stretch;
@@ -267,6 +288,9 @@ QPushButton#Fill_Button:pressed{
     border: none;
     outline: none;
 }
+QPushButton#Tile_Button:hover {
+    border: 2px;
+}
 QPushButton#Tile_Button:pressed {
     border-image: url(:/UI-Custom-Design/tilingpressed.png) 0 0 0 0 stretch stretch;
     background-color: transparent;
@@ -287,6 +311,9 @@ QPushButton#Tile_Button:pressed {
     background-color: transparent;
     border: none;
 }
+QPushButton#Burn_Button:hover {
+    border: 2px;
+}
 QPushButton#Burn_Button:pressed{
 	border-image: url(:/UI-Custom-Design/burnpress.png) 0 0 0 0 stretch stretch;
 	background-color: transparent;
@@ -305,6 +332,9 @@ QPushButton#Burn_Button:pressed{
     border-image: url(:/UI-Custom-Design/dodge.png) 0 0 0 0 stretch stretch;
     background-color: transparent;
     border: none;
+}
+QPushButton#Dodge_Button:hover {
+    border: 2px;
 }
 QPushButton#Dodge_Button:pressed{
 	border-image: url(:/UI-Custom-Design/dodgePressed.png) 0 0 0 0 stretch stretch;
@@ -368,6 +398,9 @@ border: 1px solid gray;
     border-image: url(:/UI-Custom-Design/blankbutton.png) 0 0 0 0 stretch stretch;
     background-color: transparent;
     border: none;
+}
+QPushButton#Frame_Container QPushButton:hover {
+    border: 2px;
 }</string>
     </property>
     <property name="frameShape">
@@ -418,6 +451,9 @@ border: 1px solid gray;
     background-color: transparent;
     border: none;
 }
+QPushButton#NewFrame_Button:hover {
+    border: 2px;
+}
 QPushButton#NewFrame_Button:pressed{
 	border-image: url(:/UI-Custom-Design/AddFramePressed.png) 0 0 0 0 stretch stretch;
 	background-color: transparent;
@@ -436,6 +472,9 @@ QPushButton#NewFrame_Button:pressed{
     border-image: url(:/UI-Custom-Design/removeframe.png) 0 0 0 0 stretch stretch;
     background-color: transparent;
     border: none;
+}
+QPushButton#DeleteFrame_Button:hover {
+    border: 2px;
 }
 QPushButton#DeleteFrame_Button:pressed{
 	border-image: url(:/UI-Custom-Design/removeframepressed.png) 0 0 0 0 stretch stretch;
@@ -488,22 +527,18 @@ QPushButton#Animation_Play_Button {
 	max-height: 35px;
 	border: none;
 }
-
 QPushButton#Animation_Play_Button:hover {
     border: 2px;
 }
-
 QPushButton#Animation_Play_Button:pressed {
     border: 3px;
 }
-
 QSlider#Animation_Size_Slider::groove:horizontal {
     border: 1px solid rgba(30, 30, 30, 0.13);
     height: 6px;
     background-color: rgba(180, 180, 180, 0.8);
     border-radius: 3px;
 }
-
 QSlider#Animation_Size_Slider::handle:horizontal {
     background: rgb(74, 144, 226);
     border: 1px solid rgb(40, 90, 143);
@@ -511,7 +546,6 @@ QSlider#Animation_Size_Slider::handle:horizontal {
     margin: -5px 0;
     border-radius: 8px;
 }
-
 QLabel#FPS_Label {
     color: black;
     font-size: 14px;
@@ -519,7 +553,6 @@ QLabel#FPS_Label {
     background-color: rgba(180, 180, 180, 0.10);
     border: none;
 }
-
 QDoubleSpinBox#FPS_SpinBox {
     background-color: rgba(180, 180, 180, 0.75);
     color: rgb(255, 255, 255);
@@ -527,7 +560,6 @@ QDoubleSpinBox#FPS_SpinBox {
     border-radius: 4px;
     padding: 4px;
 }
-
 QDoubleSpinBox#FPS_SpinBox:focus {
     border: 2px solid rgb(74, 144, 226); 
 }
@@ -535,7 +567,6 @@ QDoubleSpinBox#FPS_SpinBox:focus {
 QDoubleSpinBox#FPS_SpinBox QLineEdit {
     color: rgb(255, 255, 255) !important;
 }
-
 QCheckBox {
     color: black;
 	background-color: transparent;
@@ -549,7 +580,6 @@ QCheckBox::indicator {
     width: 16px;
     height: 16px;
 }
-
 QCheckBox::indicator:checked {
     background-color: rgba(0, 245, 0, 0.85);
     border: 2px solid rgb(74, 144, 226);
@@ -581,7 +611,11 @@ QCheckBox::indicator:hover {
     border-image: url(:/UI-Custom-Design/coloreyenomovenoeye.png) 0 0 0 0 stretch stretch;
     background-color: transparent;
     border: none;
-}</string>
+}
+QPushButton#Color_Button:hover {
+    border: 2px;
+}
+</string>
      </property>
      <property name="text">
       <string/>
