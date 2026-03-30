@@ -2,7 +2,7 @@
  * @brief Implementation of the model class
  * @date 3/29/2026
  * @author Matthew Knudson, Jorge Velazquez, and Jack Wakefield
- * Reviewed by: [Name]
+ * Reviewed by: Team
  */
 
 #include "model.h"
@@ -27,11 +27,11 @@ Model::Model(QObject* parent)
     canvas = Canvas();
     animationFrames.append(canvas);
     currentFrameIndex = 0;
-    QTimer::singleShot(10, this, [this]() {
+    QTimer::singleShot(10, this, [this]()
+                       {
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
         qDebug() << "Custom signal emitted after delay!";
     });
-    // emit updateCanvasWidget(canvas.getImage());
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
     curBrush = PAINT;
     burnDodgeAmount = 3;
@@ -65,41 +65,40 @@ void Model::handleInput(QPoint point)
         y %= canvas.getHeight();
     }
 
-    //TODO Do brush handling here
-    switch (curBrush){
-    //paint
+    switch (curBrush)
+    {
     case PAINT:
         canvas.setPixel(x, y, color);
         break;
-    //erase
     case ERASE:
         canvas.setPixel(x, y, qRgba(0,0,0,0));
         qDebug() << "Erase";
         break;
-    //fill
     case FILL:
         Fill(canvasWidth, canvasHeight, color).fill(x, y, canvas);
         break;
-    //burn
     case BURN:
     {
         QRgb colorToBurn = canvas.getPixel(x, y);
         int red;
         int green;
         int blue;
-        if(qRed(colorToBurn)-burnDodgeAmount > 0)
+        if (qRed(colorToBurn)-burnDodgeAmount > 0)
             red = qRed(colorToBurn) - burnDodgeAmount;
-        else {
+        else
+        {
             red = 0;
         }
-        if(qBlue(colorToBurn)-burnDodgeAmount > 0)
+        if (qBlue(colorToBurn)-burnDodgeAmount > 0)
             blue = qBlue(colorToBurn) - burnDodgeAmount;
-        else {
+        else
+        {
             blue = 0;
         }
-        if(qGreen(colorToBurn)-burnDodgeAmount > 0)
+        if (qGreen(colorToBurn)-burnDodgeAmount > 0)
             green = qGreen(colorToBurn) - burnDodgeAmount;
-        else {
+        else
+        {
             green = 0;
         }
         canvas.setPixel(x, y, qRgb(red, green, blue));
@@ -112,19 +111,22 @@ void Model::handleInput(QPoint point)
         int red;
         int green;
         int blue;
-        if(qRed(colorToDodge)+burnDodgeAmount <= 255)
+        if (qRed(colorToDodge)+burnDodgeAmount <= 255)
             red = qRed(colorToDodge) + burnDodgeAmount;
-        else {
+        else
+        {
             red = 255;
         }
-        if(qBlue(colorToDodge)+burnDodgeAmount <= 255)
+        if (qBlue(colorToDodge)+burnDodgeAmount <= 255)
             blue = qBlue(colorToDodge) + burnDodgeAmount;
-        else {
+        else
+        {
             blue = 255;
         }
-        if(qGreen(colorToDodge)+burnDodgeAmount <= 255)
+        if (qGreen(colorToDodge)+burnDodgeAmount <= 255)
             green = qGreen(colorToDodge) + burnDodgeAmount;
-        else {
+        else
+        {
             green = 255;
         }
         canvas.setPixel(x, y, qRgb(red, green, blue));
@@ -203,9 +205,10 @@ void Model::handleScrollInput(int scrollAmount)
 //========================================
 // New Frame Created
 //========================================
+
 void Model::addFrame()
 {
-    // return if the size exceeds 25 items.
+    // return if the size exceeds 8 items.
     if(animationFrames.size() > 8)
     {
         return;
@@ -225,6 +228,7 @@ void Model::addFrame()
     displayCanvas(canvas.getImage());
     emit frameListUpdated(animationFrames.size(), currentFrameIndex); // signal model to add frame button
 }
+
 void Model::stitchSpriteSheet()
 {
     int spriteSheetSize = canvasWidth * (animationFrames.size()); // Get the size of the new spritesheet
@@ -241,6 +245,7 @@ void Model::stitchSpriteSheet()
     painter.end();
     emit spriteSheetUpdated(fullImage, animationFrames.size()); // Signal to update animation
 }
+
 //========================================
 // Frame button clicked updates working canvas
 //========================================
@@ -261,7 +266,8 @@ void Model::updateCanvas(int index)
 void Model::deleteCurrentFrame()
 {
     // Prevent deleting the very last frame
-    if (animationFrames.size() <= 1) {
+    if (animationFrames.size() <= 1)
+    {
         return;
     }
 
@@ -269,7 +275,8 @@ void Model::deleteCurrentFrame()
     animationFrames.removeAt(currentFrameIndex);
 
     // Adjust the index (if we deleted the last frame in the list, step back by 1)
-    if (currentFrameIndex >= animationFrames.size()) {
+    if (currentFrameIndex >= animationFrames.size())
+    {
         currentFrameIndex = animationFrames.size() - 1;
     }
 
@@ -305,8 +312,6 @@ void Model::saveSspFile(QString fileName) const
 
 void Model::loadSspFile(QString fileName)
 {
-    // QJsonObject loadedSprite = QFileDialog::getOpenFileContent();
-
     QFile loadFile(fileName);
 
     if (!loadFile.open(QIODevice::ReadOnly))
@@ -452,9 +457,10 @@ void Model::handleSetup()
         canvas = Canvas(canvasWidth, canvasHeight);
         animationFrames.append(canvas);
 
-        QTimer::singleShot(10, this, [this]() {
-               emit frameListUpdated(animationFrames.size(), currentFrameIndex);
-               qDebug() << "Custom signal emitted after delay!";
+        QTimer::singleShot(10, this, [this]()
+                           {
+            emit frameListUpdated(animationFrames.size(), currentFrameIndex);
+            qDebug() << "Custom signal emitted after delay!";
         });
 
         emit stitchSpriteSheet();

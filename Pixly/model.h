@@ -2,7 +2,7 @@
  * @brief Model for the sprite editor that handles all internal logic.
  * @date 3/24/2026
  * @authors Matthew Knudson, Jorge Velazquez, and Jack Wakefield
- * Reviewed by: [name]
+ * Reviewed by: Team
  */
 
 #ifndef MODEL_H
@@ -17,6 +17,7 @@
 class Model : public QObject
 {
     Q_OBJECT
+
 public:
     /**
      * @brief Model Constructor from the sprite editor model.
@@ -43,98 +44,120 @@ public slots:
      * @param point Point in the unscaled canvas where the input occurred.
      */
     void handleInput(QPoint point);
+
     /**
      * @brief handleHover Updated the view to display the canvas where the pixel that is hovered over is hilighted.
      * @param point Point where the mouse is being hovered.
      */
     void handleHover(QPoint point);
+
     /**
      * @brief handleScrollInput Updates the scale of the canvas based on the scroll.
      * @param scrollAmount Amount of scroll input.
      */
     void handleScrollInput(int scrollAmount);
+
     /**
      * @brief addFrame Creates a new working Canvas.
      */
     void addFrame();
+
     /**
      * @brief updateCanvas Updates canvas interacted by model.
      * @param index The frame the in the ui represented as an index in the model.
      */
     void updateCanvas(int index);
+
     /**
      * @brief deleteCurrentFrame Removes the canvas in the list.
      */
     void deleteCurrentFrame();
+
     /**
      * @brief saveSspFile Saves the current canvas to a .ssp file with the specified name.
      * @param fileName Name of the file to be saved.
      */
     void saveSspFile(QString fileName) const;
+
     /**
      * @brief loadSspFile Loads the specified .ssp file into the canvas to be displayed.
      * @param fileName Neme of the file to be loaded.
      */
     void loadSspFile(QString fileName);
+
     /**
      * @brief colorButtonHandle Handles the changing of colors via the color button.
      */
     void colorButtonHandle();
+
     /**
      * @brief eyedropperButtonHandle Handles the selection of the eyedropper tool.
      */
     void eyedropperButtonHandle();
+
     /**
      * @brief burnButtonHandle Updates tool to the burn tool.
      */
     void burnButtonHandle();
+
     /**
      * @brief dodgeButtonHandle Updates tool to the dodge tool.
      */
     void dodgeButtonHandle();
+
     /**
      * @brief dodgeBurnSliderHandle Updates slider slide.
      * @param size The size of the slider.
      */
     void dodgeBurnSliderHandle(int size);
+
     /**
      * @brief onFillToggle
      */
     void onFillToggle();
+
     /**
      * @brief onBrushToggle
      */
     void onBrushToggle();
+
     /**
      * @brief onEraseToggle
      */
     void onEraseToggle();
+
     /**
      * @brief toggleTiledMode Toggles the boolean for tiled mode and updates the display.
      */
     void toggleTiledMode();
+
     /**
      * @brief handleAction Updates the undo and redo stack.
      */
     void handleAction();
+
     /**
      * @brief handleUndoPressed Updates the canvas being displayed as well as the undo and redo stack appropriatley.
      */
     void handleUndoPressed();
+
     /**
      * @brief handleRedoPressedUpdates the canvas being displayed as well as the undo and redo stack appropriatley.
      */
     void handleRedoPressed();
+
     /**
      * @brief handleWidthInput
      * @param width
      */
     void handleWidthInput(int width);
+
     /**
      * @brief handleHeightInput
      * @param height
      */
     void handleHeightInput(int height);
+
     /**
      * @brief handleSetup
      */
@@ -145,17 +168,20 @@ public slots:
      * @param value
      */
     void handleTransparencySlider(int value);
+
 signals:
     /**
      * @brief updateCanvasWidget Updates the canvas widget to display the current canvas.
      * @param image QImage to be displayed in the canvas
      */
     void updateCanvasWidget(QImage image);
+
     /**
      * @brief updateAnimationBase
      * @param baseImage
      */
     void updateAnimationBase(QPixmap baseImage);
+
     /**
      * @brief spriteSheetUpdated Signals to View a sprite sheet update, allowing
      * animation to be updated with the current canvas.
@@ -163,25 +189,30 @@ signals:
      * @param frameCount The frames in the spritersheet.
      */
     void spriteSheetUpdated(QPixmap spriteSheet, int frameCount);
+
     /**
      * @brief frameListUpdated Signals the View that a new frame was added successfully.
      * @param totalFrames The size of the models Canvas list.
      * @param activeIndex The current Canvas.
      */
     void frameListUpdated(int totalFrames, int activeIndex);
+
     /**
      * @brief colorSelectedSignal
      * @param color
      */
     void colorSelectedSignal(QColor& color);
+
     /**
      * @brief setupIncomplete
      */
     void setupIncomplete();
+
     /**
      * @brief setupComplete
      */
     void setupComplete();
+
 private:
     QRgb color;
     int canvasWidth;
@@ -200,10 +231,16 @@ private:
     QString spriteName;
     bool widthValid;
     bool heightValid;
+
     /**
      * @brief stitchSpriteSheet Helper method to stitch Canvas together into a QPixmap for animation.
      */
     void stitchSpriteSheet();
+
+    /**
+     * @brief displayCanvas Used to signal the correct image to display.
+     * @param canvasData QImage to be displayed
+     */
     void displayCanvas(const QImage& canvasData);
 };
 
