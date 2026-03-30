@@ -59,22 +59,49 @@ public slots:
      */
     void on_Save_Button_clicked();
 
+    /**
+     * @brief on_Undo_Button_clicked
+     */
     void on_Undo_Button_clicked();
 
+    /**
+     * @brief on_Redo_Button_clicked
+     */
     void on_Redo_Button_clicked();
 
+    /**
+     * @brief on_Brush_Button_clicked
+     */
     void on_Brush_Button_clicked();
 
+    /**
+     * @brief on_Erase_Button_clicked
+     */
     void on_Erase_Button_clicked();
 
+    /**
+     * @brief on_Eyedropper_Button_clicked
+     */
     void on_Eyedropper_Button_clicked();
 
+    /**
+     * @brief on_Fill_Button_clicked
+     */
     void on_Fill_Button_clicked();
 
+    /**
+     * @brief on_Tile_Button_clicked
+     */
     void on_Tile_Button_clicked();
 
+    /**
+     * @brief on_Burn_Button_clicked
+     */
     void on_Burn_Button_clicked();
 
+    /**
+     * @brief on_Dodge_Button_clicked
+     */
     void on_Dodge_Button_clicked();
 
 
@@ -85,11 +112,16 @@ public slots:
      * @param activeIndex The index of the current frame.
      */
     void Sync_Frame_Buttons(int totalFrames, int activeIndex);
+
     /**
      * @brief DeleteFrame_Button_clicked
      */
     void DeleteFrame_Button_clicked();
 
+    /**
+     * @brief BurnDodge_Slider_sliderMoved
+     * @param size
+     */
     void BurnDodge_Slider_sliderMoved(int size);
     /**
      * @brief Sprite_Sheet_Updated Updates preview animation.
@@ -98,24 +130,60 @@ public slots:
      */
     void Sprite_Sheet_Updated(QPixmap spritesheet, int frameCount);
 
+    /**
+     * @brief Sprite_Size_Slider_Moved
+     * @param size
+     */
     void Sprite_Size_Slider_Moved(int size);
 
+    /**
+     * @brief Sprite_FPS_Changed
+     * @param fps
+     */
     void Sprite_FPS_Changed(float fps);
 
+    /**
+     * @brief Sprite_Looping_Set
+     * @param looping
+     */
     void Sprite_Looping_Set(bool looping);
 
+    /**
+     * @brief Sprite_Play_Button_Pressed
+     */
     void Sprite_Play_Button_Pressed();
 
+    /**
+     * @brief Base_Image_Updated
+     * @param baseImage
+     */
     void Base_Image_Updated(QPixmap baseImage);
 
+    /**
+     * @brief on_Width_Input_valueChanged
+     * @param arg1
+     */
     void on_Width_Input_valueChanged(int arg1);
 
+    /**
+     * @brief on_Height_Input_valueChanged
+     * @param arg1
+     */
     void on_Height_Input_valueChanged(int arg1);
 
+    /**
+     * @brief on_Done_Buton_clicked
+     */
     void on_Done_Buton_clicked();
 
+    /**
+     * @brief handleSetupComplete
+     */
     void handleSetupComplete();
 
+    /**
+     * @brief handleSetupIncomplete
+     */
     void handleSetupIncomplete();
 
 signals:
@@ -162,6 +230,7 @@ signals:
     void saveFile(QString fileName);
 
     void loadFile(QString fileName);
+
     void widthSignal(int width);
 
     void heightSignal(int height);
