@@ -10,8 +10,9 @@
 
 #include "model.h"
 #include "workspace.h"
-#include <QMainWindow>
 #include "animation.h"
+#include <QMainWindow>
+#include <QGraphicsColorizeEffect>
 
 QT_BEGIN_NAMESPACE
 namespace Ui
@@ -85,6 +86,11 @@ private:
      * The font for certain buttons, to be used for non tool buttons.
      */
     QFont buttonPixelFont;
+    /**
+     * @brief colorizer
+     * The coloring effect for the color preview.
+     */
+    QGraphicsColorizeEffect* colorizer;
 
 
 public slots:
@@ -202,6 +208,12 @@ public slots:
      * Tells the model that the setup was incomplete.
      */
     void handleSetupIncomplete();
+
+    /**
+     * @brief updateColorPreview Updates the color preview label.
+     * @param color The color to change the preview to.
+     */
+    void updateColorPreview(QRgb color);
 
 signals:
 
