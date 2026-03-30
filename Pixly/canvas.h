@@ -63,13 +63,13 @@ public:
     void setImage(const QImage& newCanvas);
 
     /**
-     * @brief getHeight
+     * @brief getHeight Gets the height of the canvas and returns it.
      * @return height of canvas
      */
     int getHeight();
     
     /**
-     * @brief getWidth
+     * @brief getWidth Gets the width of the canvas and returns it.
      * @return width of canvas
      */
     int getWidth();
