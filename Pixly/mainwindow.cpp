@@ -197,30 +197,31 @@ void MainWindow::on_Save_Button_clicked()
 
 void MainWindow::Sync_Frame_Buttons(int totalFrames, int activeIndex)
 {
-    // Clear the frame container
     QLayoutItem *item;
-    while ((item = ui->Frame_Container->layout()->takeAt(0)) != nullptr) {
-        if (item->widget()) {
+
+    while ((item = ui->Frame_Container->layout()->takeAt(0)) != nullptr)
+    {
+        if (item->widget())
+        {
             delete item->widget();
         }
         delete item;
     }
 
-    // Loop based on the integer provided by the signal
-    for (int i = 0; i < totalFrames; ++i) {
+    for (int i = 0; i < totalFrames; ++i)
+    {
 
         QPushButton* frameButton = new QPushButton("Frame " + QString::number(i), this);
         frameButton->setFixedSize(60, 35);
         frameButton->setFont(buttonPixelFont);
 
-        // Highlight the active button
-        if (i == activeIndex) {
+        if (i == activeIndex)
+        {
             frameButton->setStyleSheet("color: black;");
         }
 
         ui->Frame_Container->layout()->addWidget(frameButton);
 
-        // When THIS specific button is clicked, emit the View's signal with THIS specific index.
         connect(frameButton, &QPushButton::clicked, this, [this, i]() {
             emit frameSelectedByUser(i);
         });
