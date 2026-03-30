@@ -79,15 +79,23 @@ public slots:
 
 
     // DO NOT USE on_X_Y convention for non-widgets!
-    /*
-     * @brief Creates a new frame button in Frame container.
+    /**
+     * @brief sync_Frame_Buttons Updates the Frame Container in UI when interacted with.
+     * @param totalFrames The size of all the frames.
+     * @param activeIndex The index of the current frame.
      */
     void Sync_Frame_Buttons(int totalFrames, int activeIndex);
-
+    /**
+     * @brief DeleteFrame_Button_clicked
+     */
     void DeleteFrame_Button_clicked();
 
     void BurnDodge_Slider_sliderMoved(int size);
-
+    /**
+     * @brief Sprite_Sheet_Updated Updates preview animation.
+     * @param spritesheet A QPixmap of the working spritesheet.
+     * @param frameCount The number of frames in the spritesheet.
+     */
     void Sprite_Sheet_Updated(QPixmap spritesheet, int frameCount);
 
     void Sprite_Size_Slider_Moved(int size);
@@ -136,11 +144,15 @@ signals:
 
     void tileSignal();
 
-    /*
-     * @brief Sends the number in the frame buttons title to the Model.
+    /**
+     * @brief frameSelectedByUser Sends the number in the frame buttons title to the Model.
+     * @param index The number in the buttons title.
      */
     void frameSelectedByUser(int index);
-
+    /**
+     * @brief deleteFrameSignal Sends the number in the frame buttons title to the Model.
+     * @param index The number in the buttons title.
+     */
     void deleteFrameSignal(int index);
 
     void sizeSignal();

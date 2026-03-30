@@ -205,9 +205,12 @@ void Model::handleScrollInput(int scrollAmount)
 //========================================
 void Model::addFrame()
 {
-    if(animationFrames.size() > 8){
+    // return if the size exceeds 25 items.
+    if(animationFrames.size() > 8)
+    {
         return;
     }
+
     // add previous canvas to list of canvases
     animationFrames.append(animationFrames[currentFrameIndex]);
     // update frame count index to last position
@@ -216,39 +219,28 @@ void Model::addFrame()
     canvas = animationFrames[currentFrameIndex];
     //update spritesheet with the new canvas
     stitchSpriteSheet();
-
     undoStack.clear();
     redoStack.clear();
-
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
     displayCanvas(canvas.getImage());
-    // signal model to add frame button
-    emit frameListUpdated(animationFrames.size(), currentFrameIndex);
+    emit frameListUpdated(animationFrames.size(), currentFrameIndex); // signal model to add frame button
 }
-
 void Model::stitchSpriteSheet()
 {
-    // Get the size of the new spritesheet
-    int spriteSheetSize = canvasWidth * (animationFrames.size());
-    // Create a new QPixmap with update dimensions
-    QPixmap fullImage(spriteSheetSize, canvasHeight);
-    // Make it transparent before copying images over
-    fullImage.fill(Qt::transparent);
-
+    int spriteSheetSize = canvasWidth * (animationFrames.size()); // Get the size of the new spritesheet
+    QPixmap fullImage(spriteSheetSize, canvasHeight); // Create a new QPixmap with update dimensions
+    fullImage.fill(Qt::transparent); // Make it transparent before copying images over
     QPainter painter(&fullImage);
     int xOffset = 0;
 
     for (const auto& canvas : animationFrames)
     {
-        // copies image from QImage onto QPixmap
-        painter.drawImage(xOffset, 0, canvas.getImage());
+        painter.drawImage(xOffset, 0, canvas.getImage()); // copies image from QImage onto QPixmap
         xOffset += canvasWidth;
     }
     painter.end();
-    // Signal to update animation
-    emit spriteSheetUpdated(fullImage, animationFrames.size());
+    emit spriteSheetUpdated(fullImage, animationFrames.size()); // Signal to update animation
 }
-
 //========================================
 // Frame button clicked updates working canvas
 //========================================
