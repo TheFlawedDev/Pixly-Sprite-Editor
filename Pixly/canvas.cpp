@@ -46,7 +46,7 @@ int Canvas::getWidth()
     return canvasData.width();
 }
 
-QJsonObject Canvas::toJson() const
+QJsonObject Canvas::toJson(int frames) const
 {
     int width = canvasData.width();
     int height = canvasData.height();
@@ -54,6 +54,7 @@ QJsonObject Canvas::toJson() const
     QJsonObject canvasJson;
     canvasJson["width"] = width;
     canvasJson["height"] = height;
+    canvasJson["frames"] = frames;
 
     QJsonArray rows;
 

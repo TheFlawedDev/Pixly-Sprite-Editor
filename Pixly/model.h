@@ -77,8 +77,7 @@ public slots:
      * @brief saveSspFile Saves the current canvas to a .ssp file with the specified name.
      * @param fileName Name of the file to be saved.
      */
-    void saveSspFile(QString fileName) const;
-
+    void saveSspFile(QString fileName);
     /**
      * @brief loadSspFile Loads the specified .ssp file into the canvas to be displayed.
      * @param fileName Neme of the file to be loaded.
@@ -86,7 +85,8 @@ public slots:
     void loadSspFile(QString fileName);
 
     /**
-     * @brief colorButtonHandle Handles the changing of colors via the color button.
+     * @brief saveSspSpriteSheet Saves the current frames to a .ssp file with the specified name.
+     * @param fileName Name of the file to be saved.
      */
     void colorButtonHandle();
 
@@ -235,12 +235,7 @@ private:
     /**
      * @brief stitchSpriteSheet Helper method to stitch Canvas together into a QPixmap for animation.
      */
-    void stitchSpriteSheet();
-
-    /**
-     * @brief displayCanvas Used to signal the correct image to display.
-     * @param canvasData QImage to be displayed
-     */
+    QPixmap stitchSpriteSheet();
     void displayCanvas(const QImage& canvasData);
 };
 
