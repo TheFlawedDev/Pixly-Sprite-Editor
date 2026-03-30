@@ -1,103 +1,125 @@
-/*
- * Authors: Benjamin Lingwall & Jorge Velazquez
- * 3/2026
- *
- * Represents an individual animation.
- *
+/**
+ * @brief Represents an individual animation.
+ * @date 3/30/2026
+ * @author Benjamin Lingwall and Jorge Velazquez
+ * Reviewed by: [name]
  */
 
 #ifndef ANIMATION_H
 #define ANIMATION_H
 
-#pragma once
 #include <QObject>
 #include <QLabel>
 #include <vector>
 
 using std::vector;
 
-
 class Animation : public QWidget
 {
     Q_OBJECT
 public:
 
-    /* @brief Constructor for animation object.
-     * @param fileName The name of the sprite sheet png.
-     * @param baseFileName The name of the static base image png.
+    /**
+     * @brief Constructorfor animation object.
+     * @param spriteSheet A Pointer to the QPixmap of the sprite sheet.
      * @param targetLabel The label to display the animation on.
-     * @param frames The number of frames in the animation.
+     * @param frameCount The number of frames in the animation.
      * @param duration The duration in milliseconds of each frame.
+     * @param scaleFactor The amount to increase the scale the animation by in size.
      * @param parent The QT parent.
      */
+    explicit Animation(QPixmap* spriteSheet, QLabel* targetLabel, int frameCount, float duration, float scaleFactor, QWidget* parent);
 
-    explicit Animation(QPixmap* spritesheet, QLabel *targetLabel, int frames, float duration, float scaleFactor, QWidget *parent);
+    /**
+     * @brief Deletes the animation by deleting all its QTimer pointers.
+     */
+    ~Animation();
 
-
-    // explicit Animation(Animation& oldAnimation);
-    /* @brief Runs the animation recursively using QTimers.
-     * @param currentFrame The current frame of the animation.
+    /**
+     * @brief Runs the animation recursively using QTimers.
+     * @param currentFrame The index of the current frame of the animation.
      * @param speedModifier The modifier to reduce the duration by.
+     * @param looping Whether to loop the animation indefinitely.
      */
     void animate(int currentFrame, float speedModifier, bool looping);
 
+    /**
+     * @brief Sets a single frame's duration in milliseconds.
+     * @param duration The time in milliseconds the frame should be set to.
+     * @param frameIndex The index of the frame who's duration is to be set.
+     */
     void setFrameDuration(float duration, int frameIndex);
 
+    /**
+     * @brief Sets a all of the frames' durations in milliseconds.
+     * @param duration The time in milliseconds the frames should be set to.
+     */
     void setFramesDuration(float duration);
 
+    /**
+     * @brief Adds a new frame to the animation.
+     * @param insertAt The index the new frame will be at.
+     * @param newSpriteSheet A pointer to the QPixmap of the new sprite sheet containing all the frames, including the new one.
+     */
     void insertFrame(int insertAt, QPixmap* newSpriteSheet);
 
+    /**
+     * @brief Deletes a frame from the animation.
+     * @param deleteAt The index of the frame to be deleted.
+     * @param newSpriteSheet A pointer to the QPixmap of the new sprite sheet containing the modified animation.
+     */
     void deleteFrame(int deleteAt, QPixmap* newSpriteSheet);
 
+    /**
+     * @brief Sets the value to scale the animation by and then scales it.
+     * @param newScalingFactor The float value to scale the animation by.
+     */
     void setScaling(float newScalingFactor);
 
-    ~Animation();
-
+    /**
+     * @brief Stops the animation and displays its base image on its associated label.
+     * @remarks Especially useful for stopping looping animations.
+     */
     void resetAnimation();
 
-    void setBaseImage(QPixmap* base);
+    /**
+     * @brief Sets the animations base image.
+     * @param baseImage A pointer to the new QPixmap base image.
+     */
+    void setBaseImage(QPixmap* baseImage);
 
 private:
 
-    void loadSpriteSheetFromPixmaps(QPixmap* spritesheet);
+    /**
+     * @brief Helper method to unpack height and width data from a sprite sheet and store it scaled.
+     * Also re-scales the base image from the raw base image.
+     * @param spriteSheet A pointer to the new QPixmap sprite sheet.
+     */
+    void loadSpriteSheetFromPixmaps(QPixmap* spriteSheet);
 
+    int baseDuration; // The duration is in milliseconds.
 
+    int frameCount;
 
-    // The duration in milliseconds of each frame.
-    int duration;
-
-    // The number of frames in the animation.
-    int frames;
-
-    // The width of each frame.
     int frameWidth;
 
-    // The height of each frame.
     int frameHeight;
 
-    // The sprite sheet for the animation.
     QPixmap* spriteSheet;
 
     QPixmap* rawSpriteSheet;
 
-    QPixmap* baseImage;
+    QPixmap* baseImage; // The image to display when not animating.
 
     QPixmap* rawBaseImage;
 
-    // The label to display the animation on.
     QLabel* targetLabel;
 
-    // A list of timers for the animation (to keep them in scope).
-    vector<QTimer*> timers;
+    vector<QTimer*> timers; // Used to keep the timers from being auto-deleted.
 
-    vector<float> durations;
-
-    QString filepath;
+    vector<float> durations; // Indexed by frame (eg. index 0 is the duration for the first frame, etc).
     
     float scaleFactor;
-
-private slots:
-signals:
 };
 
 #endif // ANIMATION_H

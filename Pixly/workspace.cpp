@@ -2,7 +2,7 @@
  * @brief Implementation of the workspace class.
  * @date 3/29/2026
  * @author Matthew Knudson, Keaton Voordeckers, and Jack Wakefield
- * Reviewed by: [Name]
+ * Reviewed by: Benjamin Lingwall on 3/30/2026
  */
 
 #include "workspace.h"
@@ -10,7 +10,7 @@
 #include <QPainter>
 #include <math.h>
 
-Workspace::Workspace(QWidget *parent)
+Workspace::Workspace(QWidget* parent)
     : QWidget(parent)
 {
     setMouseTracking(true);
@@ -77,7 +77,7 @@ void Workspace::wheelEvent(QWheelEvent* event)
 
 void Workspace::paintEvent(QPaintEvent* event)
 {
-    (void)event;
+    (void) event;
 
     QPainter painter(this);
 

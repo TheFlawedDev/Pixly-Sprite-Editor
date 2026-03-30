@@ -11,28 +11,31 @@
 #include "canvas.h"
 #include "fill.h"
 
-using std::vector, std::find;
+using std::vector, std::find, std::abs;
 
-Fill::Fill(int height, int width, QRgb color = 0) : CardinalDirections{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}, DiagonalDirections{{1, 1}, {-1, -1}, {-1, 1}, {1, -1}}
+Fill::Fill(int height, int width, QRgb color = 0, bool tiled = false)
+    : cardinalDirections{{1, 0}, {-1, 0}, {0, 1}, {0, -1}},
+    diagonalDirections{{1, 1}, {-1, -1}, {-1, 1}, {1, -1}}
 {
-    Height = height;
-    Width = width;
-    Color = color;
-    UseDiagonals = false;
+    this->spriteHeight = height;
+    this->spriteWidth = width;
+    this->fillColor = color;
+    this->useDiagonals = false;
+    this->tiled = tiled;
 }
 
 void Fill::setFillColor(QRgb color)
 {
-    Color = color;
+    this->fillColor = color;
 }
 
-void Fill::fill(int x, int y, Canvas& snapshot)
+void Fill::fill(int x, int y, Canvas& canvas)
 {
     vector<vector<int>> searchedPoints{};
-    fillHelper(x, y, snapshot, searchedPoints, snapshot.getPixel(x, y));
+    fillHelper(x, y, canvas, searchedPoints, canvas.getPixel(x, y));
 }
 
-void Fill::fillHelper(int x, int y, Canvas& snapshot, vector<vector<int>>& searchedPoints, QRgb centerColor)
+void Fill::fillHelper(int x, int y, Canvas& canvas, vector<vector<int>>& searchedPoints, QRgb centerColor)
 {
     if (!checkInBounds(x, y))
     {
@@ -43,14 +46,14 @@ void Fill::fillHelper(int x, int y, Canvas& snapshot, vector<vector<int>>& searc
         searchedPoints.push_back(vector<int> {x, y});
     }
 
-    if (snapshot.getPixel(x, y) == centerColor)
+    if (canvas.getPixel(x, y) == centerColor)
     {
-        snapshot.setPixel(x, y, Color);
-        for (vector<int> neighborCoords : getPixelNeighbors(x, y, vector<vector<int>>()))
+        canvas.setPixel(x, y, this->fillColor);
+        for (vector<int> neighborCoords : getPixelNeighbors(x, y))
         {
-            if (find(searchedPoints.begin(), searchedPoints.end(), neighborCoords) == searchedPoints.end())
+            if (find(searchedPoints.begin(), searchedPoints.end(), neighborCoords) == searchedPoints.end()) // If a point is not in searchedPoints.
             {
-                fillHelper(neighborCoords[0], neighborCoords[1], snapshot, searchedPoints, centerColor);
+                fillHelper(neighborCoords[0], neighborCoords[1], canvas, searchedPoints, centerColor);
             }
         }
     }
@@ -59,22 +62,58 @@ void Fill::fillHelper(int x, int y, Canvas& snapshot, vector<vector<int>>& searc
 
 void Fill::setUseDiagonals(bool useDiagonals)
 {
-    this->UseDiagonals = useDiagonals;
+    this->useDiagonals = useDiagonals;
 }
 
-vector<vector<int>> Fill::getPixelNeighbors(int x, int y, vector<vector<int>> neighbors)
+vector<vector<int>> Fill::getPixelNeighbors(int x, int y)
 {
+    vector<vector<int>> neighbors{};
+
     // iterate over each direction from pixel
-    for (auto [i, j] : CardinalDirections)
+    for (auto [i, j] : cardinalDirections)
     {
-        neighbors.push_back(vector<int> {x+i, y+j});
+        int xMod = x+i;
+        int yMod = y+j;
+        if (tiled)
+        {
+            if (xMod < 0){
+                xMod += spriteWidth;
+            }
+            else if (xMod >= spriteWidth){
+                xMod %= spriteWidth;
+            }
+            if (yMod < 0){
+                yMod += spriteHeight;
+            }
+            else if (yMod >= spriteWidth){
+                yMod %= spriteHeight;
+            }
+        }
+        neighbors.push_back(vector<int> {xMod, yMod});
     }
 
-    if (UseDiagonals)
+    if (useDiagonals)
     {
-        for (auto [i, j] : DiagonalDirections)
+        for (auto [i, j] : diagonalDirections)
         {
-            neighbors.push_back(vector<int> {x+i, y+j});
+            int xMod = x+i;
+            int yMod = y+j;
+            if (tiled)
+            {
+                if (xMod < 0){
+                    xMod += spriteWidth;
+                }
+                else if (xMod >= spriteWidth){
+                    xMod %= spriteWidth;
+                }
+                if (yMod < 0){
+                    yMod += spriteHeight;
+                }
+                else if (yMod >= spriteWidth){
+                    yMod %= spriteHeight;
+                }
+            }
+            neighbors.push_back(vector<int> {xMod, yMod});
         }
     }
 
@@ -87,7 +126,7 @@ bool Fill::checkInBounds(int x, int y)
     {
         return false;
     }
-    else if (x >= Width || y >= Height)
+    else if (x >= spriteWidth || y >= spriteHeight)
     {
         return false;
     }
