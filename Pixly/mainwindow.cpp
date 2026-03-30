@@ -186,7 +186,7 @@ void MainWindow::on_Save_Button_clicked()
 {
 
     QString fileName = QFileDialog::getSaveFileName(this, tr("Save .ssp File"),
-                                                    QStandardPaths::writableLocation(QStandardPaths::DownloadLocation) + "/sprite", // TODO: put project name for preview
+                                                    QStandardPaths::writableLocation(QStandardPaths::DownloadLocation) + "/sprite",
                                                     tr("Sprites (*.ssp)"));
 
     if(!fileName.isEmpty())
