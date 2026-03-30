@@ -1,7 +1,7 @@
 /**
  * @brief Implementation of the model class
  * @date 3/29/2026
- * @author Matthew Knudson, Jorge Velazquez, and Jack Wakefield
+ * @author Matthew Knudson, Jorge Velazquez, Benjamin Lingwall, and Jack Wakefield
  * Reviewed by: Team
  */
 
