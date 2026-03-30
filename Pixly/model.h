@@ -214,29 +214,43 @@ signals:
     void setupComplete();
 
 private:
-    QRgb color;
-    int canvasWidth;
-    int canvasHeight;
-    double canvasScale;
-    QColorDialog colorPicker;
-    Canvas canvas;
-    QList<Canvas> animationFrames;
-    int currentFrameIndex;
-    QStack<QImage> undoStack;
-    QStack<QImage> redoStack;
-    bool fill;
-    Brush curBrush;
-    int burnDodgeAmount;
-    bool tiledMode;
-    QString spriteName;
-    bool widthValid;
-    bool heightValid;
 
     /**
      * @brief stitchSpriteSheet Helper method to stitch Canvas together into a QPixmap for animation.
      */
     QPixmap stitchSpriteSheet();
+
+    /**
+     * @brief displayCanvas Updates the canvas and any tiling view labels.
+     * @param canvasData The updated canvas to display.
+     */
     void displayCanvas(const QImage& canvasData);
+
+    // Canvas
+    Canvas canvas;
+    int canvasWidth;
+    int canvasHeight;
+    double canvasScale;
+
+    // Tools
+    QRgb color;
+    int burnDodgeAmount;
+    Brush curBrush;
+    QColorDialog colorPicker;
+    QStack<QImage> undoStack;
+    QStack<QImage> redoStack;
+
+    // Animation
+    QList<Canvas> animationFrames;
+    int currentFrameIndex;
+
+    // Settings
+    bool tiledMode;
+    QString spriteName;
+
+    // Other
+    bool widthValid;
+    bool heightValid;
 };
 
 #endif

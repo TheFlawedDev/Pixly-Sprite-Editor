@@ -19,7 +19,6 @@ Model::Model(QObject* parent)
     : QObject(parent)
 {
     color = qRgba(0, 0, 0, 255);
-    fill = false;
     widthValid = false;
     heightValid = false;
     canvasWidth = 32;
