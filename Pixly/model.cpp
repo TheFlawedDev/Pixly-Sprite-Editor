@@ -208,10 +208,8 @@ void Model::addFrame()
     if(animationFrames.size() > 8){
         return;
     }
-    // new blank canvas
-    Canvas newFrame(canvasWidth, canvasHeight);
-    // add new canvas to list of canvases
-    animationFrames.append(newFrame);
+    // add previous canvas to list of canvases
+    animationFrames.append(animationFrames[currentFrameIndex]);
     // update frame count index to last position
     currentFrameIndex = animationFrames.size()-1;
     // update current working canvas
