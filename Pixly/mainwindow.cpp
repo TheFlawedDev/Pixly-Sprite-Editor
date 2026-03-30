@@ -11,7 +11,7 @@
 #include <QString>
 #include <QFontDatabase>
 #include <QGraphicsDropShadowEffect>
-
+#include <QStyle>
 #include <QFileDialog>
 #include <QStandardPaths>
 
@@ -34,6 +34,8 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     applyDropShadow(ui->Frame_Container);
     applyDropShadow(ui->frame);
     applyDropShadow(ui->workspace);
+
+    colorizer = new QGraphicsColorizeEffect();
 
     // Initialize transparancy ui data
     ui->Transparency_Slider->setRange(0, 255);  // min = 0, max = 255
@@ -98,13 +100,14 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     connect(model, &Model::updateAnimationBase, this, &MainWindow::Base_Image_Updated);
     connect(model, &Model::spriteSheetUpdated, this, &MainWindow::Sprite_Sheet_Updated);
     connect(model, &Model::frameListUpdated, this, &MainWindow::Sync_Frame_Buttons);
-
+    connect(model, &Model::colorSelectedSignal, this, &MainWindow::updateColorPreview);
 
     model->startSetup();
 }
 
 MainWindow::~MainWindow()
 {
+    delete colorizer;
     delete ui;
 }
 
@@ -178,7 +181,6 @@ void MainWindow::on_Load_Button_clicked()
         emit loadFile(fileName);
     }
 }
-
 
 void MainWindow::on_Save_Button_clicked()
 {
@@ -317,4 +319,10 @@ void MainWindow::on_Width_Input_valueChanged(int width)
 void MainWindow::on_Height_Input_valueChanged(int height)
 {
     emit heightSignal(height);
+}
+
+void MainWindow::updateColorPreview(QRgb color)
+{
+    colorizer->setColor(color);
+    ui->Color_Preview_Label->setGraphicsEffect(colorizer);
 }

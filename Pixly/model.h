@@ -202,7 +202,7 @@ signals:
      * @brief colorSelectedSignal
      * @param color
      */
-    void colorSelectedSignal(QColor& color);
+    void colorSelectedSignal(QRgb color);
 
     /**
      * @brief setupIncomplete
