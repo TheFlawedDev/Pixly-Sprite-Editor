@@ -64,21 +64,23 @@ void Model::handleInput(QPoint point)
 
     if (tiledMode)
     {
-        int w = canvas.getWidth();
-        int h = canvas.getHeight();
 
-        // wrap for drawing
-        x %= w;
-        y %= h;
+        x %= canvasWidth;
+        y %= canvasHeight;
 
-        if (x < 0) x += w;
-        if (y < 0) y += h;
+        if (x < 0)
+        {
+            x += canvasWidth;
+        }
+        if (y < 0)
+        {
+            y += canvasHeight;
+        }
 
-        // detect crossing tile boundary in RAW space
         int dx = rawX - lastPoint.x();
         int dy = rawY - lastPoint.y();
 
-        if (abs(dx) >= w || abs(dy) >= h)
+        if (abs(dx) >= canvasWidth || abs(dy) >= canvasHeight)
         {
             lmClicked = false;
         }
@@ -102,18 +104,22 @@ void Model::handleInput(QPoint point)
             {
                 float t = i / (float)steps;
 
-                // interpolate in RAW space
                 int px = lastPoint.x() + t * dx;
                 int py = lastPoint.y() + t * dy;
 
-                // wrap only when drawing
                 if (tiledMode)
                 {
-                    px %= canvas.getWidth();
-                    py %= canvas.getHeight();
+                    px %= canvasWidth;
+                    py %= canvasHeight;
 
-                    if (px < 0) px += canvas.getWidth();
-                    if (py < 0) py += canvas.getHeight();
+                    if (px < 0)
+                    {
+                        px += canvasWidth;
+                    }
+                    if (py < 0)
+                    {
+                        py += canvasHeight;
+                    }
                 }
 
                 canvas.setPixel(px, py, color);
