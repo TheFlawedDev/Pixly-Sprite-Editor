@@ -328,7 +328,10 @@ void Model::loadSspFile(QString fileName)
     QJsonDocument loadDoc(QJsonDocument::fromJson(saveData));
     QJsonObject jsonData = loadDoc.object();
 
-    int frameCount = jsonData.value("frames").toInt();
+    int frameCount = 1;
+    if (jsonData.contains("frames")){
+        frameCount = jsonData.value("frames").toInt();
+    }
     int frameHeight = jsonData.value("height").toInt();
     int frameWidth = jsonData.value("width").toInt() / frameCount;
 
