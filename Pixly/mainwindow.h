@@ -60,41 +60,6 @@ public slots:
     void on_Save_Button_clicked();
 
     /**
-     * @brief on_Undo_Button_clicked
-     */
-    void on_Undo_Button_clicked();
-
-    /**
-     * @brief on_Redo_Button_clicked
-     */
-    void on_Redo_Button_clicked();
-
-    /**
-     * @brief on_Brush_Button_clicked
-     */
-    void on_Brush_Button_clicked();
-
-    /**
-     * @brief on_Erase_Button_clicked
-     */
-    void on_Erase_Button_clicked();
-
-    /**
-     * @brief on_Eyedropper_Button_clicked
-     */
-    void on_Eyedropper_Button_clicked();
-
-    /**
-     * @brief on_Fill_Button_clicked
-     */
-    void on_Fill_Button_clicked();
-
-    /**
-     * @brief on_Tile_Button_clicked
-     */
-    void on_Tile_Button_clicked();
-
-    /**
      * @brief on_Burn_Button_clicked
      */
     void on_Burn_Button_clicked();
@@ -113,10 +78,10 @@ public slots:
      */
     void Sync_Frame_Buttons(int totalFrames, int activeIndex);
 
-    /**
-     * @brief DeleteFrame_Button_clicked
-     */
-    void DeleteFrame_Button_clicked();
+    // /**
+    //  * @brief DeleteFrame_Button_clicked
+    //  */
+    // void DeleteFrame_Button_clicked();
 
     /**
      * @brief BurnDodge_Slider_sliderMoved

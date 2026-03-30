@@ -184,38 +184,6 @@ void MainWindow::on_Save_Button_clicked(){
     }
 }
 
-void MainWindow::on_Undo_Button_clicked(){
-
-}
-
-void MainWindow::on_Redo_Button_clicked(){
-
-}
-
-void MainWindow::on_Brush_Button_clicked(){
-
-}
-
-void MainWindow::on_Erase_Button_clicked(){
-
-}
-
-void MainWindow::on_Eyedropper_Button_clicked(){
-
-}
-
-void MainWindow::on_Fill_Button_clicked(){
-
-}
-
-void MainWindow::on_Tile_Button_clicked(){
-
-}
-
-void MainWindow::DeleteFrame_Button_clicked(){
-
-}
-
 void MainWindow::Sync_Frame_Buttons(int totalFrames, int activeIndex)
 {
     qDebug()<< "Rebuilding Frame_Container";
