@@ -13,15 +13,15 @@
 
 using std::vector;
 
-Animation::Animation(QPixmap* spriteSheet, QLabel* targetLabel, int frames, float duration, float scaleFactor, QWidget* parent = nullptr) : QWidget(parent)
+Animation::Animation(QPixmap* spriteSheet, QLabel* targetLabel, int frameCount, float duration, float scaleFactor, QWidget* parent = nullptr) : QWidget(parent)
 {
     this->scaleFactor = scaleFactor;
-    this->frames = frames;
-    this->duration = duration;
+    this->frameCount = frameCount;
+    this->baseDuration = duration;
     this->targetLabel = targetLabel;
 
     durations = vector<float>{};
-    for (int i = 0; i < frames; i++)
+    for (int i = 0; i < frameCount; i++)
     {
         durations.push_back(duration);
     }
@@ -66,7 +66,7 @@ void Animation::animate(int currentFrame, float speedModifier, bool looping)
     targetLabel->setPixmap(spriteSheet->copy(cropRect));
 
     // 4. Recursively advances to the next frame using the currentFrame parameter.
-    if (currentFrame < frames)
+    if (currentFrame < frameCount)
     {
         QTimer* timer = new QTimer(this);
         timer->setSingleShot(true);
@@ -132,22 +132,22 @@ void Animation::setScaling(float newScalingFactor)
 
 void Animation::insertFrame(int insertAt, QPixmap* newSpriteSheet)
 {
-    durations.insert(durations.begin() + insertAt, this->duration);
-    frames++;
+    durations.insert(durations.begin() + insertAt, this->baseDuration);
+    frameCount++;
     loadSpriteSheetFromPixmaps(newSpriteSheet);
 }
 
 void Animation::deleteFrame(int deleteAt, QPixmap* newSpriteSheet)
 {
     durations.erase(durations.begin() + deleteAt);
-    frames--;
+    frameCount--;
     loadSpriteSheetFromPixmaps(newSpriteSheet);
 }
 
 void Animation::loadSpriteSheetFromPixmaps(QPixmap* spritesheet)
 {
     rawSpriteSheet = spritesheet;
-    frameWidth = spritesheet->width() * scaleFactor / frames;
+    frameWidth = spritesheet->width() * scaleFactor / frameCount;
     frameHeight = spritesheet->height() * scaleFactor;
 
     this->spriteSheet = new QPixmap(spritesheet->scaled(spritesheet->width() * scaleFactor,
