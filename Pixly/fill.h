@@ -22,8 +22,9 @@ public:
      * @param height The height of the sprite.
      * @param width The width fo the sprite.
      * @param color The color to fill with.
+     * @param tiled Whether to fill as tiled or not.
      */
-    Fill(int height, int width, QRgb color);
+    Fill(int height, int width, QRgb color, bool tiled);
 
     /**
      * @brief Sets the color to fill with..
@@ -44,12 +45,6 @@ public:
      * @param useDiagonals Whether diagonals should be considered.
      */
     void setUseDiagonals(bool useDiagonals);
-
-    /**
-     * @brief Sets whether the fill should act tiled or not.
-     * @param tiled Whether the view is tiled.
-     */
-    void setTiled(bool tiled);
 
 private:
 

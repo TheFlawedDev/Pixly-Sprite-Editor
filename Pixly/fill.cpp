@@ -11,15 +11,17 @@
 #include "canvas.h"
 #include "fill.h"
 
-using std::vector, std::find;
+using std::vector, std::find, std::abs;
 
-Fill::Fill(int height, int width, QRgb color = 0) : cardinalDirections{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}, diagonalDirections{{1, 1}, {-1, -1}, {-1, 1}, {1, -1}}
+Fill::Fill(int height, int width, QRgb color = 0, bool tiled = false)
+    : cardinalDirections{{1, 0}, {-1, 0}, {0, 1}, {0, -1}},
+    diagonalDirections{{1, 1}, {-1, -1}, {-1, 1}, {1, -1}}
 {
     this->spriteHeight = height;
     this->spriteWidth = width;
     this->fillColor = color;
     this->useDiagonals = false;
-    tiled = false;
+    this->tiled = tiled;
 }
 
 void Fill::setFillColor(QRgb color)
@@ -63,11 +65,6 @@ void Fill::setUseDiagonals(bool useDiagonals)
     this->useDiagonals = useDiagonals;
 }
 
-void Fill::setTiled(bool tiled)
-{
-    this->tiled = tiled;
-}
-
 vector<vector<int>> Fill::getPixelNeighbors(int x, int y)
 {
     vector<vector<int>> neighbors{};
@@ -75,16 +72,51 @@ vector<vector<int>> Fill::getPixelNeighbors(int x, int y)
     // iterate over each direction from pixel
     for (auto [i, j] : cardinalDirections)
     {
-        neighbors.push_back(vector<int> {x+i, y+j});
+        int xMod = x+i;
+        int yMod = y+j;
+        if (tiled)
+        {
+            if (xMod < 0){
+                xMod += spriteWidth;
+            }
+            else if (xMod >= spriteWidth){
+                xMod %= spriteWidth;
+            }
+            if (yMod < 0){
+                yMod += spriteHeight;
+            }
+            else if (yMod >= spriteWidth){
+                yMod %= spriteHeight;
+            }
+        }
+        neighbors.push_back(vector<int> {xMod, yMod});
     }
 
     if (useDiagonals)
     {
         for (auto [i, j] : diagonalDirections)
         {
-            neighbors.push_back(vector<int> {x+i, y+j});
+            int xMod = x+i;
+            int yMod = y+j;
+            if (tiled)
+            {
+                if (xMod < 0){
+                    xMod += spriteWidth;
+                }
+                else if (xMod >= spriteWidth){
+                    xMod %= spriteWidth;
+                }
+                if (yMod < 0){
+                    yMod += spriteHeight;
+                }
+                else if (yMod >= spriteWidth){
+                    yMod %= spriteHeight;
+                }
+            }
+            neighbors.push_back(vector<int> {xMod, yMod});
         }
     }
+
 
     return neighbors;
 }

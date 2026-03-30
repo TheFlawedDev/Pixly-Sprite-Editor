@@ -73,10 +73,9 @@ void Model::handleInput(QPoint point)
         break;
     case ERASE:
         canvas.setPixel(x, y, qRgba(0,0,0,0));
-        qDebug() << "Erase";
         break;
     case FILL:
-        Fill(canvasWidth, canvasHeight, color).fill(x, y, canvas);
+        Fill(canvasWidth, canvasHeight, color, tiledMode).fill(x, y, canvas);
         break;
     case BURN:
     {
