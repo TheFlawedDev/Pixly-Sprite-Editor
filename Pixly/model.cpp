@@ -278,6 +278,8 @@ void Model::saveSspFile(QString fileName)
 {
     QFile saveFile(fileName);
 
+    (void)saveFile.open(QIODevice::WriteOnly);
+
     QPixmap spriteSheet = stitchSpriteSheet();
     Canvas sheetCanvas{spriteSheet.width(), spriteSheet.height()};
     sheetCanvas.setImage(spriteSheet.toImage());
@@ -288,6 +290,8 @@ void Model::saveSspFile(QString fileName)
 void Model::loadSspFile(QString fileName)
 {
     QFile loadFile(fileName);
+
+    (void)loadFile.open(QIODevice::ReadOnly);
 
     QByteArray saveData = loadFile.readAll();
     QJsonDocument loadDoc(QJsonDocument::fromJson(saveData));
