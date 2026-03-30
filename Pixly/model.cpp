@@ -13,6 +13,7 @@
 #include <QColorDialog>
 #include <QTimer>
 #include <QFileDialog>
+#include <QJsonArray>
 
 Model::Model(QObject* parent)
     : QObject(parent)
@@ -137,7 +138,7 @@ void Model::handleInput(QPoint point)
         curBrush = PAINT;
     }
     animationFrames[currentFrameIndex] = canvas;
-    stitchSpriteSheet();// after canvas pixels have been update the spritesheet must be update also. DONT REMOVE!
+    emit spriteSheetUpdated(stitchSpriteSheet(), animationFrames.size()); // Signal to update animation: after canvas pixels have been update the spritesheet must be update also. DONT REMOVE!
 
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
     displayCanvas(canvas.getImage());
@@ -218,14 +219,14 @@ void Model::addFrame()
     // update current working canvas
     canvas = animationFrames[currentFrameIndex];
     //update spritesheet with the new canvas
-    stitchSpriteSheet();
+    emit spriteSheetUpdated(stitchSpriteSheet(), animationFrames.size()); // Signal to update animation
     undoStack.clear();
     redoStack.clear();
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
     displayCanvas(canvas.getImage());
     emit frameListUpdated(animationFrames.size(), currentFrameIndex); // signal model to add frame button
 }
-void Model::stitchSpriteSheet()
+QPixmap Model::stitchSpriteSheet()
 {
     int spriteSheetSize = canvasWidth * (animationFrames.size()); // Get the size of the new spritesheet
     QPixmap fullImage(spriteSheetSize, canvasHeight); // Create a new QPixmap with update dimensions
@@ -239,7 +240,7 @@ void Model::stitchSpriteSheet()
         xOffset += canvasWidth;
     }
     painter.end();
-    emit spriteSheetUpdated(fullImage, animationFrames.size()); // Signal to update animation
+    return fullImage;
 }
 //========================================
 // Frame button clicked updates working canvas
@@ -277,7 +278,8 @@ void Model::deleteCurrentFrame()
     canvas = animationFrames[currentFrameIndex];
 
     // Rebuild the sprite sheet for the animation preview
-    stitchSpriteSheet();
+    emit spriteSheetUpdated(stitchSpriteSheet(), animationFrames.size()); // Signal to update animation
+
 
     undoStack.clear();
     redoStack.clear();
@@ -289,7 +291,7 @@ void Model::deleteCurrentFrame()
 }
 
 
-void Model::saveSspFile(QString fileName) const
+void Model::saveSspFile(QString fileName)
 {
     // QFile saveFile(QString::fromStdString(spriteName) + ".ssp");
     QFile saveFile(fileName);
@@ -299,14 +301,16 @@ void Model::saveSspFile(QString fileName) const
         // emit // TODO: Couldn't open save file.
     }
 
-    QJsonObject gameObject = canvas.toJson();
-    saveFile.write(QJsonDocument(gameObject).toJson());
+    QPixmap spriteSheet = stitchSpriteSheet();
+    Canvas sheetCanvas{spriteSheet.width(), spriteSheet.height()};
+    sheetCanvas.setImage(spriteSheet.toImage());
+
+    QJsonObject jsonCanvas{sheetCanvas.toJson(animationFrames.count())};
+    saveFile.write(QJsonDocument(jsonCanvas).toJson());
 }
 
 void Model::loadSspFile(QString fileName)
 {
-    // QJsonObject loadedSprite = QFileDialog::getOpenFileContent();
-
     QFile loadFile(fileName);
 
     if (!loadFile.open(QIODevice::ReadOnly))
@@ -315,12 +319,30 @@ void Model::loadSspFile(QString fileName)
     }
 
     QByteArray saveData = loadFile.readAll();
-
     QJsonDocument loadDoc(QJsonDocument::fromJson(saveData));
+    QJsonObject jsonData = loadDoc.object();
 
-    canvas = Canvas::fromJson(loadDoc.object());
+    int frameCount = jsonData.value("frames").toInt();
+    int frameHeight = jsonData.value("height").toInt();
+    int frameWidth = jsonData.value("width").toInt() / frameCount;
+
+
+    Canvas tempCanvas = Canvas::fromJson(jsonData);
+    QImage spriteSheet = tempCanvas.getImage();
+    animationFrames.clear();
+    for (int i = 0; i < frameCount; i++){
+        QRect cropRect(i*frameWidth, 0, frameWidth, frameHeight);
+        Canvas currentFrame{frameWidth, frameHeight};
+        currentFrame.setImage(spriteSheet.copy(cropRect));
+        animationFrames.append(currentFrame);
+    }
+    canvas = animationFrames[0];
+    currentFrameIndex = 0;
 
     displayCanvas(canvas.getImage());
+    emit spriteSheetUpdated(stitchSpriteSheet(), animationFrames.size()); // Signal to update animation
+    emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
+    emit frameListUpdated(animationFrames.size(), currentFrameIndex); // signal model to add frame button
 
     undoStack.clear();
     redoStack.clear();
@@ -457,7 +479,7 @@ void Model::handleSetup()
                qDebug() << "Custom signal emitted after delay!";
         });
 
-        emit stitchSpriteSheet();
+        emit spriteSheetUpdated(stitchSpriteSheet(), animationFrames.size()); // Signal to update animation
         emit setupComplete();
         displayCanvas(canvas.getImage());
     }

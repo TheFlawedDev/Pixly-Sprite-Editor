@@ -40,7 +40,7 @@ public:
      * @brief Serializes the canvas object into a JSON object.
      * @return JSON object representation of the canvas.
      */
-    QJsonObject toJson() const;
+    QJsonObject toJson(int frames = 1) const;
 
     /**
      * @brief Deserializes a JSON string into a canvas object.
