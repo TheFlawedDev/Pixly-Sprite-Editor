@@ -2,7 +2,7 @@
  * @brief Represents an individual animation.
  * @date 3/30/2026
  * @author Benjamin Lingwall and Jorge Velazquez
- * Reviewed by: [name]
+ * Reviewed by: Jack Wakefield
  */
 
 #include <QLabel>
