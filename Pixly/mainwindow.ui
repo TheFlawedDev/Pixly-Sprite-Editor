@@ -1241,7 +1241,7 @@ border:none;
      </property>
      <property name="font">
       <font>
-       <pointsize>3</pointsize>
+       <pointsize>9</pointsize>
        <bold>true</bold>
       </font>
      </property>
