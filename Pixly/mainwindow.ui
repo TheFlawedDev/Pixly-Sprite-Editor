@@ -68,7 +68,19 @@ QFrame{
     max-width: 100px; 
     max-height: 50px;
 }
-</string>
+QSlider#Burn_Dodge_Slider::groove:horizontal {
+    border: 1px solid rgba(30, 30, 30, 0.13);
+    height: 6px;
+    background-color: rgba(180, 180, 180, 0.8);
+    border-radius: 3px;
+}
+QSlider#Burn_Dodge_Slider::handle:horizontal {
+    background: rgb(74, 144, 226);
+    border: 1px solid rgb(40, 90, 143);
+    width: 16px;
+    margin: -5px 0;
+    border-radius: 8px;
+}</string>
     </property>
     <property name="frameShape">
      <enum>QFrame::Shape::Panel</enum>
@@ -91,12 +103,15 @@ QFrame{
     background-color: transparent;
     border: none;
 }
-
+QPushButton#Load_Button:hover {
+    border: 2px;
+}
 QPushButton#Load_Button:pressed{
 	border-image: url(:/UI-Custom-Design/loadpress.png) 0 0 0 0 stretch stretch;
 	background-color: transparent;
 	image: none;
-}</string>
+}
+</string>
        </property>
        <property name="text">
         <string/>
@@ -110,6 +125,9 @@ QPushButton#Load_Button:pressed{
     border-image: url(:/UI-Custom-Design/save.png) 0 0 0 0 stretch stretch;
     background-color: transparent;
     border: none;
+}
+QPushButton#Save_Button:hover {
+    border: 2px;
 }
 QPushButton#Save_Button:pressed{
 	border-image: url(:/UI-Custom-Design/savepress.png) 0 0 0 0 stretch stretch;
@@ -129,6 +147,9 @@ QPushButton#Save_Button:pressed{
     border-image: url(:/UI-Custom-Design/Undo.png) 0 0 0 0 stretch stretch;
     background-color: transparent;
     border: none;
+}
+QPushButton#Undo_Button:hover {
+    border: 2px;
 }
 QPushButton#Undo_Button:pressed{
 	border-image: url(:/UI-Custom-Design/undoPrssed.png) 0 0 0 0 stretch stretch;
@@ -150,7 +171,9 @@ QPushButton#Undo_Button:pressed{
     border: none;
 	image: none;
 }
-
+QPushButton#Redo_Button:hover {
+    border: 2px;
+}
 QPushButton#Redo_Button:pressed{
 	border-image: url(:/UI-Custom-Design/redopressd.png) 0 0 0 0 stretch stretch;
 	background-color: transparent;
@@ -176,6 +199,9 @@ QPushButton#Redo_Button:pressed{
     background-color: transparent;
     border: none;
 }
+QPushButton#Brush_Button:hover {
+    border: 2px;
+}
 QPushButton#Brush_Button:pressed{
 	border-image: url(:/UI-Custom-Design/BrushPressed.png) 0 0 0 0 stretch stretch;
 	background-color: transparent;
@@ -194,6 +220,9 @@ QPushButton#Brush_Button:pressed{
     border-image: url(:/UI-Custom-Design/eRASE.png) 0 0 0 0 stretch stretch;
     background-color: transparent;
     border: none;
+}
+QPushButton#Erase_Button:hover {
+    border: 2px;
 }
 QPushButton#Erase_Button:pressed{
 	border-image: url(:/UI-Custom-Design/erasepressed.png) 0 0 0 0 stretch stretch;
@@ -214,6 +243,9 @@ QPushButton#Erase_Button:pressed{
     background-color: transparent;
     border: none;
 }
+QPushButton#Eyedropper_Button:hover {
+    border: 2px;
+}
 QPushButton#Eyedropper_Button:pressed{
 	border-image: url(:/UI-Custom-Design/eyedropper.png) 0 0 0 0 stretch stretch;
 	background-color: transparent;
@@ -232,6 +264,9 @@ QPushButton#Eyedropper_Button:pressed{
     border-image: url(:/UI-Custom-Design/FillButton.png) 0 0 0 0 stretch stretch;
     background-color: transparent;
     border: none;
+}
+QPushButton#Fill_Button:hover {
+    border: 2px;
 }
 QPushButton#Fill_Button:pressed{
 	border-image: url(:/UI-Custom-Design/fillbuttonpressed.png) 0 0 0 0 stretch stretch;
@@ -253,6 +288,9 @@ QPushButton#Fill_Button:pressed{
     border: none;
     outline: none;
 }
+QPushButton#Tile_Button:hover {
+    border: 2px;
+}
 QPushButton#Tile_Button:pressed {
     border-image: url(:/UI-Custom-Design/tilingpressed.png) 0 0 0 0 stretch stretch;
     background-color: transparent;
@@ -269,12 +307,15 @@ QPushButton#Tile_Button:pressed {
       <widget class="QPushButton" name="Burn_Button">
        <property name="styleSheet">
         <string notr="true">QPushButton#Burn_Button {
-    border-image: url(:/UI-Custom-Design/BurnDodge.png) 0 0 0 0 stretch stretch;
+    border-image: url(:/UI-Custom-Design/Burn.png) 0 0 0 0 stretch stretch;
     background-color: transparent;
     border: none;
 }
-QPushButton#Fill_Button:pressed{
-	border-image: url(:/UI-Custom-Design/BurnDodgePressed.png) 0 0 0 0 stretch stretch;
+QPushButton#Burn_Button:hover {
+    border: 2px;
+}
+QPushButton#Burn_Button:pressed{
+	border-image: url(:/UI-Custom-Design/burnpress.png) 0 0 0 0 stretch stretch;
 	background-color: transparent;
 	image: none;
 }</string>
@@ -288,12 +329,15 @@ QPushButton#Fill_Button:pressed{
       <widget class="QPushButton" name="Dodge_Button">
        <property name="styleSheet">
         <string notr="true">QPushButton#Dodge_Button {
-    border-image: url(:/UI-Custom-Design/BurnDodge.png) 0 0 0 0 stretch stretch;
+    border-image: url(:/UI-Custom-Design/dodge.png) 0 0 0 0 stretch stretch;
     background-color: transparent;
     border: none;
 }
+QPushButton#Dodge_Button:hover {
+    border: 2px;
+}
 QPushButton#Dodge_Button:pressed{
-	border-image: url(:/UI-Custom-Design/BurnDodgePressed.png) 0 0 0 0 stretch stretch;
+	border-image: url(:/UI-Custom-Design/dodgePressed.png) 0 0 0 0 stretch stretch;
 	background-color: transparent;
 	image: none;
 }</string>
@@ -355,11 +399,9 @@ border: 1px solid gray;
     background-color: transparent;
     border: none;
 }
-/*QFrame#Frame_Container QPushButton:pressed{
-	border-image: url(:/UI-Custom-Design/BurnDodgePressed.png) 0 0 0 0 stretch stretch;
-	background-color: transparent;
-	image: none;
-}*/</string>
+QPushButton#Frame_Container QPushButton:hover {
+    border: 2px;
+}</string>
     </property>
     <property name="frameShape">
      <enum>QFrame::Shape::StyledPanel</enum>
@@ -409,6 +451,9 @@ border: 1px solid gray;
     background-color: transparent;
     border: none;
 }
+QPushButton#NewFrame_Button:hover {
+    border: 2px;
+}
 QPushButton#NewFrame_Button:pressed{
 	border-image: url(:/UI-Custom-Design/AddFramePressed.png) 0 0 0 0 stretch stretch;
 	background-color: transparent;
@@ -427,6 +472,9 @@ QPushButton#NewFrame_Button:pressed{
     border-image: url(:/UI-Custom-Design/removeframe.png) 0 0 0 0 stretch stretch;
     background-color: transparent;
     border: none;
+}
+QPushButton#DeleteFrame_Button:hover {
+    border: 2px;
 }
 QPushButton#DeleteFrame_Button:pressed{
 	border-image: url(:/UI-Custom-Design/removeframepressed.png) 0 0 0 0 stretch stretch;
@@ -451,30 +499,93 @@ QPushButton#DeleteFrame_Button:pressed{
      </rect>
     </property>
     <property name="styleSheet">
-     <string notr="true">QFrame#Frame_Color_Preview QPushButton#Color_Button {
-	background-color: transparent;
+     <string notr="true">
+QFrame#Frame_Color_Preview {
+	background-color: rgb(249,249,247);
+    border: 2px solid rgb(30, 30, 30);
+    border-radius: 6px;
+}
+QPushButton#Color_Button {
+    background-color: transparent;
     border: none;
-
     min-width: 100px;
     min-height: 50px;
-    
     max-width: 100px; 
     max-height: 50px;
 }
-QFrame#Frame_Color_Preview QPushButton#Animation_Play_Button{
-	background-color: grey;
- 	min-width: 50px;
-    min-height: 20px;
-    max-width: 50px; 
-    max-height: 20px;
+QLabel#Animation_Label {
+    background-color: rgba(180, 180, 180, 0.15);
+    border: 2px solid rgba(85, 85, 85, 0.75);
+    border-radius: 4px;
+}
+QPushButton#Animation_Play_Button {
+	border-image: url(:/UI-Custom-Design/blankbutton.png) 0 0 0 0 stretch stretch;
+	background-color: transparent;
+	min-width: 30px;
+	min-height: 30px;
+	max-width: 35px;
+	max-height: 35px;
+	border: none;
+}
+QPushButton#Animation_Play_Button:hover {
+    border: 2px;
+}
+QPushButton#Animation_Play_Button:pressed {
+    border: 3px;
+}
+QSlider#Animation_Size_Slider::groove:horizontal {
+    border: 1px solid rgba(30, 30, 30, 0.13);
+    height: 6px;
+    background-color: rgba(180, 180, 180, 0.8);
+    border-radius: 3px;
+}
+QSlider#Animation_Size_Slider::handle:horizontal {
+    background: rgb(74, 144, 226);
+    border: 1px solid rgb(40, 90, 143);
+    width: 16px;
+    margin: -5px 0;
+    border-radius: 8px;
+}
+QLabel#FPS_Label {
+    color: black;
+    font-size: 14px;
+    font-weight: bold;
+    background-color: rgba(180, 180, 180, 0.10);
     border: none;
 }
-QFrame#Frame_Color_Preview QLabel#FPS_Label{
-	color: black;
+QDoubleSpinBox#FPS_SpinBox {
+    background-color: rgba(180, 180, 180, 0.75);
+    color: rgb(255, 255, 255);
+    border: 2px solid rgba(85, 85, 85,0.45);
+    border-radius: 4px;
+    padding: 4px;
+}
+QDoubleSpinBox#FPS_SpinBox:focus {
+    border: 2px solid rgb(74, 144, 226); 
+}
+
+QDoubleSpinBox#FPS_SpinBox QLineEdit {
+    color: rgb(255, 255, 255) !important;
+}
+QCheckBox {
+    color: black;
 	background-color: transparent;
-    max-width: 50px; 
-    max-height: 20px;
-    border: none;
+    font-size: 13px;
+    spacing: 2px;
+}
+QCheckBox::indicator {
+    background-color: rgba(180, 180, 180, 0.15);
+    border: 2px solid rgb(85, 85, 85);
+    border-radius: 4px;
+    width: 16px;
+    height: 16px;
+}
+QCheckBox::indicator:checked {
+    background-color: rgba(0, 245, 0, 0.85);
+    border: 2px solid rgb(74, 144, 226);
+}
+QCheckBox::indicator:hover {
+    background-color: rgba(0, 245, 0, 0.15);
 }</string>
     </property>
     <property name="frameShape">
@@ -500,7 +611,11 @@ QFrame#Frame_Color_Preview QLabel#FPS_Label{
     border-image: url(:/UI-Custom-Design/coloreyenomovenoeye.png) 0 0 0 0 stretch stretch;
     background-color: transparent;
     border: none;
-}</string>
+}
+QPushButton#Color_Button:hover {
+    border: 2px;
+}
+</string>
      </property>
      <property name="text">
       <string/>
@@ -509,9 +624,9 @@ QFrame#Frame_Color_Preview QLabel#FPS_Label{
     <widget class="QLabel" name="Animation_Label">
      <property name="geometry">
       <rect>
-       <x>20</x>
+       <x>13</x>
        <y>150</y>
-       <width>150</width>
+       <width>165</width>
        <height>150</height>
       </rect>
      </property>
@@ -544,9 +659,9 @@ border:25px black;
     <widget class="QSlider" name="Animation_Size_Slider">
      <property name="geometry">
       <rect>
-       <x>20</x>
+       <x>14</x>
        <y>310</y>
-       <width>160</width>
+       <width>165</width>
        <height>22</height>
       </rect>
      </property>
@@ -571,8 +686,8 @@ border:25px black;
       <rect>
        <x>20</x>
        <y>340</y>
-       <width>50</width>
-       <height>20</height>
+       <width>35</width>
+       <height>30</height>
       </rect>
      </property>
      <property name="styleSheet">
@@ -786,6 +901,45 @@ border:none;
     <layout class="QVBoxLayout" name="verticalLayout_2">
      <item>
       <widget class="QFrame" name="frame_2">
+       <property name="styleSheet">
+        <string notr="true">QWidget#setupwindow {
+    background-color: rgb(43, 43, 43);
+}
+
+QFrame#frame_2 {
+    background-color: rgb(51, 51, 51);
+    border: 2px solid rgb(30, 30, 30);
+    border-radius: 8px;
+    padding: 10px;
+}
+
+QLabel {
+    min-width: 50px;
+    min-height: 15px;
+    color: rgb(19, 19, 20);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+QPushButton#Done_Buton {
+	border-image: url(:/UI-Custom-Design/blankbutton.png) 0 0 0 0 stretch stretch;
+	background-color: transparent;
+	min-width: 80px;
+	min-height: 30px;
+	border: none;
+}
+
+QPushButton#Done_Buton:hover {
+    border: 1px solid rgb(53, 122, 189);
+}
+
+QPushButton#Done_Buton:pressed {
+    border: 1px solid rgb(40, 90, 143);
+}
+QSpinBox, QSpinBox QLineEdit {
+    color: rgb(255, 255, 255) !important;
+}</string>
+       </property>
        <property name="frameShape">
         <enum>QFrame::Shape::StyledPanel</enum>
        </property>
@@ -907,7 +1061,7 @@ border:none;
           <property name="font">
            <font>
             <family>Source Code Pro Medium</family>
-            <pointsize>11</pointsize>
+            <pointsize>-1</pointsize>
             <bold>true</bold>
            </font>
           </property>
@@ -936,103 +1090,9 @@ border:none;
              <colorrole role="WindowText">
               <brush brushstyle="SolidPattern">
                <color alpha="255">
-                <red>0</red>
-                <green>0</green>
-                <blue>0</blue>
-               </color>
-              </brush>
-             </colorrole>
-             <colorrole role="Button">
-              <brush brushstyle="SolidPattern">
-               <color alpha="255">
-                <red>249</red>
-                <green>249</green>
-                <blue>247</blue>
-               </color>
-              </brush>
-             </colorrole>
-             <colorrole role="Dark">
-              <brush brushstyle="SolidPattern">
-               <color alpha="255">
-                <red>0</red>
-                <green>0</green>
-                <blue>0</blue>
-               </color>
-              </brush>
-             </colorrole>
-             <colorrole role="Base">
-              <brush brushstyle="SolidPattern">
-               <color alpha="255">
-                <red>249</red>
-                <green>249</green>
-                <blue>247</blue>
-               </color>
-              </brush>
-             </colorrole>
-             <colorrole role="Window">
-              <brush brushstyle="SolidPattern">
-               <color alpha="255">
-                <red>249</red>
-                <green>249</green>
-                <blue>247</blue>
-               </color>
-              </brush>
-             </colorrole>
-            </active>
-            <inactive>
-             <colorrole role="WindowText">
-              <brush brushstyle="SolidPattern">
-               <color alpha="255">
-                <red>0</red>
-                <green>0</green>
-                <blue>0</blue>
-               </color>
-              </brush>
-             </colorrole>
-             <colorrole role="Button">
-              <brush brushstyle="SolidPattern">
-               <color alpha="255">
-                <red>249</red>
-                <green>249</green>
-                <blue>247</blue>
-               </color>
-              </brush>
-             </colorrole>
-             <colorrole role="Dark">
-              <brush brushstyle="SolidPattern">
-               <color alpha="255">
-                <red>0</red>
-                <green>0</green>
-                <blue>0</blue>
-               </color>
-              </brush>
-             </colorrole>
-             <colorrole role="Base">
-              <brush brushstyle="SolidPattern">
-               <color alpha="255">
-                <red>249</red>
-                <green>249</green>
-                <blue>247</blue>
-               </color>
-              </brush>
-             </colorrole>
-             <colorrole role="Window">
-              <brush brushstyle="SolidPattern">
-               <color alpha="255">
-                <red>249</red>
-                <green>249</green>
-                <blue>247</blue>
-               </color>
-              </brush>
-             </colorrole>
-            </inactive>
-            <disabled>
-             <colorrole role="WindowText">
-              <brush brushstyle="SolidPattern">
-               <color alpha="255">
-                <red>0</red>
-                <green>0</green>
-                <blue>0</blue>
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
                </color>
               </brush>
              </colorrole>
@@ -1057,18 +1117,18 @@ border:none;
              <colorrole role="Text">
               <brush brushstyle="SolidPattern">
                <color alpha="255">
-                <red>0</red>
-                <green>0</green>
-                <blue>0</blue>
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
                </color>
               </brush>
              </colorrole>
              <colorrole role="ButtonText">
               <brush brushstyle="SolidPattern">
                <color alpha="255">
-                <red>0</red>
-                <green>0</green>
-                <blue>0</blue>
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
                </color>
               </brush>
              </colorrole>
@@ -1090,12 +1150,171 @@ border:none;
                </color>
               </brush>
              </colorrole>
+             <colorrole role="PlaceholderText">
+              <brush brushstyle="SolidPattern">
+               <color alpha="128">
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
+               </color>
+              </brush>
+             </colorrole>
+            </active>
+            <inactive>
+             <colorrole role="WindowText">
+              <brush brushstyle="SolidPattern">
+               <color alpha="255">
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
+               </color>
+              </brush>
+             </colorrole>
+             <colorrole role="Button">
+              <brush brushstyle="SolidPattern">
+               <color alpha="255">
+                <red>249</red>
+                <green>249</green>
+                <blue>247</blue>
+               </color>
+              </brush>
+             </colorrole>
+             <colorrole role="Dark">
+              <brush brushstyle="SolidPattern">
+               <color alpha="255">
+                <red>0</red>
+                <green>0</green>
+                <blue>0</blue>
+               </color>
+              </brush>
+             </colorrole>
+             <colorrole role="Text">
+              <brush brushstyle="SolidPattern">
+               <color alpha="255">
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
+               </color>
+              </brush>
+             </colorrole>
+             <colorrole role="ButtonText">
+              <brush brushstyle="SolidPattern">
+               <color alpha="255">
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
+               </color>
+              </brush>
+             </colorrole>
+             <colorrole role="Base">
+              <brush brushstyle="SolidPattern">
+               <color alpha="255">
+                <red>249</red>
+                <green>249</green>
+                <blue>247</blue>
+               </color>
+              </brush>
+             </colorrole>
+             <colorrole role="Window">
+              <brush brushstyle="SolidPattern">
+               <color alpha="255">
+                <red>249</red>
+                <green>249</green>
+                <blue>247</blue>
+               </color>
+              </brush>
+             </colorrole>
+             <colorrole role="PlaceholderText">
+              <brush brushstyle="SolidPattern">
+               <color alpha="128">
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
+               </color>
+              </brush>
+             </colorrole>
+            </inactive>
+            <disabled>
+             <colorrole role="WindowText">
+              <brush brushstyle="SolidPattern">
+               <color alpha="255">
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
+               </color>
+              </brush>
+             </colorrole>
+             <colorrole role="Button">
+              <brush brushstyle="SolidPattern">
+               <color alpha="255">
+                <red>249</red>
+                <green>249</green>
+                <blue>247</blue>
+               </color>
+              </brush>
+             </colorrole>
+             <colorrole role="Dark">
+              <brush brushstyle="SolidPattern">
+               <color alpha="255">
+                <red>0</red>
+                <green>0</green>
+                <blue>0</blue>
+               </color>
+              </brush>
+             </colorrole>
+             <colorrole role="Text">
+              <brush brushstyle="SolidPattern">
+               <color alpha="255">
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
+               </color>
+              </brush>
+             </colorrole>
+             <colorrole role="ButtonText">
+              <brush brushstyle="SolidPattern">
+               <color alpha="255">
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
+               </color>
+              </brush>
+             </colorrole>
+             <colorrole role="Base">
+              <brush brushstyle="SolidPattern">
+               <color alpha="255">
+                <red>249</red>
+                <green>249</green>
+                <blue>247</blue>
+               </color>
+              </brush>
+             </colorrole>
+             <colorrole role="Window">
+              <brush brushstyle="SolidPattern">
+               <color alpha="255">
+                <red>249</red>
+                <green>249</green>
+                <blue>247</blue>
+               </color>
+              </brush>
+             </colorrole>
+             <colorrole role="PlaceholderText">
+              <brush brushstyle="SolidPattern">
+               <color alpha="128">
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
+               </color>
+              </brush>
+             </colorrole>
             </disabled>
            </palette>
           </property>
           <property name="font">
            <font>
             <family>Source Code Pro</family>
+            <pointsize>-1</pointsize>
+            <bold>true</bold>
            </font>
           </property>
           <property name="text">
@@ -1129,9 +1348,9 @@ border:none;
              <colorrole role="WindowText">
               <brush brushstyle="SolidPattern">
                <color alpha="255">
-                <red>0</red>
-                <green>0</green>
-                <blue>0</blue>
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
                </color>
               </brush>
              </colorrole>
@@ -1147,9 +1366,9 @@ border:none;
              <colorrole role="Text">
               <brush brushstyle="SolidPattern">
                <color alpha="255">
-                <red>0</red>
-                <green>0</green>
-                <blue>0</blue>
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
                </color>
               </brush>
              </colorrole>
@@ -1165,9 +1384,9 @@ border:none;
              <colorrole role="ButtonText">
               <brush brushstyle="SolidPattern">
                <color alpha="255">
-                <red>0</red>
-                <green>0</green>
-                <blue>0</blue>
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
                </color>
               </brush>
              </colorrole>
@@ -1186,6 +1405,15 @@ border:none;
                 <red>249</red>
                 <green>249</green>
                 <blue>247</blue>
+               </color>
+              </brush>
+             </colorrole>
+             <colorrole role="PlaceholderText">
+              <brush brushstyle="SolidPattern">
+               <color alpha="128">
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
                </color>
               </brush>
              </colorrole>
@@ -1194,9 +1422,9 @@ border:none;
              <colorrole role="WindowText">
               <brush brushstyle="SolidPattern">
                <color alpha="255">
-                <red>0</red>
-                <green>0</green>
-                <blue>0</blue>
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
                </color>
               </brush>
              </colorrole>
@@ -1212,9 +1440,9 @@ border:none;
              <colorrole role="Text">
               <brush brushstyle="SolidPattern">
                <color alpha="255">
-                <red>0</red>
-                <green>0</green>
-                <blue>0</blue>
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
                </color>
               </brush>
              </colorrole>
@@ -1230,9 +1458,9 @@ border:none;
              <colorrole role="ButtonText">
               <brush brushstyle="SolidPattern">
                <color alpha="255">
-                <red>0</red>
-                <green>0</green>
-                <blue>0</blue>
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
                </color>
               </brush>
              </colorrole>
@@ -1254,14 +1482,41 @@ border:none;
                </color>
               </brush>
              </colorrole>
+             <colorrole role="PlaceholderText">
+              <brush brushstyle="SolidPattern">
+               <color alpha="128">
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
+               </color>
+              </brush>
+             </colorrole>
             </inactive>
             <disabled>
+             <colorrole role="WindowText">
+              <brush brushstyle="SolidPattern">
+               <color alpha="255">
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
+               </color>
+              </brush>
+             </colorrole>
              <colorrole role="Button">
               <brush brushstyle="SolidPattern">
                <color alpha="255">
                 <red>249</red>
                 <green>249</green>
                 <blue>247</blue>
+               </color>
+              </brush>
+             </colorrole>
+             <colorrole role="Text">
+              <brush brushstyle="SolidPattern">
+               <color alpha="255">
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
                </color>
               </brush>
              </colorrole>
@@ -1274,6 +1529,15 @@ border:none;
                </color>
               </brush>
              </colorrole>
+             <colorrole role="ButtonText">
+              <brush brushstyle="SolidPattern">
+               <color alpha="255">
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
+               </color>
+              </brush>
+             </colorrole>
              <colorrole role="Base">
               <brush brushstyle="SolidPattern">
                <color alpha="255">
@@ -1289,6 +1553,15 @@ border:none;
                 <red>249</red>
                 <green>249</green>
                 <blue>247</blue>
+               </color>
+              </brush>
+             </colorrole>
+             <colorrole role="PlaceholderText">
+              <brush brushstyle="SolidPattern">
+               <color alpha="128">
+                <red>19</red>
+                <green>19</green>
+                <blue>20</blue>
                </color>
               </brush>
              </colorrole>
@@ -1298,6 +1571,8 @@ border:none;
           <property name="font">
            <font>
             <family>Source Code Pro Medium</family>
+            <pointsize>-1</pointsize>
+            <bold>true</bold>
            </font>
           </property>
           <property name="layoutDirection">
@@ -1504,6 +1779,8 @@ border:none;
           <property name="font">
            <font>
             <family>Source Code Pro Medium</family>
+            <pointsize>-1</pointsize>
+            <bold>true</bold>
            </font>
           </property>
           <property name="layoutDirection">
@@ -1721,7 +1998,7 @@ border:none;
      <x>0</x>
      <y>0</y>
      <width>1000</width>
-     <height>21</height>
+     <height>30</height>
     </rect>
    </property>
   </widget>

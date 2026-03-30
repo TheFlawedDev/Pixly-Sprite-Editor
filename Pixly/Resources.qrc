@@ -27,5 +27,9 @@
         <file>tiling.png</file>
         <file>tilingpressed.png</file>
         <file>Retro_Gaming.ttf</file>
+        <file>Burn.png</file>
+        <file>burnpress.png</file>
+        <file>dodge.png</file>
+        <file>dodgePressed.png</file>
     </qresource>
 </RCC>

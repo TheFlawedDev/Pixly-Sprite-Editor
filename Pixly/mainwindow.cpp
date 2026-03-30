@@ -10,7 +10,7 @@
 #include <QString>
 #include <QFontDatabase>
 #include <QGraphicsDropShadowEffect>
-#include <QRandomGenerator>
+
 #include <QFileDialog>
 #include <QStandardPaths>
 
@@ -24,13 +24,14 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     QString fontFamily = QFontDatabase::applicationFontFamilies(fontId).first();
     QFont pixelFont(fontFamily,32);
     ui->companyName->setFont(pixelFont);
-    // ui->Frame_Container->setFont(pixelFont);
+    buttonPixelFont = QFont(fontFamily, 10);
 
-    // foreach(QWidget *child, findChildren<QWidget*>()){
-    //     applyDropShadow(child);
-    // }
-    // ui->frame->setGraphicsEffect(shadowEffect);
-    // ui->frame_4->setGraphicsEffect(shadowEffect);
+    applyDropShadow(ui->Frame_Color_Preview);
+    applyDropShadow(ui->companyName);
+    applyDropShadow(ui->Frame_Toolbar);
+    applyDropShadow(ui->Frame_Container);
+    applyDropShadow(ui->frame);
+    applyDropShadow(ui->workspace);
 
 
     workspace = new Workspace(ui->workspace);
@@ -219,6 +220,7 @@ void MainWindow::Sync_Frame_Buttons(int totalFrames, int activeIndex)
 
         QPushButton* frameButton = new QPushButton("Frame " + QString::number(i), this);
         frameButton->setFixedSize(60, 35);
+        frameButton->setFont(buttonPixelFont);
 
         // Highlight the active button
         if (i == activeIndex) {
@@ -299,11 +301,8 @@ void MainWindow::on_Dodge_Button_clicked()
 }
 void MainWindow::applyDropShadow(QWidget* widget){
     QGraphicsDropShadowEffect* shadowEffect = new QGraphicsDropShadowEffect();
-    // shadowEffect->setColor("black");
-    int random_x_range = QRandomGenerator::global()->bounded(2, 4);
-    int random_y_range = QRandomGenerator::global()->bounded(3, 6);
     shadowEffect->setBlurRadius(10);
-    shadowEffect->setOffset(random_x_range,random_y_range);
+    shadowEffect->setOffset(3,5);
     widget->setGraphicsEffect(shadowEffect);
 }
 

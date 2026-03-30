@@ -45,6 +45,7 @@ private:
     float animationScaling;
     bool animationLooping;
     void applyDropShadow(QWidget* widget);
+    QFont buttonPixelFont;
 
 
 public slots:

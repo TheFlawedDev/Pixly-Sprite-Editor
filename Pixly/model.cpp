@@ -205,9 +205,7 @@ void Model::handleScrollInput(int scrollAmount)
 //========================================
 void Model::addFrame()
 {
-    // TODO: what should be the limit of allowable frames the user can make?
     if(animationFrames.size() > 8){
-        qDebug() << "TOO MANY FRAMES.";
         return;
     }
     // new blank canvas
