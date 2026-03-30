@@ -2,6 +2,7 @@
  * @brief Canvas implementation
  * @date 3/24/2026
  * @author Matthew Knudson, Jorge Velazquez, Jack Wakefield
+ * Reviewed by: Keaton Voordeckers
  */
 
 #include "canvas.h"

@@ -2,6 +2,7 @@
  * @brief Canvas class that represents a canvas holding a sprites pixel information (RGBA values).
  * @date 3/26/2026
  * @authors Matthew Knudson, Jorge Velazquez, and Jack Wakefield
+ * Reviewed by: Keaton Voordeckers
  */
 
 #ifndef CANVAS_H
@@ -61,8 +62,16 @@ public:
      */
     void setImage(const QImage& newCanvas);
 
+    /**
+     * @brief getHeight
+     * @return height of canvas
+     */
     int getHeight();
     
+    /**
+     * @brief getWidth
+     * @return width of canvas
+     */
     int getWidth();
 
 private:
