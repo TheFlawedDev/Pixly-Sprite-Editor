@@ -202,11 +202,6 @@ void Model::handleScrollInput(int scrollAmount)
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
     displayCanvas(canvas.getImage());
 }
-
-//========================================
-// New Frame Created
-//========================================
-
 void Model::addFrame()
 {
     // Return if the size exceeds 8 items.
@@ -215,16 +210,14 @@ void Model::addFrame()
         return;
     }
 
-    // Add previous canvas to list of canvases.
-    animationFrames.append(animationFrames[currentFrameIndex]);
-    // Update frame count index to last position.
-    currentFrameIndex = animationFrames.size() - 1;
-    // Update current working canvas.
-    canvas = animationFrames[currentFrameIndex];
+    animationFrames.append(animationFrames[currentFrameIndex]); // Add previous canvas to list of canvases.
+    currentFrameIndex = animationFrames.size() - 1; // Update frame count index to last position.
+    canvas = animationFrames[currentFrameIndex]; // Update current working canvas.
     // Update spritesheet with the new canvas.
-    emit spriteSheetUpdated(stitchSpriteSheet(), animationFrames.size()); // Signal to update animation.
+    emit spriteSheetUpdated(stitchSpriteSheet(), animationFrames.size());
     undoStack.clear();
     redoStack.clear();
+
     emit updateAnimationBase(QPixmap::fromImage(canvas.getImage()));
     displayCanvas(canvas.getImage());
     emit frameListUpdated(animationFrames.size(), currentFrameIndex); // Signal model to add frame button.
@@ -242,13 +235,10 @@ QPixmap Model::stitchSpriteSheet()
         painter.drawImage(xOffset, 0, canvas.getImage()); // Copies image from QImage onto QPixmap.
         xOffset += canvasWidth;
     }
+
     painter.end();
     return fullImage;
 }
-
-//========================================
-// Frame button clicked updates working canvas.
-//========================================
 void Model::updateCanvas(int index)
 {
         currentFrameIndex = index;
@@ -261,7 +251,6 @@ void Model::updateCanvas(int index)
 
         emit frameListUpdated(animationFrames.size(), currentFrameIndex);
 }
-
 void Model::deleteCurrentFrame()
 {
     // Prevent deleting the very last frame.
@@ -270,8 +259,7 @@ void Model::deleteCurrentFrame()
         return;
     }
 
-    // Remove the active frame.
-    animationFrames.removeAt(currentFrameIndex);
+    animationFrames.removeAt(currentFrameIndex); // Remove the active frame.
 
     // Adjust the index (if we deleted the last frame in the list, step back by 1).
     if (currentFrameIndex >= animationFrames.size())
@@ -279,12 +267,10 @@ void Model::deleteCurrentFrame()
         currentFrameIndex = animationFrames.size() - 1;
     }
 
-    // Update the active working canvas pointer.
-    canvas = animationFrames[currentFrameIndex];
+    canvas = animationFrames[currentFrameIndex]; // Update the active working canvas pointer.
 
     // Rebuild the sprite sheet for the animation preview.
     emit spriteSheetUpdated(stitchSpriteSheet(), animationFrames.size()); // Signal to update animation.
-
 
     undoStack.clear();
     redoStack.clear();
@@ -294,7 +280,6 @@ void Model::deleteCurrentFrame()
     displayCanvas(canvas.getImage());
     emit frameListUpdated(animationFrames.size(), currentFrameIndex);
 }
-
 void Model::saveSspFile(QString fileName)
 {
     QFile saveFile(fileName);
@@ -311,7 +296,6 @@ void Model::saveSspFile(QString fileName)
     QJsonObject jsonCanvas{sheetCanvas.toJson(animationFrames.count())};
     saveFile.write(QJsonDocument(jsonCanvas).toJson());
 }
-
 void Model::loadSspFile(QString fileName)
 {
     QFile loadFile(fileName);
@@ -355,65 +339,50 @@ void Model::loadSspFile(QString fileName)
     undoStack.clear();
     redoStack.clear();
 }
-
-//========================================
-// Button Dialog
-//========================================
-
 void Model::colorButtonHandle()
 {
     color = colorPicker.getColor(Qt::white, nullptr, "Pick Color", QColorDialog::ShowAlphaChannel).rgba();
     emit colorSelectedSignal(color);
 }
-
 void Model::eyedropperButtonHandle()
 {
     curBrush = EYEDROPPER;
 }
-
 void Model::burnButtonHandle()
 {
     curBrush =  BURN;
 }
-
 void Model::dodgeButtonHandle()
 {
     curBrush = DODGE;
 }
-
 void Model::dodgeBurnSliderHandle(int size)
 {
     burnDodgeAmount = size;
 }
-
 void Model::onFillToggle()
 {
     curBrush = FILL;
 }
-
 void Model::onBrushToggle()
 {
     curBrush = PAINT;
 }
-
 void Model::onEraseToggle()
 {
     curBrush = ERASE;
 }
-
 void Model::toggleTiledMode()
 {
     tiledMode = !tiledMode;
 
     displayCanvas(canvas.getImage());
 }
-
 void Model::handleAction()
 {
     undoStack.push(canvas.getImage());
     redoStack.clear();
 }
-
 void Model::handleUndoPressed()
 {
     if(undoStack.isEmpty())
@@ -429,7 +398,6 @@ void Model::handleUndoPressed()
 
     displayCanvas(canvas.getImage());
 }
-
 void Model::handleRedoPressed()
 {
     if(redoStack.isEmpty())
@@ -445,7 +413,6 @@ void Model::handleRedoPressed()
 
     displayCanvas(canvas.getImage());
 }
-
 void Model::handleWidthInput(int width)
 {
     if (width >= 8 && width <= 64)
@@ -454,7 +421,6 @@ void Model::handleWidthInput(int width)
         widthValid = true;
     }
 }
-
 void Model::handleHeightInput(int height)
 {
     if (height >= 8 && height <= 64)
@@ -463,7 +429,6 @@ void Model::handleHeightInput(int height)
         heightValid = true;
     }
 }
-
 void Model::handleSetup()
 {
     if (widthValid && heightValid && (canvasWidth == canvasHeight))
@@ -484,12 +449,10 @@ void Model::handleSetup()
         displayCanvas(canvas.getImage());
     }
 }
-
 void Model::handleTransparencySlider(int value)\
 {
     color = qRgba(qRed(color), qGreen(color), qBlue(color), value);
 }
-
 void Model::displayCanvas(const QImage& canvasData)
 {
     if (tiledMode)
