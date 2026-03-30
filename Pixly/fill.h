@@ -1,3 +1,10 @@
+/**
+ * @brief Class that can be used to fill a section of the canvas.
+ * @date 3/26/2026
+ * @author Benjamin Lingwall
+ * Reviewed by: Matthew Knudson
+ */
+
 #ifndef FILL_H
 #define FILL_H
 #include <QRgb>

@@ -1,8 +1,9 @@
-/*
+/**
  * Main function
  *
- * 3/23/2026
- * Team
+ * @date 3/23/2026
+ * @authors Team
+ * Reviewed by: Team
  */
 
 #include "mainwindow.h"
