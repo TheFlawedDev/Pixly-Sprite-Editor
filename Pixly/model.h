@@ -1,15 +1,14 @@
-/*
- * Model
- *
- * 3/24/2026
- * Jorge Velazquez and Jack Wakefield
+/**
+ * @brief Model for the sprite editor that handles all internal logic.
+ * @date 3/24/2026
+ * @authors Matthew Knudson, Jorge Velazquez, and Jack Wakefield
+ * Reviewed by: [name]
  */
 
 #ifndef MODEL_H
 #define MODEL_H
 
 #include "canvas.h"
-#include <string>
 #include <QObject>
 #include <QPixmap>
 #include <QStack>
@@ -19,17 +18,71 @@ class Model : public QObject
 {
     Q_OBJECT
 
+public:
+    /**
+     * @brief Model Constructor from the sprite editor model.
+     * @param parent QObject
+     */
+    explicit Model(QObject* parent = nullptr);
+
+    enum Brush {PAINT, ERASE, FILL, BURN, DODGE, EYEDROPPER};
+
+    /**
+     * @brief startSetup Starts the model by signaling the view after connections have been made.
+     */
+    void startSetup();
+
+    /**
+     * @brief getSpriteName Getter for sprite name.
+     * @return The sprite's name
+     */
+    QString getSpriteName();
+
 public slots:
+    /**
+     * @brief handleInput Updates the model so canvas holds the correct input values.
+     * @param point Point in the unscaled canvas where the input occurred
+     */
     void handleInput(QPoint point);
 
+    /**
+     * @brief handleHover Updated the view to display the canvas where the pixel that is hovered over is hilighted.
+     * @param point Point where the mouse is being hovered
+     */
     void handleHover(QPoint point);
 
+    /**
+     * @brief handleScrollInput Updates the scale of the canvas based on the scroll.
+     * @param scrollAmount Amount of scroll input
+     */
     void handleScrollInput(int scrollAmount);
 
     /*
      * @brief Creates a new working Canvas.
      */
     void addFrame();
+
+    /*
+     * @brief Updates canvas interacted by model.
+     */
+    void updateCanvas(int index);
+
+    /*
+     * @brief Removes the canvas in the list.
+     */
+    void deleteCurrentFrame();
+
+    /**
+     * @brief saveSspFile Saves the current canvas to a .ssp file with the specified name.
+     * @param fileName Name of the file to be saved
+     */
+    void saveSspFile(QString fileName) const;
+
+    /**
+     * @brief loadSspFile Loads the specified .ssp file into the canvas to be displayed.
+     * @param fileName Neme of the file to be loaded
+     */
+    void loadSspFile(QString fileName);
 
     /*
      * @brief Handles the changing of colors via the color button.
@@ -41,10 +94,6 @@ public slots:
      */
     void eyedropperButtonHandle();
 
-    /*
-     * @brief Updates canvas interacted by model.
-     */
-    void updateCanvas(int index);
     /*
      * @brief Updates tool to the burn tool.
      */
@@ -66,22 +115,25 @@ public slots:
 
     void onEraseToggle();
 
-    /*
-     * @brief Removes the canvas in the list.
+    /**
+     * @brief toggleTiledMode Toggles the boolean for tiled mode and updates the display.
      */
-    void deleteCurrentFrame();
+    void toggleTiledMode();
 
+    /**
+     * @brief handleAction Updates the undo and redo stack.
+     */
     void handleAction();
 
+    /**
+     * @brief handleUndoPressed Updates the canvas being displayed as well as the undo and redo stack appropriatley.
+     */
     void handleUndoPressed();
 
+    /**
+     * @brief handleRedoPressedUpdates the canvas being displayed as well as the undo and redo stack appropriatley.
+     */
     void handleRedoPressed();
-
-    void toggleTileMode();
-
-    void saveSspFile(QString fileName) const;
-
-    void loadSspFile(QString fileName);
     
     void handleWidthInput(int width);
 
@@ -90,6 +142,10 @@ public slots:
     void handleSetup();
 
 signals:
+    /**
+     * @brief updateCanvasWidget Updates the canvas widget to display the current canvas.
+     * @param image QImage to be displayed in the canvas
+     */
     void updateCanvasWidget(QImage image);
 
     void updateAnimationBase(QPixmap baseImage);
@@ -119,33 +175,40 @@ signals:
 
     void setupComplete();
 
-public:
-    enum Brush {PAINT, ERASE, FILL, BURN, DODGE, EYEDROPPER};
-
-    explicit Model(QObject* parent = nullptr);
-
-    void startSetup();
-
-    QString getSpriteName();
-
 private:
     QRgb color;
+
     int canvasWidth;
+
     int canvasHeight;
+
     double canvasScale;
+
     QColorDialog colorPicker;
+
     Canvas canvas;
-    QList<Canvas> animationFrames; // List of all the frames(Canvas)
+
+    // List of all the frames(Canvas)
+    QList<Canvas> animationFrames;
+
     int currentFrameIndex;
+
     QStack<QImage> undoStack;
+
     QStack<QImage> redoStack;
+
     bool fill;
+
     Brush curBrush;
+
     int burnDodgeAmount;
 
     bool tiledMode;
+
     QString spriteName;
+
     bool widthValid;
+
     bool heightValid;
 
     // Helper method to stitch Canvas together for animation

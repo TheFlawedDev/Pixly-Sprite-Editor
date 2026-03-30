@@ -1,6 +1,7 @@
-/*
- * 3/24/2026
- * Jorge Velazquez and Jack Wakefield
+/**
+ * @brief Canvas implementation
+ * @date 3/24/2026
+ * @author Matthew Knudson, Jorge Velazquez, Jack Wakefield
  */
 
 #include "canvas.h"
@@ -25,19 +26,23 @@ void Canvas::setPixel(int x, int y, const QRgb color)
     }
 }
 
-const QImage& Canvas::getImage() const {
+const QImage& Canvas::getImage() const
+{
     return canvasData;
 }
 
-void Canvas::setImage(const QImage& newCanvas) {
+void Canvas::setImage(const QImage& newCanvas)
+{
     canvasData = newCanvas;
 }
 
-int Canvas::getHeight(){
+int Canvas::getHeight()
+{
     return canvasData.height();
 }
 
-int Canvas::getWidth(){
+int Canvas::getWidth()
+{
     return canvasData.width();
 }
 

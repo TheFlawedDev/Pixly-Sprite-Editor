@@ -1,6 +1,8 @@
-/*
- * 3/26/2026
- * Keaton Voordeckers and Jack Wakefield
+/**
+ * @brief Implementation of the workspace class.
+ * @date 3/29/2026
+ * @author Matthew Knudson, Keaton Voordeckers, and Jack Wakefield
+ * Reviewed by: [Name]
  */
 
 #include "workspace.h"
@@ -8,22 +10,17 @@
 #include <QPainter>
 #include <math.h>
 
-void Workspace::updateDisplay(QImage canvas)
-{
-    display = canvas;
-
-    update();
-}
-
 Workspace::Workspace(QWidget *parent)
     : QWidget(parent)
 {
     setMouseTracking(true);
 }
 
-void Workspace::setPaintColor(const QColor &newColor)
+void Workspace::updateDisplay(QImage canvas)
 {
-    paintColor = newColor;
+    display = canvas;
+
+    update();
 }
 
 void Workspace::mousePressEvent(QMouseEvent* event)
@@ -80,24 +77,12 @@ void Workspace::wheelEvent(QWheelEvent* event)
 
 void Workspace::paintEvent(QPaintEvent* event)
 {
+    (void)event;
+
     QPainter painter(this);
 
     painter.setBrush(QBrush(Qt::darkGray, Qt::SolidPattern));
     painter.drawRect(QRect((width() - display.width()) / 2, (height() - display.height()) / 2, display.width(), display.height()));
-
-    // for (int y = 0; y < display.height(); y += tileSize)
-    // {
-    //     for (int x = 0; x < display.width(); x += tileSize)
-    //     {
-    //         if (((x / tileSize) + (y / tileSize)) % 2)
-    //         {
-    //             painter.fillRect((width() - display.width()) / 2 + x, (height() - display.height()) / 2 + y, tileSize, tileSize, Qt::lightGray);
-    //         }
-    //     }
-    // }
-
-    // painter.setBrush(QBrush(Qt::NoBrush));
-    // painter.drawRect(QRect((width() - display.width()) / 2, (height() - display.height()) / 2, display.width(), display.height()));
 
     painter.drawImage(QPoint((width() - display.width()) / 2, (height() - display.height()) / 2), display);
 }
