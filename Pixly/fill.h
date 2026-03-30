@@ -45,6 +45,12 @@ public:
      */
     void setUseDiagonals(bool useDiagonals);
 
+    /**
+     * @brief Sets whether the fill should act tiled or not.
+     * @param tiled Whether the view is tiled.
+     */
+    void setTiled(bool tiled);
+
 private:
 
     /**
@@ -83,6 +89,8 @@ private:
     int cardinalDirections[4][2];
 
     int diagonalDirections[4][2];
+
+    bool tiled;
 
 };
 

@@ -19,6 +19,7 @@ Fill::Fill(int height, int width, QRgb color = 0) : cardinalDirections{{1, 0}, {
     this->spriteWidth = width;
     this->fillColor = color;
     this->useDiagonals = false;
+    tiled = false;
 }
 
 void Fill::setFillColor(QRgb color)
@@ -60,6 +61,11 @@ void Fill::fillHelper(int x, int y, Canvas& canvas, vector<vector<int>>& searche
 void Fill::setUseDiagonals(bool useDiagonals)
 {
     this->useDiagonals = useDiagonals;
+}
+
+void Fill::setTiled(bool tiled)
+{
+    this->tiled = tiled;
 }
 
 vector<vector<int>> Fill::getPixelNeighbors(int x, int y)
