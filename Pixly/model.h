@@ -139,6 +139,12 @@ public slots:
      * @brief handleSetup
      */
     void handleSetup();
+
+    /**
+     * @brief handleTransparencySlider
+     * @param value
+     */
+    void handleTransparencySlider(int value);
 signals:
     /**
      * @brief updateCanvasWidget Updates the canvas widget to display the current canvas.

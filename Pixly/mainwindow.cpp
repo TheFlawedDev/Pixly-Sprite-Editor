@@ -61,6 +61,9 @@ MainWindow::MainWindow(Model* model, QWidget* parent)
     connect(ui->Burn_Button, &QPushButton::clicked, model, &Model::burnButtonHandle);
     connect(ui->Dodge_Button, &QPushButton::clicked, model, &Model::dodgeButtonHandle);
     connect(ui->Burn_Dodge_Slider, &QSlider::sliderMoved, model, &Model::dodgeBurnSliderHandle);
+    connect(ui->Transparency_Slider, &QSlider::sliderMoved, model, &Model::handleTransparencySlider);
+    ui->Transparency_Slider->setRange(0, 255);  // min = 0, max = 255
+    ui->Transparency_Slider->setValue(255);     // default value
 
     connect(model, &Model::spriteSheetUpdated, this, &MainWindow::Sprite_Sheet_Updated);
     connect(ui->Animation_Size_Slider, &QSlider::sliderMoved, this, &MainWindow::Sprite_Size_Slider_Moved);
@@ -123,6 +126,11 @@ void MainWindow::handleSetupComplete(){
     ui->Burn_Dodge_Slider->setEnabled(true);
     ui->NewFrame_Button->setEnabled(true);
     ui->DeleteFrame_Button->setEnabled(true);
+    ui->Tile_Button->setEnabled(true);
+    ui->Animation_Play_Button->setEnabled(true);
+    ui->Animation_Size_Slider->setEnabled(true);
+    ui->Transparency_Slider->setEnabled(true);
+
 }
 
 void MainWindow::handleSetupIncomplete(){
@@ -145,6 +153,11 @@ void MainWindow::handleSetupIncomplete(){
     ui->Burn_Dodge_Slider->setEnabled(false);
     ui->NewFrame_Button->setEnabled(false);
     ui->DeleteFrame_Button->setEnabled(false);
+    ui->Tile_Button->setEnabled(false);
+    ui->Animation_Play_Button->setEnabled(false);
+    ui->Animation_Size_Slider->setEnabled(false);
+    ui->Transparency_Slider->setEnabled(false);
+
 }
 
 void MainWindow::on_Load_Button_clicked()

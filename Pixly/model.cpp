@@ -463,6 +463,12 @@ void Model::handleSetup()
     }
 }
 
+void Model::handleTransparencySlider(int value)\
+{
+    color = qRgba(qRed(color), qGreen(color), qBlue(color), value);
+}
+
+
 void Model::displayCanvas(const QImage& canvasData)
 {
     if (tiledMode)
