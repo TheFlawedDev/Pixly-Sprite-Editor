@@ -1,7 +1,7 @@
 /**
  * @brief Model for the sprite editor that handles all internal logic.
  * @date 3/24/2026
- * @authors Matthew Knudson, Jorge Velazquez, Benjamin Lingwall, and Jack Wakefield
+ * @authors Team
  * Reviewed by: Team
  */
 
